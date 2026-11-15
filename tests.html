@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Tests · Tiếng Việt Daily</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .result { font-family: ui-monospace, Consolas, monospace; font-size: 0.9rem; padding: 0.3rem 0.5rem; border-radius: 6px; }
+    .pass { color: var(--ok); }
+    .fail { color: var(--danger); background: var(--surface-2); white-space: pre-wrap; }
+    .summary { font-size: 1.2rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main class="wrap stack">
+    <h1>Tests</h1>
+    <p class="muted">Checks for <code>js/vi.js</code>. Everything should be green. <a href="index.html">Back to the app</a></p>
+    <p id="summary" class="summary" aria-live="polite">Running…</p>
+    <div id="results"></div>
+  </main>
+
+  <script type="module">
+    import * as vi from './js/vi.js';
+
+    const results = [];
+    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    // eq(label, actual, expected): one assertion.
+    function eq(label, actual, expected) {
+      results.push({ label, ok: same(actual, expected), actual, expected });
+    }
+    // NFD version of a string, to prove inputs are normalised.
+    const D = (s) => s.normalize('NFD');
+
+    // --- nfc / norm ---
+    eq('nfc turns NFD into NFC', vi.nfc(D('Việt')), 'Việt');
+    eq('nfc handles null', vi.nfc(null), '');
+    eq('norm trims, collapses, lowercases', vi.norm('  Chào   ANH ạ  '), 'chào anh ạ');
+    eq('norm drops trailing .?!', vi.norm('Anh uống gì ạ?'), 'anh uống gì ạ');
+    eq('norm lowercases Đ', vi.norm('ĐƯỜNG'), 'đường');
+    eq('norm normalises NFD', vi.norm(D('Được')), 'được');
+
+    // --- stripTones (keeps vowel marks) ---
+    eq('stripTones Việt → Viêt', vi.stripTones('Việt'), 'Viêt');
+    eq('stripTones được → đươc', vi.stripTones('được'), 'đươc');
+    eq('stripTones cà phê sữa đá', vi.stripTones('cà phê sữa đá'), 'ca phê sưa đa');
+    eq('stripTones keeps ă â', vi.stripTones('ắn ấy'), 'ăn ây');
+    eq('stripTones on NFD input', vi.stripTones(D('Việt')), 'Viêt');
+
+    // --- stripAll ---
+    eq('stripAll Đường → Duong', vi.stripAll('Đường'), 'Duong');
+    eq('stripAll Tiếng Việt', vi.stripAll('Tiếng Việt'), 'Tieng Viet');
+    eq('stripAll horn ư ơ', vi.stripAll('ưu ơi'), 'uu oi');
+    eq('stripAll đ lower', vi.stripAll('đi đâu'), 'di dau');
+
+    // --- toneOf ---
+    const tones = [['ma', 'ngang'], ['má', 'sắc'], ['mà', 'huyền'], ['mả', 'hỏi'], ['mã', 'ngã'],
+      ['mạ', 'nặng'], ['Việt', 'nặng'], ['ắ', 'sắc'], ['Á', 'sắc'], ['ạ', 'nặng'], ['ơi', 'ngang'], ['được', 'nặng']];
+    for (const [w, t] of tones) eq(`toneOf ${w} → ${t}`, vi.toneOf(w), t);
+    eq('toneOf NFD, tone before vowel mark', vi.toneOf('Việt'), 'nặng');
+    eq('toneOf NFD, vowel mark before tone', vi.toneOf('Việt'), 'nặng');
+    eq('toneOf with punctuation', vi.toneOf('ạ.'), 'nặng');
+
+    // --- syllables ---
+    eq('syllables splits on whitespace', vi.syllables('  cà  phê\tsữa đá '), ['cà', 'phê', 'sữa', 'đá']);
+    eq('syllables empty', vi.syllables('   '), []);
+
+    // --- grade ---
+    const acc = ['Chào anh ạ', 'Chào anh ạ.'];
+    eq('grade strict exact', vi.grade('chào anh ạ', acc, 'strict').result, 'correct');
+    eq('grade strict ignores case/space/full stop', vi.grade('  CHÀO  anh ạ. ', acc, 'strict').result, 'correct');
+    eq('grade strict ignores comma', vi.grade('Chào anh, ạ', acc, 'strict').result, 'correct');
+    eq('grade strict NFD answer', vi.grade(D('Chào anh ạ'), acc, 'strict').result, 'correct');
+    eq('grade strict tones off', vi.grade('chao anh a', acc, 'strict'), { result: 'tones-off', matched: 'Chào anh ạ', pass: false });
+    eq('grade strict wrong tone', vi.grade('chảo anh ạ', acc, 'strict').result, 'tones-off');
+    eq('grade strict wrong word', vi.grade('chào em ạ', acc, 'strict').result, 'wrong');
+    eq('grade strict vowel mark missing is wrong', vi.grade('cho anh mot ly ca phe', ['Cho anh một ly cà phê'], 'strict').result, 'wrong');
+    eq('grade empty answer', vi.grade('  ', acc, 'strict').result, 'wrong');
+    eq('grade tone-lenient passes tones-off', vi.grade('chao anh a', acc, 'tone-lenient'), { result: 'tones-off', matched: 'Chào anh ạ', pass: true });
+    eq('grade tone-lenient exact', vi.grade('Chào anh ạ', acc, 'tone-lenient').pass, true);
+    eq('grade ignore-marks bare letters', vi.grade('chao anh a', acc, 'ignore-marks').result, 'correct');
+    eq('grade ignore-marks đ → d', vi.grade('duong', ['Đường'], 'ignore-marks').result, 'correct');
+    eq('grade ignore-marks still wrong word', vi.grade('chao em a', acc, 'ignore-marks').result, 'wrong');
+    eq('grade strict exact sets matched', vi.grade('chào anh ạ', acc).matched, 'Chào anh ạ');
+
+    // --- diff ---
+    eq('diff identical', vi.diff('chào', 'chào'), [{ text: 'chào', status: 'same' }]);
+    eq('diff missing tone', vi.diff('chao', 'chào'),
+      [{ text: 'ch', status: 'same' }, { text: 'à', typed: 'a', status: 'tone' }, { text: 'o', status: 'same' }]);
+    eq('diff wrong tone', vi.diff('má', 'mà'), [{ text: 'm', status: 'same' }, { text: 'à', typed: 'á', status: 'tone' }]);
+    eq('diff vowel mark wrong', vi.diff('phe', 'phê'), [{ text: 'ph', status: 'same' }, { text: 'ê', typed: 'e', status: 'wrong' }]);
+    eq('diff missing chars', vi.diff('cà', 'cà phê'), [{ text: 'cà', status: 'same' }, { text: ' phê', status: 'missing' }]);
+    eq('diff extra chars', vi.diff('anh ạ nhé', 'anh ạ'), [{ text: 'anh ạ', status: 'same' }, { text: ' nhé', status: 'extra' }]);
+    eq('diff case-insensitive, keeps expected text', vi.diff('CHÀO', 'chào'), [{ text: 'chào', status: 'same' }]);
+    eq('diff NFD answer', vi.diff(D('Việt'), 'Việt'), [{ text: 'Việt', status: 'same' }]);
+    const d1 = vi.diff('cho anh mot ly', 'cho anh một ly');
+    eq('diff ô vs o is "wrong" (vowel mark), ộ has tone too', d1.find((s) => s.status !== 'same')?.status, 'wrong');
+    eq('diff đ vs d is "wrong"', vi.diff('di', 'đi')[0].status, 'wrong');
+
+    // --- didYouMean ---
+    const forms = vi.buildForms(['Tôi uống cà phê.', 'Chào anh ạ', 'Tối nay']);
+    eq('didYouMean toi → tôi, tối', vi.didYouMean('toi', forms).sort(), ['tối', 'tôi'].sort());
+    eq('didYouMean exact known → []', vi.didYouMean('tôi', forms), []);
+    eq('didYouMean ignores case/punctuation', vi.didYouMean('Tôi,', forms), []);
+    eq('didYouMean ca → cà', vi.didYouMean('ca', forms), ['cà']);
+    eq('didYouMean unknown → []', vi.didYouMean('xyz', forms), []);
+    eq('didYouMean NFD input', vi.didYouMean(D('tôi'), forms), []);
+    eq('buildForms strips punctuation', [...forms.get('phe')], ['phê']);
+
+    // --- render ---
+    const box = document.getElementById('results');
+    const failed = results.filter((r) => !r.ok);
+    for (const r of results) {
+      const p = document.createElement('div');
+      p.className = 'result ' + (r.ok ? 'pass' : 'fail');
+      p.lang = 'vi';
+      p.textContent = r.ok
+        ? `✓ ${r.label}`
+        : `✗ ${r.label}\n   expected: ${JSON.stringify(r.expected)}\n   actual:   ${JSON.stringify(r.actual)}`;
+      box.append(p);
+    }
+    const summary = document.getElementById('summary');
+    summary.textContent = failed.length
+      ? `${failed.length} of ${results.length} failed`
+      : `All ${results.length} passed`;
+    summary.className = 'summary ' + (failed.length ? 'fail' : 'pass');
+    // Failures first, so they're easy to spot.
+    for (const el of [...box.querySelectorAll('.fail')].reverse()) box.prepend(el);
+  </script>
+</body>
+</html>
