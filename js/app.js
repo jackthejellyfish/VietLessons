@@ -47,6 +47,12 @@ async function route() {
     if (token !== current) return;
     main.replaceChildren();
     cleanup = await mod.render(main, ...params);
+    // Move focus to the new page's heading so screen readers announce it
+    // (not on first load, where focus should stay at the top of the page).
+    if (token > 1 && !main.contains(document.activeElement)) {
+      const h1 = main.querySelector('h1');
+      if (h1) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); }
+    }
   } catch (err) {
     console.error(err);
     if (token !== current) return;
@@ -62,5 +68,11 @@ async function route() {
 if (!storageWorks()) document.getElementById('storage-warning').hidden = false;
 applySettings();
 initTonePopover();
+
+// The skip link can't use a plain #app href: the router would treat it as a route.
+document.querySelector('.skip').addEventListener('click', (e) => {
+  e.preventDefault();
+  main.focus();
+});
 window.addEventListener('hashchange', route);
 route();

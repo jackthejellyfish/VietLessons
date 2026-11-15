@@ -1,20 +1,107 @@
 # Tiếng Việt Daily
 
-A personal, daily-use Vietnamese study site. Plain HTML, CSS and JavaScript (ES modules). No build step, no dependencies. See `PLAN.md` for the full plan.
+A personal, daily-use Vietnamese study site. Plain HTML, CSS and JavaScript (ES modules). No build step, no dependencies, no backend. Everything you do is saved in your browser. See [PLAN.md](PLAN.md) for the full plan.
 
 ## Run locally
 
-ES modules and `fetch` need a server (opening `index.html` directly from disk won't work):
+ES modules and `fetch` need a web server. Opening `index.html` straight from disk won't work.
 
 ```sh
-python -m http.server 8000      # on Windows; use python3 on macOS/Linux
+python -m http.server 8000      # Windows; use python3 on macOS/Linux
 ```
 
 Then open:
 
-- http://localhost:8000/ for the app
-- http://localhost:8000/tests.html for the `vi.js` tests (should be all green)
+- <http://localhost:8000/> for the app
+- <http://localhost:8000/tests.html> for the tests: the `vi.js` text helpers, streak dates, and a validator for every lesson file. Everything should be green.
 
-## Your data
+## Using it
 
-Everything is stored in this browser's `localStorage` (`vd.bank.v1`, `vd.progress.v1`, `vd.settings.v1`). Use **Settings → Export all data** to back up, and **Import** to restore or merge.
+| Page | What it's for |
+|---|---|
+| **Today** | Next lesson, 5 quick questions from finished lessons, the daily checklist (Lesson / Practice / Writing) and your streak. The checklist ticks itself, and you can tick it by hand for practice done elsewhere. It resets each day. |
+| **Lessons** | Units in order. ✓ means done. *unverified* means not yet checked with a native speaker. |
+| **Lesson** | Dialogue → Key phrases → Grammar → Exercises → Writing → Summary. **+ Save** opens a prefilled form. Nothing goes into your bank until you press Save. |
+| **Practice** | Quiz, tone ID, fill the gap, translate or writing, from finished lessons or from your bank. **Review bank** gives flip cards with *Got it* / *Still shaky*. |
+| **Bank** | Your own words and phrases. Search works without typing tones (`di dau` finds `Đi đâu đấy?`). |
+| **Progress** | Lessons done, scores, streaks, last 30 days. |
+| **Settings** | Grading mode, show English, tone colours, export/import, reset progress. |
+
+Tap any Vietnamese word to see its tone and how to say it.
+
+**Grading modes.** *Strict*: tones and marks must be right. *Tone-lenient*: a wrong tone passes, with a warning. *Ignore all marks*: only letters count. Answers are checked when you press Enter or **Check**, never while you type, so Telex/VNI input works normally.
+
+## Backing up your data
+
+Everything lives in this browser's `localStorage` under three keys: `vd.bank.v1`, `vd.progress.v1` and `vd.settings.v1`. Clearing site data, or using another browser or device, means starting empty.
+
+- **Settings → Export all data** downloads one JSON file with your bank, progress and settings. Do this regularly.
+- **Settings → Import…** merges the bank by entry id (entries you already have are skipped). If the file also has progress and settings, it asks whether to replace yours.
+- **Bank → Export bank / Import bank…** does the same for the bank only.
+
+Data is per site address: `localhost:8000`, `localhost:8765` and your deployed URL each have their own separate storage. Export from one and import into the other to move data.
+
+## Adding a lesson
+
+1. Copy an existing file in `data/lessons/` and rename it to the new id, e.g. `u02-l01.json` (`u` + two-digit unit, `-l` + two-digit lesson).
+2. Fill it in. [data/lessons/u01-l01.json](data/lessons/u01-l01.json) is the reference, and [PLAN.md](PLAN.md) sections 3, 6 and 8 cover the format and content rules. Set `"verified": false`.
+3. Add the id to its unit's `lessons` list in [data/units.json](data/units.json), in the order it should appear.
+4. Open `tests.html`. The validator checks required fields, NFC encoding and every exercise's shape, and names the line or field that's wrong.
+5. Add anything you're unsure about to [content/TODO-check.md](content/TODO-check.md).
+
+Optional fields beyond the plan:
+
+- `tags` on a lesson prefills tags when saving to the bank.
+- `optionsLang: "en"` on a `choose` exercise whose options are English.
+- `vi` on a `choose` exercise shows a Vietnamese line above the options.
+- `leftLang` and `rightLang` on `match` (defaults `vi` and `en`).
+
+Exercise types:
+
+```jsonc
+{ "type": "choose",    "prompt": "…", "options": ["…","…","…"], "answer": 1, "why": "…" }
+{ "type": "gap",       "text": "Em chào ___ ạ.", "en": "…", "answers": ["anh"], "hint": "…" }
+{ "type": "reorder",   "en": "…", "words": ["Cho","anh","một","ly","cà phê","nhé"] }  // correct order
+{ "type": "match",     "pairs": [["anh","older man"],["chị","older woman"]] }
+{ "type": "translate", "direction": "en-vi", "prompt": "…", "answers": ["…"] }          // or "vi-en"
+{ "type": "tone",      "ask": "name-the-tone", "word": "má" }                           // one syllable
+{ "type": "tone",      "ask": "pick-the-word", "tone": "hỏi", "options": ["ma","mả","mã"] }
+```
+
+**Verifying content.** Go through `content/TODO-check.md` with your partner, fix the lesson file, then change `"verified": false` to `true`. The *unverified* badge disappears.
+
+## Deploying
+
+It's a static site: deploy the folder as it is. There's no build command and no output directory.
+
+**Vercel**
+1. Push the repo to GitHub.
+2. In Vercel: *Add New → Project*, import the repo, set *Framework Preset* to **Other**, and leave the build command empty.
+3. Deploy. Each push to `main` redeploys.
+
+**GitHub Pages**
+1. Push the repo to GitHub.
+2. *Settings → Pages → Build and deployment*: Source **Deploy from a branch**, branch `main`, folder `/ (root)`.
+3. The site appears at `https://<user>.github.io/<repo>/`. All paths are relative, so the sub-path works. `.nojekyll` stops GitHub from processing the files.
+
+Your data doesn't travel with the deploy: export locally and import on the live site.
+
+## Files
+
+```
+index.html            app shell
+tests.html            tests + lesson validator
+css/style.css         all styles (light/dark tokens at the top)
+js/app.js             hash router
+js/store.js           localStorage wrapper, export/import, progress and streak
+js/vi.js              Vietnamese text helpers (NFC, tones, grading, diff)
+js/ui.js              DOM helpers, renderVi, tone popover, toasts
+js/content.js         loads units and lessons
+js/validate.js        lesson file validator
+js/practice-gen.js    builds practice questions from lessons or the bank
+js/pages/*.js         one module per page
+js/exercises/*.js     one module per exercise type, plus the runner
+data/units.json       unit order and lesson ids
+data/lessons/*.json   lesson content
+content/TODO-check.md things to verify with a native speaker
+```
