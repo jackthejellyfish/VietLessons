@@ -1,0 +1,46 @@
+{
+  "id": "u08-l01",
+  "unit": 8,
+  "title": "Family",
+  "goal": "Talk about your family and count people and animals.",
+  "verified": false,
+  "tags": ["family"],
+  "dialogue": {
+    "title": "Showing photos",
+    "lines": [
+      { "who": "Lan", "vi": "Đây là gia đình anh à?", "en": "Is this your family?" },
+      { "who": "You", "vi": "Ừ. Đây là bố mẹ anh, còn đây là em gái anh.", "en": "Yes. These are my parents, and this is my younger sister.", "note": "bố mẹ: North. South: ba má / ba mẹ." },
+      { "who": "Lan", "vi": "Nhà anh có mấy người?", "en": "How many people in your family?" },
+      { "who": "You", "vi": "Nhà anh có bốn người. Còn có một con chó nữa.", "en": "Four. And a dog too.", "note": "con is the counter word for animals." },
+      { "who": "Lan", "vi": "Dễ thương quá!", "en": "So cute!" }
+    ]
+  },
+  "phrases": [
+    { "vi": "bố mẹ", "en": "parents", "register": "neutral", "region": "north", "note": "South: ba má / ba mẹ." },
+    { "vi": "Anh có anh chị em không?", "en": "Do you have brothers and sisters? (to an older man)", "register": "neutral", "region": "all" },
+    { "vi": "Nhà em có mấy người?", "en": "How many people in your family? (to someone younger)", "register": "neutral", "region": "all" },
+    { "vi": "Anh có vợ chưa?", "en": "Are you married yet? (to a man)", "register": "neutral", "region": "all", "note": "A normal question here. Answer: Có rồi / Chưa." },
+    { "vi": "Dễ thương quá!", "en": "So cute!", "register": "casual", "region": "all" }
+  ],
+  "grammar": {
+    "title": "Counting people and animals",
+    "explain": "Count people with người: bốn người (four people). Animals take con: một con chó (a dog), hai con mèo (two cats). Family words also work as 'my': em gái anh = my younger sister (literally 'younger sister of anh').",
+    "examples": [
+      { "vi": "Nhà em có năm người.", "en": "There are five people in my family." },
+      { "vi": "Anh có hai con mèo.", "en": "I have two cats." },
+      { "vi": "Đây là em gái anh.", "en": "This is my younger sister." }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "How do you count dogs?", "options": ["hai con chó", "hai người chó", "hai cái chó"], "answer": 0 },
+    { "type": "match", "pairs": [["bố", "father"], ["mẹ", "mother"], ["em gái", "younger sister"], ["anh trai", "older brother"]] },
+    { "type": "gap", "text": "Nhà anh có bốn ___.", "en": "There are four people in my family.", "answers": ["người"] },
+    { "type": "translate", "direction": "en-vi", "prompt": "Are you married yet? (to a man older than you)", "answers": ["Anh có vợ chưa", "Anh lấy vợ chưa"] },
+    { "type": "reorder", "en": "This is my younger sister.", "words": ["Đây", "là", "em gái", "anh"] },
+    { "type": "tone", "ask": "pick-the-word", "tone": "nặng", "options": ["mẹ", "bố", "chó"] }
+  ],
+  "writing": {
+    "prompt": "Say how many people are in your family and who they are.",
+    "model": "Nhà anh có bốn người: bố mẹ, em gái và anh."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "u05-l03",
+  "unit": 5,
+  "title": "Already or not yet: rồi and chưa",
+  "goal": "Ask and answer 'yet?' questions the Vietnamese way.",
+  "verified": false,
+  "tags": ["time"],
+  "dialogue": {
+    "title": "Getting ready to go out",
+    "lines": [
+      { "who": "Linh", "vi": "Anh xong chưa?", "en": "Are you ready yet?" },
+      { "who": "You", "vi": "Chưa, năm phút nữa.", "en": "Not yet, five more minutes.", "note": "nữa after a number = more." },
+      { "who": "Linh", "vi": "Nhanh lên! Mọi người đến rồi.", "en": "Hurry up! Everyone's already there." },
+      { "who": "You", "vi": "Rồi, rồi. Đi thôi!", "en": "OK, OK. Let's go!", "note": "Rồi, rồi = 'yes, yes'. Đi thôi = let's go." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Xong chưa?", "en": "Done yet? / Ready yet?", "register": "casual", "region": "all" },
+    { "vi": "Chưa", "en": "Not yet", "register": "neutral", "region": "all" },
+    { "vi": "Rồi", "en": "Yes, already / OK", "register": "neutral", "region": "all" },
+    { "vi": "Nhanh lên!", "en": "Hurry up!", "register": "casual", "region": "all" },
+    { "vi": "Đi thôi!", "en": "Let's go!", "register": "casual", "region": "all" }
+  ],
+  "grammar": {
+    "title": "… chưa? and the answers rồi / chưa",
+    "explain": "Put chưa at the end to ask if something has happened yet: Ăn chưa? (Eaten yet?). Answer rồi (yes, already) or chưa (not yet), never có or không. Before a verb, chưa means 'not yet': Em chưa ăn.",
+    "examples": [
+      { "vi": "Anh ăn sáng chưa?", "en": "Have you had breakfast?" },
+      { "vi": "Em chưa ăn.", "en": "I haven't eaten yet." },
+      { "vi": "Họ đến rồi.", "en": "They're here already." }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "Someone asks “Anh xong chưa?” and you're not ready. You say:", "options": ["Chưa.", "Không.", "Có."], "answer": 0 },
+    { "type": "gap", "text": "Em ___ ăn.", "en": "I haven't eaten yet.", "answers": ["chưa"] },
+    { "type": "translate", "direction": "en-vi", "prompt": "Let's go!", "answers": ["Đi thôi", "Đi thôi!"] },
+    { "type": "reorder", "en": "Have you had breakfast? (to an older man)", "words": ["Anh", "ăn", "sáng", "chưa"] },
+    { "type": "translate", "direction": "vi-en", "prompt": "Nhanh lên!", "answers": ["Hurry up", "Hurry up!", "Quickly"] },
+    { "type": "tone", "word": "rồi", "ask": "name-the-tone" }
+  ],
+  "writing": {
+    "prompt": "A friend asks if you're ready. Say not yet, five more minutes, and ask if everyone's arrived.",
+    "model": "Chưa, năm phút nữa. Mọi người đến chưa?"
+  }
+}

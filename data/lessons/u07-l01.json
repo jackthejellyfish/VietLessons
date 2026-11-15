@@ -1,0 +1,47 @@
+{
+  "id": "u07-l01",
+  "unit": 7,
+  "title": "How I feel",
+  "goal": "Say how you feel, and use bị for things that happen to you.",
+  "verified": false,
+  "tags": ["feelings"],
+  "dialogue": {
+    "title": "Not feeling great",
+    "lines": [
+      { "who": "Mai", "vi": "Sao trông anh mệt thế?", "en": "Why do you look so tired?", "note": "Sao … thế? = why so …?" },
+      { "who": "You", "vi": "Anh bị cảm. Hôm qua anh bị dính mưa.", "en": "I've got a cold. I got caught in the rain yesterday." },
+      { "who": "Mai", "vi": "Thế à? Anh uống thuốc chưa?", "en": "Really? Have you taken any medicine?", "note": "uống thuốc = take medicine (literally 'drink')." },
+      { "who": "You", "vi": "Rồi. Giờ đỡ hơn rồi.", "en": "Yes. I'm a bit better now.", "note": "đỡ = (feel) better." },
+      { "who": "Mai", "vi": "Nghỉ ngơi đi nhé.", "en": "Get some rest." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Anh bị cảm", "en": "I've got a cold", "register": "neutral", "region": "all" },
+    { "vi": "Mệt quá", "en": "I'm so tired", "register": "casual", "region": "all" },
+    { "vi": "Đỡ hơn rồi", "en": "Feeling better now", "register": "neutral", "region": "all" },
+    { "vi": "Buồn ngủ quá", "en": "I'm so sleepy", "register": "casual", "region": "all" },
+    { "vi": "Vui quá!", "en": "So fun! / I'm so happy!", "register": "casual", "region": "all" },
+    { "vi": "Nghỉ ngơi đi", "en": "Get some rest", "register": "neutral", "region": "all" }
+  ],
+  "grammar": {
+    "title": "bị: when something bad happens to you",
+    "explain": "bị before a verb or noun shows something unwanted happened: bị cảm (got a cold), bị ốm (be sick; South: bị bệnh), bị dính mưa (got caught in the rain). For good things, use được: được nghỉ (get a day off).",
+    "examples": [
+      { "vi": "Em bị ốm.", "en": "I'm sick." },
+      { "vi": "Anh bị dính mưa.", "en": "I got caught in the rain." },
+      { "vi": "Mai em được nghỉ.", "en": "I've got tomorrow off." }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "Which word goes with something unwanted?", "options": ["bị", "được", "rất"], "answer": 0 },
+    { "type": "gap", "text": "Mai em ___ nghỉ.", "en": "I've got tomorrow off.", "answers": ["được"] },
+    { "type": "gap", "text": "Anh ___ cảm.", "en": "I've got a cold.", "answers": ["bị"] },
+    { "type": "translate", "direction": "en-vi", "prompt": "I'm so tired", "answers": ["Mệt quá", "Anh mệt quá", "Em mệt quá"] },
+    { "type": "match", "pairs": [["mệt", "tired"], ["buồn ngủ", "sleepy"], ["vui", "happy"], ["buồn", "sad"]] },
+    { "type": "tone", "word": "mệt", "ask": "name-the-tone" }
+  ],
+  "writing": {
+    "prompt": "Tell a friend you've got a cold and you're very tired, but you feel a bit better now.",
+    "model": "Anh bị cảm, mệt quá. Nhưng giờ đỡ hơn rồi."
+  }
+}

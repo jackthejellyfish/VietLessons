@@ -118,6 +118,16 @@
     eq('streak broken by a gap', store.streak(['2026-11-12', '2026-11-14'], '2026-11-16'), 0);
     eq('longestStreak', store.longestStreak(['2026-11-01', '2026-11-02', '2026-11-03', '2026-11-10', '2026-11-11']), 3);
 
+    // --- bank notes ---
+    eq('splitNote on " = "', store.splitNote('Đi đâu đấy? = where are you going?'), { front: 'Đi đâu đấy?', back: 'where are you going?' });
+    eq('splitNote on new line', store.splitNote('mô\nđâu, where\nCentral'), { front: 'mô', back: 'đâu, where\nCentral' });
+    eq('splitNote on " - "', store.splitNote('ngon - tasty'), { front: 'ngon', back: 'tasty' });
+    eq('splitNote: " = " on line 1 wins over the line break', store.splitNote('mô = where\nCentral'), { front: 'mô', back: 'where\nCentral' });
+    eq('splitNote keeps hyphenated words', store.splitNote('Wi-Fi'), { front: 'Wi-Fi', back: '' });
+    eq('splitNote with no meaning', store.splitNote('cà phê'), { front: 'cà phê', back: '' });
+    eq('old vi/en entry converts to text', store.cleanEntry({ id: 'b_1', vi: 'mô', en: 'where', note: 'Central', tags: ['x'] }).text, 'mô = where\nCentral');
+    eq('empty entry rejected', store.cleanEntry({ text: '   ' }), null);
+
     // --- validator catches bad exercises ---
     eq('validator: good gap', exerciseErrors({ type: 'gap', text: 'Em ___ ạ', en: 'x', answers: ['chào'] }), []);
     eq('validator: gap without ___', exerciseErrors({ type: 'gap', text: 'Em ạ', en: 'x', answers: ['a'] }).length, 1);

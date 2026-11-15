@@ -1,0 +1,47 @@
+{
+  "id": "u06-l03",
+  "unit": 6,
+  "title": "Learning Vietnamese",
+  "goal": "Ask people to slow down, repeat, or explain a word.",
+  "verified": false,
+  "tags": ["about me", "learning"],
+  "dialogue": {
+    "title": "Asking for help",
+    "lines": [
+      { "who": "Thảo", "vi": "Anh nói tiếng Việt giỏi quá!", "en": "Your Vietnamese is so good!" },
+      { "who": "You", "vi": "Đâu có, anh mới học thôi.", "en": "Not really, I've only just started.", "note": "Đâu có = 'not really', a modest reply to praise." },
+      { "who": "You", "vi": "Em nói chậm một chút được không?", "en": "Could you speak a bit slower?" },
+      { "who": "Thảo", "vi": "Dạ được. Anh hiểu không?", "en": "Sure. Do you understand?" },
+      { "who": "You", "vi": "Hiểu. Nhưng từ “mần” nghĩa là gì?", "en": "Yes. But what does “mần” mean?" },
+      { "who": "Thảo", "vi": "“Mần” là “làm” đó anh, giọng miền Trung.", "en": "“Mần” means “làm”, in the Central accent." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Em nói chậm một chút được không?", "en": "Could you speak a bit slower? (to someone younger)", "register": "polite", "region": "all" },
+    { "vi": "Nói lại được không?", "en": "Could you say that again?", "register": "neutral", "region": "all" },
+    { "vi": "Cái này tiếng Việt gọi là gì?", "en": "What's this called in Vietnamese?", "register": "neutral", "region": "all" },
+    { "vi": "Từ này nghĩa là gì?", "en": "What does this word mean?", "register": "neutral", "region": "all" },
+    { "vi": "Đâu có", "en": "Not really (modest reply to praise)", "register": "casual", "region": "all" }
+  ],
+  "grammar": {
+    "title": "… được không? (could you …?)",
+    "explain": "To ask someone to do something, say the request and add được không? at the end: Nói lại được không? = Could you say it again? For older people, add the pronoun and ạ: Chị nói lại được không ạ? The answer is Được (sure) or Không được (no).",
+    "examples": [
+      { "vi": "Anh viết ra được không?", "en": "Could you write it down?" },
+      { "vi": "Chị nói chậm được không ạ?", "en": "Could you speak slowly? (to an older woman)" },
+      { "vi": "Được chứ!", "en": "Sure!" }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "Someone praises your Vietnamese. A modest reply:", "options": ["Đâu có.", "Đúng rồi.", "Cảm ơn, tôi giỏi."], "answer": 0 },
+    { "type": "gap", "text": "Từ này nghĩa là ___?", "en": "What does this word mean?", "answers": ["gì"] },
+    { "type": "translate", "direction": "en-vi", "prompt": "Could you say that again?", "answers": ["Nói lại được không", "Em nói lại được không", "Anh nói lại được không", "Chị nói lại được không", "Nói lại được không ạ"] },
+    { "type": "reorder", "en": "Could you speak a bit slower? (to someone younger)", "words": ["Em", "nói", "chậm", "một chút", "được không"] },
+    { "type": "translate", "direction": "vi-en", "prompt": "Anh viết ra được không?", "answers": ["Could you write it down", "Can you write it down", "Could you write it down?"] },
+    { "type": "tone", "word": "hiểu", "ask": "name-the-tone" }
+  ],
+  "writing": {
+    "prompt": "Ask someone younger to speak more slowly, then ask what a word means.",
+    "model": "Em nói chậm một chút được không? Từ này nghĩa là gì?"
+  }
+}

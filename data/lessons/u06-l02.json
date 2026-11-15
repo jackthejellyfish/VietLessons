@@ -1,0 +1,47 @@
+{
+  "id": "u06-l02",
+  "unit": 6,
+  "title": "Work and teaching",
+  "goal": "Say what you do and talk a little about your job.",
+  "verified": false,
+  "tags": ["about me", "work"],
+  "dialogue": {
+    "title": "At a family dinner",
+    "lines": [
+      { "who": "Bác", "vi": "Cháu làm nghề gì?", "en": "What do you do for work?" },
+      { "who": "You", "vi": "Dạ, cháu là giáo viên tiếng Anh.", "en": "I'm an English teacher." },
+      { "who": "Bác", "vi": "Dạy ở trường hay ở trung tâm?", "en": "At a school or a language centre?" },
+      { "who": "You", "vi": "Dạ, ở trung tâm ạ. Cháu dạy trẻ em.", "en": "At a centre. I teach children." },
+      { "who": "Bác", "vi": "Dạy trẻ em chắc mệt lắm nhỉ.", "en": "Teaching kids must be tiring.", "note": "chắc = probably. nhỉ invites agreement." },
+      { "who": "You", "vi": "Dạ, hơi mệt nhưng vui ạ.", "en": "A bit tiring, but fun." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Anh làm nghề gì?", "en": "What do you do? (to an older man)", "register": "neutral", "region": "all" },
+    { "vi": "Em là giáo viên", "en": "I'm a teacher (you call yourself em)", "register": "neutral", "region": "all" },
+    { "vi": "Em dạy tiếng Anh", "en": "I teach English", "register": "neutral", "region": "all" },
+    { "vi": "Hơi mệt nhưng vui", "en": "A bit tiring but fun", "register": "casual", "region": "all" },
+    { "vi": "trẻ em", "en": "children", "register": "neutral", "region": "all" }
+  ],
+  "grammar": {
+    "title": "là: only before nouns",
+    "explain": "là links two nouns: Em là giáo viên (I am a teacher). Adjectives don't need it: Em mệt (I'm tired), not Em là mệt. The same goes for feelings and descriptions: Anh vui, Trời nóng.",
+    "examples": [
+      { "vi": "Chị ấy là bác sĩ.", "en": "She's a doctor." },
+      { "vi": "Em mệt.", "en": "I'm tired." },
+      { "vi": "Công việc vui.", "en": "The work is fun." }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "Which is right for 'I'm tired'?", "options": ["Em mệt.", "Em là mệt.", "Em là người mệt."], "answer": 0 },
+    { "type": "choose", "prompt": "Which one needs là in Vietnamese?", "optionsLang": "en", "options": ["I'm a teacher", "I'm busy", "I'm happy"], "answer": 0 },
+    { "type": "gap", "text": "Em ___ giáo viên.", "en": "I'm a teacher.", "answers": ["là"] },
+    { "type": "translate", "direction": "en-vi", "prompt": "What do you do? (to an older man)", "answers": ["Anh làm nghề gì", "Anh làm gì"] },
+    { "type": "reorder", "en": "I teach English at a language centre.", "words": ["Anh", "dạy", "tiếng Anh", "ở", "trung tâm"] },
+    { "type": "tone", "ask": "pick-the-word", "tone": "huyền", "options": ["nghề", "dạy", "giáo"] }
+  ],
+  "writing": {
+    "prompt": "Someone older asks about your job. Say you're an English teacher, where you teach, and that it's tiring but fun.",
+    "model": "Dạ, cháu là giáo viên tiếng Anh. Cháu dạy ở trung tâm. Hơi mệt nhưng vui ạ."
+  }
+}

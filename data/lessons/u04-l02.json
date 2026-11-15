@@ -1,0 +1,47 @@
+{
+  "id": "u04-l02",
+  "unit": 4,
+  "title": "Shopping and bargaining",
+  "goal": "Point at things, ask the price, and ask for a better one.",
+  "verified": false,
+  "tags": ["shopping", "money"],
+  "dialogue": {
+    "title": "At Hàn market",
+    "lines": [
+      { "who": "You", "vi": "Chị ơi, cái áo này bao nhiêu?", "en": "How much is this shirt?" },
+      { "who": "Seller", "vi": "Hai trăm rưỡi em.", "en": "Two hundred and fifty.", "note": "rưỡi = and a half: 250 (thousand). The 'thousand' is understood." },
+      { "who": "You", "vi": "Đắt quá! Bớt cho em đi.", "en": "Too expensive! Give me a discount.", "note": "Bargaining is normal at markets, not in shops with price tags." },
+      { "who": "Seller", "vi": "Thôi, hai trăm hai nhé.", "en": "OK, two-twenty then.", "note": "hai trăm hai = 220." },
+      { "who": "You", "vi": "Hai trăm được không chị?", "en": "Can you do two hundred?" },
+      { "who": "Seller", "vi": "Ừ, được.", "en": "Fine." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Cái này bao nhiêu?", "en": "How much is this?", "register": "neutral", "region": "all" },
+    { "vi": "Đắt quá!", "en": "Too expensive!", "register": "casual", "region": "all", "note": "South/Central: Mắc quá!" },
+    { "vi": "Bớt cho em đi", "en": "Give me a discount (you call yourself em)", "register": "casual", "region": "all" },
+    { "vi": "Hai trăm được không?", "en": "Can you do 200?", "register": "neutral", "region": "all" },
+    { "vi": "Có cái nào rẻ hơn không?", "en": "Is there a cheaper one?", "register": "neutral", "region": "all" }
+  ],
+  "grammar": {
+    "title": "cái này, cái kia; comparing with hơn",
+    "explain": "cái is the counter word for most objects. Add này (this) or kia (that) after the noun: cái áo này = this shirt. To compare, put hơn after the adjective: rẻ hơn = cheaper, to hơn = bigger.",
+    "examples": [
+      { "vi": "Cái kia đẹp hơn.", "en": "That one's nicer." },
+      { "vi": "Có cái nào rẻ hơn không?", "en": "Is there a cheaper one?" },
+      { "vi": "Cái áo này bao nhiêu?", "en": "How much is this shirt?" }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "How do you say 'that shirt'?", "options": ["cái áo kia", "kia cái áo", "áo cái kia"], "answer": 0 },
+    { "type": "gap", "text": "Có cái nào rẻ ___ không?", "en": "Is there a cheaper one?", "answers": ["hơn"] },
+    { "type": "reorder", "en": "How much is this shirt?", "words": ["Cái", "áo", "này", "bao nhiêu"] },
+    { "type": "translate", "direction": "en-vi", "prompt": "Too expensive!", "answers": ["Đắt quá", "Mắc quá"] },
+    { "type": "translate", "direction": "vi-en", "prompt": "Bớt cho em đi.", "answers": ["Give me a discount", "Can you give me a discount", "Discount please", "Lower the price"] },
+    { "type": "tone", "ask": "pick-the-word", "tone": "sắc", "options": ["áo", "rẻ", "đẹp"] }
+  ],
+  "writing": {
+    "prompt": "Ask how much this shirt is, say it's too expensive, and ask if 200,000 is OK.",
+    "model": "Chị ơi, cái áo này bao nhiêu? Đắt quá! Hai trăm được không chị?"
+  }
+}

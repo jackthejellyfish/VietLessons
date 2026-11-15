@@ -21,7 +21,7 @@ function nameTone(container, item) {
     }, label(t)));
 
     container.append(
-      el('p', { class: 'prompt' }, 'Which tone is this?'),
+      el('p', { class: 'prompt muted' }, 'Which tone?'),
       plainVi(item.word, 'p', 'tone-word'),
       el('div', { class: 'options options-grid', role: 'group', 'aria-label': 'Tones' }, buttons),
       fb,
@@ -34,8 +34,7 @@ function nameTone(container, item) {
         if (TONES[i] === answer) { b.classList.add('is-right'); b.prepend('✓ '); }
         else if (TONES[i] === t) { b.classList.add('is-wrong'); b.prepend('✗ '); }
       });
-      fb.replaceChildren(...verdict(correct,
-        el('p', {}, el('span', { lang: 'vi' }, item.word), ` is ${answer}: ${TONE_INFO[answer].desc}. ${TONE_INFO[answer].how}`)));
+      fb.replaceChildren(...verdict(correct, el('p', { class: 'muted' }, `${answer} · ${TONE_INFO[answer].desc}`)));
       resolve({ correct });
     }
   });
@@ -49,8 +48,7 @@ function pickWord(container, item) {
     }, w));
 
     container.append(
-      el('p', { class: 'prompt' }, 'Which word has the ',
-        el('strong', { lang: 'vi' }, item.tone), ` tone (${TONE_INFO[item.tone].desc})?`),
+      el('p', { class: 'prompt' }, 'Which is ', el('strong', { lang: 'vi' }, item.tone), ` (${TONE_INFO[item.tone].desc})?`),
       el('div', { class: 'options', role: 'group', 'aria-label': 'Words' }, buttons),
       fb,
     );

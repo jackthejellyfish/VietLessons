@@ -2,14 +2,14 @@
   "units": [
     { "n": 0, "title": "Sound check", "lessons": ["u00-l01", "u00-l02", "u00-l03"] },
     { "n": 1, "title": "Addressing people and asking age", "lessons": ["u01-l01", "u01-l02", "u01-l03"] },
-    { "n": 2, "title": "Everyday check-ins", "lessons": [] },
-    { "n": 3, "title": "Food, drinks, ordering", "lessons": [] },
-    { "n": 4, "title": "Money, numbers, shopping, Grab", "lessons": [] },
-    { "n": 5, "title": "Time and plans", "lessons": [] },
-    { "n": 6, "title": "Talking about myself", "lessons": [] },
-    { "n": 7, "title": "Opinions, feelings, particles", "lessons": [] },
-    { "n": 8, "title": "Family meals and visits", "lessons": [] },
-    { "n": 9, "title": "Texting, Zalo and abbreviations", "lessons": [] },
-    { "n": 10, "title": "Da Nang decoder", "lessons": [] }
+    { "n": 2, "title": "Everyday check-ins", "lessons": ["u02-l01", "u02-l02", "u02-l03"] },
+    { "n": 3, "title": "Food, drinks, ordering", "lessons": ["u03-l01", "u03-l02", "u03-l03"] },
+    { "n": 4, "title": "Money, numbers, shopping, Grab", "lessons": ["u04-l01", "u04-l02", "u04-l03"] },
+    { "n": 5, "title": "Time and plans", "lessons": ["u05-l01", "u05-l02", "u05-l03"] },
+    { "n": 6, "title": "Talking about myself", "lessons": ["u06-l01", "u06-l02", "u06-l03"] },
+    { "n": 7, "title": "Opinions, feelings, particles", "lessons": ["u07-l01", "u07-l02", "u07-l03"] },
+    { "n": 8, "title": "Family meals and visits", "lessons": ["u08-l01", "u08-l02", "u08-l03"] },
+    { "n": 9, "title": "Texting, Zalo and abbreviations", "lessons": ["u09-l01", "u09-l02", "u09-l03"] },
+    { "n": 10, "title": "Da Nang decoder", "lessons": ["u10-l01", "u10-l02", "u10-l03"] }
   ]
 }

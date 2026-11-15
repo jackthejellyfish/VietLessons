@@ -1,0 +1,46 @@
+{
+  "id": "u08-l02",
+  "unit": 8,
+  "title": "At the table",
+  "goal": "Invite everyone to eat, accept and refuse more food politely.",
+  "verified": false,
+  "tags": ["family", "food"],
+  "dialogue": {
+    "title": "Dinner with your partner's family",
+    "lines": [
+      { "who": "Bác gái", "vi": "Cháu ngồi đi, ăn cơm thôi.", "en": "Sit down, let's eat." },
+      { "who": "You", "vi": "Cháu mời hai bác ăn cơm ạ.", "en": "Please, go ahead and eat.", "note": "Before eating, the younger person invites the older ones: mời + people + ăn cơm. hai bác = both of you." },
+      { "who": "Bác trai", "vi": "Ừ, cả nhà ăn đi. Cháu ăn thêm cá đi.", "en": "Yes, everyone eat. Have some more fish.", "note": "Hosts keep offering food. ăn thêm = have more." },
+      { "who": "You", "vi": "Dạ, cháu ăn nhiều rồi ạ. Ngon lắm ạ.", "en": "I've had plenty. It's delicious." },
+      { "who": "Bác gái", "vi": "Ăn nữa đi, đừng ngại.", "en": "Have more, don't be shy.", "note": "ngại = shy, hesitant." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Cháu mời cả nhà ăn cơm ạ", "en": "Please, everyone eat (said before the meal)", "register": "polite", "region": "all" },
+    { "vi": "Ăn thêm đi", "en": "Have some more", "register": "casual", "region": "all" },
+    { "vi": "Cháu no rồi ạ", "en": "I'm full, thank you", "register": "polite", "region": "all" },
+    { "vi": "Đừng ngại", "en": "Don't be shy", "register": "casual", "region": "all" },
+    { "vi": "Ngon lắm ạ", "en": "It's delicious (polite)", "register": "polite", "region": "all" }
+  ],
+  "grammar": {
+    "title": "mời: inviting and offering",
+    "explain": "mời means 'invite' or 'please, go ahead'. Before a family meal the younger people invite everyone older: Con mời bố, con mời mẹ… As a guest, Cháu mời cả nhà ăn cơm ạ covers everyone. It's also how you offer things: Mời anh uống trà.",
+    "examples": [
+      { "vi": "Mời anh uống trà.", "en": "Please have some tea." },
+      { "vi": "Cháu mời bác ăn cơm ạ.", "en": "Please, go ahead and eat (to an older person)." },
+      { "vi": "Mời vào!", "en": "Come in!" }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "Before eating with your partner's family, you say:", "options": ["Cháu mời cả nhà ăn cơm ạ.", "Tôi ăn đây.", "Ăn đi!"], "answer": 0 },
+    { "type": "gap", "text": "Cháu no ___ ạ.", "en": "I'm full, thank you.", "answers": ["rồi"] },
+    { "type": "translate", "direction": "en-vi", "prompt": "Please have some tea (to an older man)", "answers": ["Mời anh uống trà", "Mời bác uống trà", "Mời chú uống trà"] },
+    { "type": "reorder", "en": "Have some more fish.", "words": ["Ăn", "thêm", "cá", "đi"] },
+    { "type": "translate", "direction": "vi-en", "prompt": "Đừng ngại.", "answers": ["Don't be shy", "Don't be shy.", "Don't hesitate"] },
+    { "type": "tone", "word": "đừng", "ask": "name-the-tone" }
+  ],
+  "writing": {
+    "prompt": "At dinner with an older couple: invite them to eat, say it's delicious, and say you're full.",
+    "model": "Cháu mời hai bác ăn cơm ạ. Ngon lắm ạ. Cháu no rồi ạ."
+  }
+}

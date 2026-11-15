@@ -11,7 +11,7 @@ export function render(container, item) {
 
     container.append(el('div', { class: 'stack-sm' },
       el('p', { class: 'prompt' }, item.prompt),
-      item.vi && renderVi(item.vi, 'p', 'vi-big'),
+      item.vi && renderVi(item.vi, 'p', 'ex-vi'),
       el('div', { class: 'options', role: 'group', 'aria-label': 'Options' }, buttons),
       fb,
     ));

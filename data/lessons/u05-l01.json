@@ -1,0 +1,46 @@
+{
+  "id": "u05-l01",
+  "unit": 5,
+  "title": "Time and plans",
+  "goal": "Tell the time and make a plan for later.",
+  "verified": false,
+  "tags": ["time", "plans"],
+  "dialogue": {
+    "title": "Making a coffee plan",
+    "lines": [
+      { "who": "Hương", "vi": "Mai anh có rảnh không?", "en": "Are you free tomorrow?" },
+      { "who": "You", "vi": "Buổi sáng anh bận, buổi chiều thì rảnh.", "en": "Busy in the morning, free in the afternoon.", "note": "thì marks the contrast." },
+      { "who": "Hương", "vi": "Ba giờ chiều đi cà phê nhé?", "en": "Coffee at three?", "note": "đi cà phê = go for coffee, a very common plan." },
+      { "who": "You", "vi": "Ừ, ở đâu?", "en": "OK, where?" },
+      { "who": "Hương", "vi": "Quán cũ nhé.", "en": "The usual place.", "note": "quán cũ = the old (usual) café." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Mấy giờ rồi?", "en": "What time is it?", "register": "neutral", "region": "all", "note": "Literally 'how many hours already?'" },
+    { "vi": "Mai anh có rảnh không?", "en": "Are you free tomorrow? (to an older man)", "register": "neutral", "region": "all" },
+    { "vi": "ba giờ chiều", "en": "3 p.m.", "register": "neutral", "region": "all" },
+    { "vi": "hôm nay, hôm qua, ngày mai", "en": "today, yesterday, tomorrow", "register": "neutral", "region": "all", "note": "ngày mai is usually just mai." },
+    { "vi": "Đi cà phê không?", "en": "Fancy a coffee?", "register": "casual", "region": "all" }
+  ],
+  "grammar": {
+    "title": "Telling the time",
+    "explain": "giờ = o'clock, rưỡi = half past: ba giờ rưỡi = 3:30. Add the part of the day after it: sáng (morning), trưa (midday), chiều (afternoon), tối (evening). Time words usually go at the start of the sentence: Tối nay em rảnh không?",
+    "examples": [
+      { "vi": "Bây giờ là ba giờ rưỡi.", "en": "It's half past three." },
+      { "vi": "Tối nay em rảnh không?", "en": "Are you free tonight?" },
+      { "vi": "Sáng mai anh đi làm.", "en": "I'm working tomorrow morning." }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "How do you say 3:30?", "options": ["ba giờ rưỡi", "ba rưỡi giờ", "giờ ba rưỡi"], "answer": 0 },
+    { "type": "gap", "text": "Mấy ___ rồi?", "en": "What time is it?", "answers": ["giờ"] },
+    { "type": "match", "pairs": [["sáng", "morning"], ["trưa", "midday"], ["chiều", "afternoon"], ["tối", "evening"]] },
+    { "type": "translate", "direction": "en-vi", "prompt": "Are you free tomorrow? (to someone younger)", "answers": ["Mai em có rảnh không", "Mai em rảnh không", "Ngày mai em có rảnh không"] },
+    { "type": "reorder", "en": "Coffee at 3 p.m.?", "words": ["Ba giờ", "chiều", "đi", "cà phê", "nhé"] },
+    { "type": "tone", "word": "rưỡi", "ask": "name-the-tone" }
+  ],
+  "writing": {
+    "prompt": "Ask a younger friend if she's free tomorrow afternoon and suggest coffee at four.",
+    "model": "Chiều mai em có rảnh không? Bốn giờ đi cà phê nhé."
+  }
+}

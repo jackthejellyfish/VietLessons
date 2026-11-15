@@ -27,13 +27,13 @@ export async function runSet(container, items, ctx) {
     const bar = el('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(items.length), 'aria-valuenow': String(i), 'aria-label': 'Exercises done' },
       el('span', { style: `width: ${(i / items.length) * 100}%` }));
     container.replaceChildren(
-      el('p', { class: 'muted small ex-count' }, `Question ${i + 1} of ${items.length}`),
+      el('p', { class: 'muted small ex-count' }, `${i + 1} / ${items.length}`),
       bar,
       area,
     );
     const res = await renderExercise(area, items[i], ctx);
 
-    const next = el('button', { class: 'btn', type: 'button' }, i === items.length - 1 ? 'See results' : 'Next');
+    const next = el('button', { class: 'btn', type: 'button' }, i === items.length - 1 ? 'Finish' : 'Next');
     area.append(el('div', { class: 'row ex-next' }, next));
     next.focus();
     await new Promise((r) => next.addEventListener('click', r, { once: true }));

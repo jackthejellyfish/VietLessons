@@ -11,8 +11,8 @@ export function render(container, item, ctx) {
   const fb = el('div', { class: 'feedback', 'aria-live': 'polite' });
 
   const form = el('form', { class: 'stack-sm' },
-    el('p', { class: 'prompt' }, toVi ? 'Say it in Vietnamese:' : 'What does this mean in English?'),
-    toVi ? el('p', { class: 'translate-src' }, item.prompt) : renderVi(item.prompt, 'p', 'vi-big'),
+    el('p', { class: 'prompt muted' }, toVi ? 'In Vietnamese:' : 'In English:'),
+    toVi ? el('p', { class: 'translate-src' }, item.prompt) : renderVi(item.prompt, 'p', 'ex-vi'),
     el('div', { class: 'answer-row' },
       input,
       el('button', { class: 'btn', type: 'submit' }, 'Check'),
@@ -34,9 +34,9 @@ export function render(container, item, ctx) {
           type: 'button', class: 'btn btn-small btn-secondary',
           onclick: () => {
             res.correct = true;
-            btn.replaceWith(el('p', { class: 'ok-text' }, '✓ Counted as correct.'));
+            btn.replaceWith(el('p', { class: 'ok-text' }, '✓'));
           },
-        }, 'My answer means the same: count it');
+        }, 'Mine is right too');
         fb.append(btn);
       }
     },

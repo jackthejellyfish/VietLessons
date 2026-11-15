@@ -1,0 +1,46 @@
+{
+  "id": "u03-l01",
+  "unit": 3,
+  "title": "Ordering food and drinks",
+  "goal": "Order with Cho + you + number + counter word + food.",
+  "verified": false,
+  "tags": ["food", "ordering"],
+  "dialogue": {
+    "title": "A mì Quảng place",
+    "lines": [
+      { "who": "Staff", "vi": "Anh chị dùng gì ạ?", "en": "What would you like?", "note": "dùng is a polite word for eat/drink, used by staff." },
+      { "who": "You", "vi": "Cho anh hai tô mì Quảng.", "en": "Two bowls of mì Quảng, please.", "note": "tô = bowl (Centre/South). In Hanoi: bát." },
+      { "who": "Staff", "vi": "Dạ. Anh chị uống gì không ạ?", "en": "Anything to drink?" },
+      { "who": "You", "vi": "Cho anh một chai nước suối với một ly trà đá.", "en": "A bottle of water and an iced tea.", "note": "với = and / with." },
+      { "who": "Staff", "vi": "Dạ, anh chị chờ chút ạ.", "en": "Coming right up." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Cho anh hai tô mì Quảng", "en": "Two bowls of mì Quảng, please", "register": "neutral", "region": "all", "note": "tô (Centre/South) = bát (North)." },
+    { "vi": "một chai nước suối", "en": "a bottle of mineral water", "register": "neutral", "region": "all" },
+    { "vi": "một ly trà đá", "en": "a glass of iced tea", "register": "neutral", "region": "all" },
+    { "vi": "Anh chị dùng gì ạ?", "en": "What would you like? (staff to customers)", "register": "polite", "region": "all" },
+    { "vi": "Cho em thêm một chai nữa", "en": "One more bottle, please (you call yourself em)", "register": "neutral", "region": "all" }
+  ],
+  "grammar": {
+    "title": "Number + counter word + noun",
+    "explain": "You can't say 'two coffee'. Put a counter word between the number and the thing: hai ly cà phê = two glasses of coffee. Common ones: ly or cốc (glass), chai (bottle), tô or bát (bowl), đĩa (plate), cái (most objects), con (animals).",
+    "examples": [
+      { "vi": "Một ly cà phê sữa.", "en": "One milk coffee." },
+      { "vi": "Hai chai bia.", "en": "Two bottles of beer." },
+      { "vi": "Ba đĩa cơm gà.", "en": "Three plates of chicken rice." }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "Which counter word goes with bottles of beer?", "options": ["chai", "tô", "con"], "answer": 0 },
+    { "type": "gap", "text": "Cho anh một ___ nước suối.", "en": "A bottle of water, please.", "answers": ["chai"] },
+    { "type": "reorder", "en": "Two glasses of iced tea, please (you call yourself em).", "words": ["Cho", "em", "hai", "ly", "trà đá"] },
+    { "type": "translate", "direction": "en-vi", "prompt": "One more bottle, please (you call yourself anh)", "answers": ["Cho anh thêm một chai nữa", "Cho anh thêm chai nữa", "Cho anh thêm một chai nữa nhé"] },
+    { "type": "match", "pairs": [["ly", "glass"], ["chai", "bottle"], ["tô", "bowl"], ["đĩa", "plate"]] },
+    { "type": "tone", "word": "đĩa", "ask": "name-the-tone" }
+  ],
+  "writing": {
+    "prompt": "Order two bowls of mì Quảng, one iced tea and one bottle of water.",
+    "model": "Cho anh hai tô mì Quảng, một ly trà đá với một chai nước suối nhé."
+  }
+}

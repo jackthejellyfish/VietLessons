@@ -1,0 +1,47 @@
+{
+  "id": "u10-l03",
+  "unit": 10,
+  "title": "tui, mần, vô, mạ",
+  "goal": "Understand everyday Central words for I, do, go in and mum.",
+  "verified": false,
+  "tags": ["da nang"],
+  "dialogue": {
+    "title": "Chatting with a neighbour",
+    "lines": [
+      { "who": "Cô", "vi": "Tui nghe nói cháu dạy tiếng Anh hả?", "en": "I hear you teach English?", "note": "tui = tôi." },
+      { "who": "You", "vi": "Dạ, đúng rồi cô.", "en": "Yes, that's right." },
+      { "who": "Cô", "vi": "Con tui cũng muốn học. Mần răng đăng ký?", "en": "My kid wants to learn too. How do you sign up?", "note": "mần = làm. Mần răng = làm sao (how)." },
+      { "who": "You", "vi": "Dạ, cô vô trung tâm hỏi là được ạ.", "en": "Just go into the centre and ask.", "note": "vô = vào (go in). Also Southern." },
+      { "who": "Cô", "vi": "Rứa hả? Cảm ơn cháu nghe.", "en": "Really? Thanks." }
+    ]
+  },
+  "phrases": [
+    { "vi": "tui", "standard": "tôi", "en": "I", "register": "casual", "region": "central", "note": "Also very common in the South." },
+    { "vi": "mần", "standard": "làm", "en": "do / make / work", "register": "casual", "region": "central" },
+    { "vi": "Mần răng?", "standard": "Làm sao?", "en": "How? / What do I do?", "register": "casual", "region": "central" },
+    { "vi": "vô", "standard": "vào", "en": "go in, enter", "register": "casual", "region": "central", "note": "Also Southern." },
+    { "vi": "mạ", "standard": "mẹ", "en": "mum", "register": "casual", "region": "central" },
+    { "vi": "Rứa hả?", "standard": "Thế à?", "en": "Really? / Is that so?", "register": "casual", "region": "central" }
+  ],
+  "grammar": {
+    "title": "Two versions of one sentence",
+    "explain": "Swap the Central words back to standard and you have normal Vietnamese: Mần chi rứa? = Làm gì vậy? Listen for tui, mần and vô, plus mô, răng, chi, rứa from the earlier lessons. Locals understand standard Vietnamese perfectly, so keep speaking it; just learn to hear these.",
+    "examples": [
+      { "vi": "Vô đây!", "en": "Come in here! (= Vào đây!)" },
+      { "vi": "Tui không biết.", "en": "I don't know. (= Tôi không biết.)" },
+      { "vi": "Mần chi rứa?", "en": "What are you doing? (= Làm gì vậy?)" }
+    ]
+  },
+  "exercises": [
+    { "type": "match", "rightLang": "vi", "pairs": [["tui", "tôi"], ["mần", "làm"], ["vô", "vào"], ["mạ", "mẹ"]] },
+    { "type": "choose", "prompt": "“Mần răng?” means:", "options": ["Làm sao?", "Làm gì?", "Ở đâu?"], "answer": 0 },
+    { "type": "gap", "text": "Cô ___ trung tâm hỏi là được.", "en": "Just go into the centre and ask. (Central)", "answers": ["vô"] },
+    { "type": "translate", "direction": "vi-en", "prompt": "Tui không biết.", "answers": ["I don't know", "I don't know."] },
+    { "type": "choose", "prompt": "Someone says “Rứa hả?”. They mean:", "optionsLang": "en", "options": ["Really?", "Where?", "Hurry up!"], "answer": 0 },
+    { "type": "translate", "direction": "en-vi", "prompt": "What are you doing? (standard)", "answers": ["Làm gì vậy", "Làm gì thế", "Đang làm gì thế", "Đang làm gì vậy", "Đang làm gì đấy"] }
+  ],
+  "writing": {
+    "prompt": "Rewrite in standard Vietnamese: “Mần chi rứa? Vô đây ngồi nè!”",
+    "model": "Làm gì vậy? Vào đây ngồi này!"
+  }
+}

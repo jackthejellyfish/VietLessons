@@ -2,8 +2,9 @@
 // blocked (private mode, full disk) and must never crash the app.
 import { nfc, norm } from './vi.js';
 
+const LEGACY_BANK = 'vd.bank.v1';
 const KEYS = {
-  bank: 'vd.bank.v1',
+  bank: 'vd.bank.v2',
   progress: 'vd.progress.v1',
   settings: 'vd.settings.v1',
 };
@@ -137,10 +138,32 @@ export function longestStreak(days) {
 }
 
 // ---------- Bank ----------
+// An entry is one free-text note: { id, text, shaky, added, updated }.
+// v1 entries had separate vi/en/note/tags/region/source fields; they're
+// converted to text on first read (the v1 key is left untouched as a backup).
 
 export function getBank() {
-  const b = read(KEYS.bank, []);
+  let b = read(KEYS.bank, null);
+  if (b == null) {
+    const old = read(LEGACY_BANK, null);
+    if (Array.isArray(old) && old.length) {
+      b = old.map(cleanEntry).filter(Boolean);
+      saveBank(b);
+    }
+  }
   return Array.isArray(b) ? b : [];
+}
+
+// Split a note into a front (the Vietnamese) and back (the meaning):
+// either side of " = " or " - " on the first line, or else first line vs the rest.
+export function splitNote(text) {
+  const t = nfc(text).trim();
+  const nl = t.indexOf('\n');
+  const first = nl < 0 ? t : t.slice(0, nl);
+  const m = first.match(/^(.+?)\s+[=–—-]\s+(.+)$/);
+  if (m) return { front: m[1].trim(), back: (m[2] + (nl < 0 ? '' : t.slice(nl))).trim() };
+  if (nl > 0) return { front: first.trim(), back: t.slice(nl + 1).trim() };
+  return { front: t, back: '' };
 }
 
 function saveBank(bank) {
@@ -154,47 +177,34 @@ function newId(bank) {
   return 'b_' + t;
 }
 
-function cleanTags(tags) {
-  const list = Array.isArray(tags) ? tags : String(tags ?? '').split(',');
-  const out = [];
-  for (const t of list) {
-    const tag = nfc(t).trim().toLocaleLowerCase('vi');
-    if (tag && !out.includes(tag)) out.push(tag);
-  }
-  return out;
-}
-
-// Turn any input object into a valid bank entry, or null if vi/en are missing.
+// Turn any input (a new-style entry or an old vi/en one) into a valid entry, or null if empty.
 export function cleanEntry(raw) {
   if (!raw || typeof raw !== 'object') return null;
-  const vi = nfc(raw.vi).trim();
-  const en = nfc(raw.en).trim();
-  if (!vi || !en) return null;
+  const text = typeof raw.text === 'string'
+    ? nfc(raw.text).trim()
+    : [raw.vi && raw.en ? `${raw.vi} = ${raw.en}` : raw.vi || raw.en, raw.note]
+        .map((s) => nfc(s).trim()).filter(Boolean).join('\n');
+  if (!text) return null;
   const now = new Date().toISOString();
   return {
     id: typeof raw.id === 'string' && raw.id ? raw.id : '',
-    vi,
-    en,
-    note: nfc(raw.note).trim(),
-    tags: cleanTags(raw.tags),
-    region: REGIONS.includes(raw.region) ? raw.region : 'all',
-    source: nfc(raw.source).trim(),
+    text,
     shaky: !!raw.shaky,
     added: typeof raw.added === 'string' ? raw.added : now,
     updated: typeof raw.updated === 'string' ? raw.updated : now,
   };
 }
 
-// Existing entry with the same norm(vi), ignoring `exceptId`.
-export function findDuplicate(vi, exceptId = null) {
-  const k = norm(vi);
-  return getBank().find((e) => e.id !== exceptId && norm(e.vi) === k) || null;
+// Existing entry with the same front (ignoring case/spacing), other than `exceptId`.
+export function findDuplicate(text, exceptId = null) {
+  const k = norm(splitNote(text).front);
+  return getBank().find((e) => e.id !== exceptId && norm(splitNote(e.text).front) === k) || null;
 }
 
-// Returns the saved entry, or null if invalid or storage failed.
-export function addEntry(data) {
+// Returns the saved entry, or null if empty or storage failed.
+export function addEntry(text) {
   const bank = getBank();
-  const entry = cleanEntry({ ...data, id: '', added: null, updated: null });
+  const entry = cleanEntry({ text, shaky: false });
   if (!entry) return null;
   entry.id = newId(bank);
   bank.push(entry);

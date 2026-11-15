@@ -1,0 +1,46 @@
+{
+  "id": "u05-l02",
+  "unit": 5,
+  "title": "Past, now, later: đã, đang, sẽ",
+  "goal": "Say what you did, are doing and will do.",
+  "verified": false,
+  "tags": ["time"],
+  "dialogue": {
+    "title": "A phone call",
+    "lines": [
+      { "who": "Nam", "vi": "Alo, anh đang làm gì đấy?", "en": "Hi, what are you doing?" },
+      { "who": "You", "vi": "Anh đang nấu cơm. Có chuyện gì không?", "en": "I'm cooking. What's up?", "note": "Có chuyện gì không? = is something up?" },
+      { "who": "Nam", "vi": "Cuối tuần này em sẽ đi Hội An. Anh đi không?", "en": "I'm going to Hội An this weekend. Want to come?" },
+      { "who": "You", "vi": "Anh đã đi Hội An tháng trước rồi. Lần này anh ở nhà.", "en": "I went last month. I'll stay home this time." },
+      { "who": "Nam", "vi": "Ừ, không sao.", "en": "OK, no worries." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Anh đang làm gì đấy?", "en": "What are you doing? (to an older man)", "register": "casual", "region": "all" },
+    { "vi": "Có chuyện gì không?", "en": "What's up? / Is something wrong?", "register": "neutral", "region": "all" },
+    { "vi": "Cuối tuần này", "en": "this weekend", "register": "neutral", "region": "all" },
+    { "vi": "Em sẽ đi Hội An", "en": "I'm going to Hội An", "register": "neutral", "region": "all" },
+    { "vi": "Không sao", "en": "No worries / it's fine", "register": "neutral", "region": "all" }
+  ],
+  "grammar": {
+    "title": "đã, đang, sẽ: optional time markers",
+    "explain": "Verbs never change. Put đã before a verb for the past, đang for right now, sẽ for the future. They're often left out when the time is already clear: Hôm qua anh đi biển (Yesterday I went to the beach) needs no đã.",
+    "examples": [
+      { "vi": "Anh đã ăn rồi.", "en": "I've already eaten." },
+      { "vi": "Em đang học tiếng Việt.", "en": "I'm studying Vietnamese." },
+      { "vi": "Mai anh sẽ gọi em.", "en": "I'll call you tomorrow." }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "Which word marks 'right now'?", "options": ["đã", "đang", "sẽ"], "answer": 1 },
+    { "type": "gap", "text": "Mai anh ___ gọi em.", "en": "I'll call you tomorrow.", "answers": ["sẽ"] },
+    { "type": "gap", "text": "Em ___ nấu cơm.", "en": "I'm cooking (right now).", "answers": ["đang"] },
+    { "type": "translate", "direction": "en-vi", "prompt": "No worries", "answers": ["Không sao", "Không sao đâu"] },
+    { "type": "reorder", "en": "This weekend I'm going to Hội An.", "words": ["Cuối tuần", "này", "em", "sẽ", "đi", "Hội An"] },
+    { "type": "tone", "ask": "pick-the-word", "tone": "ngang", "options": ["đã", "đang", "sẽ"] }
+  ],
+  "writing": {
+    "prompt": "Say what you're doing now, what you did yesterday, and what you'll do tomorrow.",
+    "model": "Bây giờ anh đang học tiếng Việt. Hôm qua anh đi biển. Mai anh sẽ đi làm."
+  }
+}

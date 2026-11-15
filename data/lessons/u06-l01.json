@@ -1,0 +1,47 @@
+{
+  "id": "u06-l01",
+  "unit": 6,
+  "title": "Where I'm from",
+  "goal": "Say where you're from, where you live, and how long you've been here.",
+  "verified": false,
+  "tags": ["about me"],
+  "dialogue": {
+    "title": "Chatting with a café owner",
+    "lines": [
+      { "who": "Chú", "vi": "Cháu là người nước nào?", "en": "Where are you from?", "note": "Literally 'person of which country?'" },
+      { "who": "You", "vi": "Dạ, cháu là người Anh.", "en": "I'm English.", "note": "Swap in your country: người Mỹ, người Úc, người Canada…" },
+      { "who": "Chú", "vi": "Cháu ở Đà Nẵng lâu chưa?", "en": "Have you been in Da Nang long?" },
+      { "who": "You", "vi": "Dạ, cháu ở đây được hai năm rồi.", "en": "I've been here two years.", "note": "được + length of time + rồi = for … now." },
+      { "who": "Chú", "vi": "Thích Đà Nẵng không?", "en": "Do you like Da Nang?" },
+      { "who": "You", "vi": "Dạ, thích lắm ạ.", "en": "Yes, very much." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Anh là người nước nào?", "en": "Where are you from? (to an older man)", "register": "neutral", "region": "all" },
+    { "vi": "Em là người Anh", "en": "I'm English (you call yourself em)", "register": "neutral", "region": "all", "note": "Mỹ = USA, Úc = Australia, Pháp = France." },
+    { "vi": "Anh sống ở Đà Nẵng", "en": "I live in Da Nang", "register": "neutral", "region": "all" },
+    { "vi": "được hai năm rồi", "en": "for two years now", "register": "neutral", "region": "all" },
+    { "vi": "Thích lắm", "en": "I really like it", "register": "casual", "region": "all" }
+  ],
+  "grammar": {
+    "title": "… phải không? (… right?)",
+    "explain": "Add phải không? to the end of a statement to check it: Anh là người Anh, phải không? = You're English, right? Answer Phải or Đúng rồi (yes, right), or Không phải (no).",
+    "examples": [
+      { "vi": "Anh là người Anh, phải không?", "en": "You're English, right?" },
+      { "vi": "Đúng rồi.", "en": "That's right." },
+      { "vi": "Em ở Đà Nẵng, phải không?", "en": "You live in Da Nang, right?" }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "How do you ask 'Where are you from?'", "options": ["Anh là người nước nào?", "Anh là nước gì?", "Anh nước người nào?"], "answer": 0 },
+    { "type": "gap", "text": "Anh là người Anh, phải ___?", "en": "You're English, right?", "answers": ["không"] },
+    { "type": "translate", "direction": "en-vi", "prompt": "I live in Da Nang (you call yourself anh)", "answers": ["Anh sống ở Đà Nẵng", "Anh ở Đà Nẵng"] },
+    { "type": "reorder", "en": "I've been here two years.", "words": ["Anh", "ở", "đây", "được", "hai năm", "rồi"] },
+    { "type": "choose", "prompt": "Answer “Anh là người Mỹ, phải không?” if you're not American:", "options": ["Không phải.", "Chưa.", "Không có."], "answer": 0 },
+    { "type": "tone", "word": "Nẵng", "ask": "name-the-tone" }
+  ],
+  "writing": {
+    "prompt": "Say where you're from, that you live in Da Nang, and for how long.",
+    "model": "Anh là người Anh. Anh sống ở Đà Nẵng được hai năm rồi."
+  }
+}

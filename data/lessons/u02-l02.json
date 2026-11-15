@@ -1,0 +1,46 @@
+{
+  "id": "u02-l02",
+  "unit": 2,
+  "title": "Catching up",
+  "goal": "Catch up with someone you haven't seen for a while, and know when khỏe không fits.",
+  "verified": false,
+  "tags": ["greetings"],
+  "dialogue": {
+    "title": "Meeting an old friend",
+    "lines": [
+      { "who": "Minh", "vi": "Lâu lắm không gặp! Dạo này anh thế nào?", "en": "Long time no see! How have you been?", "note": "dạo này = lately." },
+      { "who": "You", "vi": "Anh vẫn bình thường. Còn em, có khỏe không?", "en": "Same as usual. And you, are you well?", "note": "khỏe không fits here because you haven't seen each other for a while." },
+      { "who": "Minh", "vi": "Em khỏe. Dạo này em bận lắm.", "en": "I'm well. I've been really busy lately.", "note": "lắm after an adjective = very." },
+      { "who": "You", "vi": "Bận gì thế?", "en": "Busy with what?" },
+      { "who": "Minh", "vi": "Công việc thôi anh ạ.", "en": "Just work." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Lâu lắm không gặp!", "en": "Long time no see!", "register": "casual", "region": "all" },
+    { "vi": "Dạo này thế nào?", "en": "How have things been lately?", "register": "neutral", "region": "all", "note": "South: Dạo này sao rồi?" },
+    { "vi": "Có khỏe không?", "en": "Are you well?", "register": "neutral", "region": "all", "note": "For catching up after a while, or asking older relatives. Not an everyday 'hi'." },
+    { "vi": "Vẫn bình thường", "en": "Same as usual / fine", "register": "neutral", "region": "all" },
+    { "vi": "Bận lắm", "en": "Really busy", "register": "casual", "region": "all" }
+  ],
+  "grammar": {
+    "title": "có … không? yes/no questions",
+    "explain": "Put có before the verb or adjective and không at the end to ask yes or no. Answer with the verb itself: Có khỏe không? → Khỏe. Có bận không? → Không bận. In casual speech có is often dropped: Khỏe không?",
+    "examples": [
+      { "vi": "Em có khỏe không?", "en": "Are you well?" },
+      { "vi": "Anh có bận không?", "en": "Are you busy?" },
+      { "vi": "Dạ, em không bận.", "en": "No, I'm not busy." }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "When does “Bạn khỏe không?” sound most natural?", "optionsLang": "en", "options": ["Greeting a colleague every morning", "Meeting a friend you haven't seen for months", "Ordering in a café"], "answer": 1, "why": "It's a real question about how someone is, so it's for catching up." },
+    { "type": "gap", "text": "Anh có bận ___?", "en": "Are you busy?", "answers": ["không"] },
+    { "type": "translate", "direction": "en-vi", "prompt": "Long time no see!", "answers": ["Lâu lắm không gặp", "Lâu rồi không gặp"] },
+    { "type": "reorder", "en": "How have you been lately? (to an older man)", "words": ["Dạo này", "anh", "thế nào"] },
+    { "type": "match", "pairs": [["bận", "busy"], ["khỏe", "well, healthy"], ["mệt", "tired"], ["vui", "happy"]] },
+    { "type": "tone", "ask": "pick-the-word", "tone": "ngã", "options": ["vẫn", "bận", "lắm"] }
+  ],
+  "writing": {
+    "prompt": "You meet a younger friend after months apart. Say long time no see, ask how she's been, and say you've been busy.",
+    "model": "Lâu lắm không gặp! Dạo này em thế nào? Anh bận lắm."
+  }
+}

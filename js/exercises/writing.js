@@ -4,12 +4,12 @@
 import { el, renderVi } from '../ui.js';
 import { nfc, didYouMean } from '../vi.js';
 
-const CHECKS = ['Pronouns right', 'Particle used (ạ, nhé, nha…)', 'Tones and marks checked'];
+const CHECKS = ['Pronouns', 'Particles', 'Tones'];
 
 export function render(container, writing, ctx) {
   return new Promise((resolve) => {
     const area = el('textarea', {
-      id: 'writing-text', lang: 'vi', rows: 4, class: 'vi-input',
+      id: 'writing-text', lang: 'vi', rows: 4, class: 'vi-input writing-input', 'aria-label': 'Your Vietnamese',
       autocapitalize: 'sentences', autocorrect: 'off', spellcheck: 'false',
     });
     const result = el('div', { class: 'stack', hidden: true, tabindex: '-1' });
@@ -20,9 +20,8 @@ export function render(container, writing, ctx) {
       writing.hint && el('details', {},
         el('summary', {}, 'Hint'),
         el('p', { class: 'muted' }, writing.hint)),
-      el('label', { for: 'writing-text', class: 'field-label' }, 'Your Vietnamese'),
       area,
-      el('div', { class: 'row' }, el('button', { class: 'btn', type: 'submit' }, 'Check my writing'), msg),
+      el('div', { class: 'row' }, el('button', { class: 'btn', type: 'submit' }, 'Check'), msg),
     );
 
     form.addEventListener('submit', (e) => {
@@ -43,29 +42,24 @@ export function render(container, writing, ctx) {
         if (guesses.length) {
           syl.classList.add('flagged');
           syl.title = `Did you mean ${guesses.join(' or ')}?`;
-          flags.push([syl.textContent, guesses]);
+          flags.push([syl.textContent.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, ''), guesses]);
         }
       }
 
-      const flagList = flags.length
-        ? el('div', { class: 'flags' },
-            el('p', { class: 'warn-text' }, `${flags.length} ${flags.length === 1 ? 'word looks' : 'words look'} like a known word with marks missing or different:`),
-            el('ul', {}, flags.map(([w, g]) => el('li', {},
-              el('span', { lang: 'vi' }, w), ' → ',
-              ...g.flatMap((x, i) => [i ? ' or ' : '', el('strong', { lang: 'vi' }, x)]),
-              '?'))))
-        : el('p', { class: 'muted small' }, 'No obvious missing marks. (This only checks words that appear in your lessons and bank.)');
+      // Words that look like a known word with marks missing or different.
+      const flagList = flags.length > 0 && el('ul', { class: 'flags' }, flags.map(([w, g]) => el('li', { lang: 'vi' },
+        w, ' → ', ...g.flatMap((x, i) => [i ? ' / ' : '', el('strong', {}, x)]), '?')));
 
       const boxes = CHECKS.map((c, i) => el('label', { class: 'check' },
         el('input', { type: 'checkbox', id: `wcheck-${i}` }), ' ', c));
 
-      result.replaceChildren(
+      result.replaceChildren(...[
         el('div', { class: 'grid-2' },
           el('div', { class: 'card card-flat' }, el('h3', {}, 'Yours'), mine),
-          el('div', { class: 'card card-flat' }, el('h3', {}, 'Model answer'), renderVi(writing.model, 'p', 'writing-out')),
+          el('div', { class: 'card card-flat' }, el('h3', {}, 'Model'), renderVi(writing.model, 'p', 'writing-out')),
         ),
         flagList,
-        el('fieldset', { class: 'self-check' }, el('legend', {}, 'Check yourself'), boxes),
+        el('fieldset', { class: 'self-check' }, el('legend', { class: 'sr-only' }, 'Check yourself'), boxes),
         el('div', { class: 'row' },
           el('button', {
             class: 'btn', type: 'button',
@@ -73,13 +67,13 @@ export function render(container, writing, ctx) {
               result.querySelectorAll('button').forEach((b) => (b.disabled = true));
               resolve({ done: true, text, checks: boxes.map((b) => b.querySelector('input').checked) });
             },
-          }, 'Mark done'),
+          }, 'Done'),
           el('button', {
             class: 'btn btn-secondary', type: 'button',
             onclick: () => { result.hidden = true; form.hidden = false; area.focus(); },
-          }, 'Edit and check again'),
+          }, 'Edit'),
         ),
-      );
+      ].filter(Boolean));
       form.hidden = true;
       result.hidden = false;
       result.focus();

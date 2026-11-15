@@ -1,0 +1,46 @@
+{
+  "id": "u03-l03",
+  "unit": 3,
+  "title": "Paying and saying it was good",
+  "goal": "Ask for the bill, react to food, and say you're full.",
+  "verified": false,
+  "tags": ["food"],
+  "dialogue": {
+    "title": "End of the meal",
+    "lines": [
+      { "who": "You", "vi": "Em ơi, tính tiền!", "en": "Excuse me, the bill please!", "note": "Also common: Em ơi, thanh toán." },
+      { "who": "Staff", "vi": "Dạ, của anh hết hai trăm nghìn ạ.", "en": "That's two hundred thousand.", "note": "của anh hết … = yours comes to …" },
+      { "who": "You", "vi": "Đây em. Ngon lắm, anh no quá!", "en": "Here you go. Really good, I'm stuffed!" },
+      { "who": "Staff", "vi": "Dạ, cảm ơn anh. Lần sau anh lại ghé nhé.", "en": "Thank you. Come again.", "note": "ghé = drop by." },
+      { "who": "You", "vi": "Chắc chắn rồi!", "en": "Definitely!" }
+    ]
+  },
+  "phrases": [
+    { "vi": "Em ơi, tính tiền", "en": "Excuse me, the bill", "register": "neutral", "region": "all" },
+    { "vi": "Ngon lắm", "en": "Really delicious", "register": "casual", "region": "all" },
+    { "vi": "No quá", "en": "I'm so full", "register": "casual", "region": "all" },
+    { "vi": "Hơi cay", "en": "A bit spicy", "register": "neutral", "region": "all", "note": "hơi = a bit." },
+    { "vi": "Chắc chắn rồi", "en": "Definitely / for sure", "register": "casual", "region": "all" }
+  ],
+  "grammar": {
+    "title": "Very: rất, lắm, quá",
+    "explain": "rất goes before the adjective (rất ngon) and sounds a bit plain. In speech people prefer lắm after it (ngon lắm), or quá after it (ngon quá!), which is more excited: 'so good!'. hơi before means 'a bit' (hơi cay).",
+    "examples": [
+      { "vi": "Ngon quá!", "en": "So good!" },
+      { "vi": "Món này ngon lắm.", "en": "This dish is really good." },
+      { "vi": "Hơi mặn.", "en": "A bit salty." }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "Which sounds most excited?", "options": ["Rất ngon.", "Ngon quá!", "Hơi ngon."], "answer": 1 },
+    { "type": "gap", "text": "Em ơi, tính ___!", "en": "Excuse me, the bill!", "answers": ["tiền"] },
+    { "type": "reorder", "en": "This dish is really good.", "words": ["Món", "này", "ngon", "lắm"] },
+    { "type": "translate", "direction": "en-vi", "prompt": "I'm so full", "answers": ["No quá", "Anh no quá", "Em no quá", "No quá rồi"] },
+    { "type": "match", "pairs": [["cay", "spicy"], ["mặn", "salty"], ["ngọt", "sweet"], ["chua", "sour"]] },
+    { "type": "tone", "ask": "pick-the-word", "tone": "nặng", "options": ["mặn", "ngon", "chua"] }
+  ],
+  "writing": {
+    "prompt": "Call the server, ask for the bill, and say the food was really good.",
+    "model": "Em ơi, tính tiền! Ngon lắm em."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "u09-l01",
+  "unit": 9,
+  "title": "Text abbreviations",
+  "goal": "Read the short forms people use on Zalo and Messenger.",
+  "verified": false,
+  "tags": ["texting"],
+  "dialogue": {
+    "title": "A Zalo chat",
+    "lines": [
+      { "who": "Linh", "vi": "a ơi, tối nay a rảnh k?", "en": "Hey, are you free tonight?", "note": "a = anh, k = không." },
+      { "who": "You", "vi": "rảnh. có j k e?", "en": "Yes. What's up?", "note": "j = gì, e = em." },
+      { "who": "Linh", "vi": "đi ăn lẩu vs mn k?", "en": "Hotpot with everyone?", "note": "vs = với, mn = mọi người." },
+      { "who": "You", "vi": "ok, mấy h?", "en": "OK, what time?", "note": "h = giờ." },
+      { "who": "Linh", "vi": "7h nha. đến nơi thì nhắn e", "en": "7 o'clock. Text me when you get there." }
+    ]
+  },
+  "phrases": [
+    { "vi": "rảnh k?", "en": "free? (= rảnh không?)", "register": "text", "region": "all", "note": "Also ko or kh for không." },
+    { "vi": "đc", "en": "được (OK, can)", "register": "text", "region": "all" },
+    { "vi": "j", "en": "gì (what)", "register": "text", "region": "all" },
+    { "vi": "vs", "en": "với (with)", "register": "text", "region": "all" },
+    { "vi": "mn", "en": "mọi người (everyone)", "register": "text", "region": "all" },
+    { "vi": "r", "en": "rồi (already)", "register": "text", "region": "all" }
+  ],
+  "grammar": {
+    "title": "How texts shorten words",
+    "explain": "Texts drop vowels and marks: không → k or ko, được → đc, rồi → r, với → vs, mọi người → mn, giờ → h, anh → a, em → e, gì → j. Read each one as the full word in your head.",
+    "examples": [
+      { "vi": "e đến r", "en": "I'm here (= em đến rồi)" },
+      { "vi": "a ăn j chưa?", "en": "Have you eaten anything? (= anh ăn gì chưa?)" },
+      { "vi": "ok, đc", "en": "OK, fine (= được)" }
+    ]
+  },
+  "exercises": [
+    { "type": "match", "rightLang": "vi", "pairs": [["k", "không"], ["đc", "được"], ["r", "rồi"], ["vs", "với"]] },
+    { "type": "choose", "prompt": "What does “mn” mean?", "options": ["mọi người", "mình nhé", "muộn"], "answer": 0 },
+    { "type": "translate", "direction": "vi-en", "prompt": "tối nay a rảnh k?", "answers": ["Are you free tonight?", "Are you free tonight", "Free tonight?"] },
+    { "type": "gap", "text": "e đến ___", "en": "I'm here already (text)", "answers": ["r", "rồi"] },
+    { "type": "choose", "prompt": "“7h” in a text means…", "optionsLang": "en", "options": ["7 o'clock", "7 hours", "7 houses"], "answer": 0 },
+    { "type": "reorder", "en": "Hotpot with everyone? (text)", "words": ["đi", "ăn", "lẩu", "vs", "mn", "k"] }
+  ],
+  "writing": {
+    "prompt": "Text a younger friend: ask if she's free tonight and suggest dinner with everyone at 7. Use the short forms.",
+    "model": "e ơi, tối nay rảnh k? đi ăn vs mn nhé, 7h."
+  }
+}

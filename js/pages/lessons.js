@@ -6,10 +6,7 @@ import { getProgress } from '../store.js';
 export async function render(container) {
   const { units } = await loadUnits();
   const progress = getProgress();
-  const wrap = el('section', { class: 'wrap stack' },
-    el('h1', {}, 'Lessons'),
-    el('p', { class: 'muted' }, 'Lessons marked “unverified” haven’t been checked with a native speaker yet.'),
-  );
+  const wrap = el('section', { class: 'wrap stack' }, el('h1', {}, 'Lessons'));
   container.append(wrap);
 
   for (const unit of units) {
@@ -17,10 +14,7 @@ export async function render(container) {
       el('h2', { id: `unit-${unit.n}` }, el('span', { class: 'unit-n' }, `Unit ${unit.n}`), ' ', unit.title));
     wrap.append(section);
 
-    if (!unit.lessons.length) {
-      section.append(el('p', { class: 'muted small' }, 'Not written yet.'));
-      continue;
-    }
+    if (!unit.lessons.length) continue;
     const list = el('ul', { class: 'lesson-list' });
     section.append(list);
 
@@ -41,11 +35,9 @@ export async function render(container) {
             el('span', { class: 'lesson-title' }, lesson.title),
             p?.done && el('span', { class: 'done-tick', 'aria-label': 'Done' }, '✓'),
           ),
-          el('span', { class: 'lesson-goal muted' }, lesson.goal),
           el('span', { class: 'meta' },
-            !lesson.verified && el('span', { class: 'badge badge-unverified' }, 'unverified'),
-            p?.done && el('span', { class: 'badge' }, `Best ${Math.round(p.bestScore * 100)}%`),
-            p?.lastDone && el('span', { class: 'muted small' }, `Last done ${p.lastDone}`),
+            p?.done && el('span', { class: 'badge' }, `${Math.round(p.bestScore * 100)}%`),
+            !lesson.verified && el('span', { class: 'badge badge-unverified', title: 'Not yet checked with a native speaker' }, 'unverified'),
           ),
         ),
       ));

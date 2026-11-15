@@ -1,0 +1,48 @@
+{
+  "id": "u10-l01",
+  "unit": 10,
+  "title": "mô, răng, chi, rứa",
+  "goal": "Understand the four Central words you'll hear most: where, why, what, so.",
+  "verified": false,
+  "tags": ["da nang"],
+  "dialogue": {
+    "title": "A Da Nang friend",
+    "lines": [
+      { "who": "Tuấn", "vi": "Đi mô rứa?", "en": "Where are you off to?", "note": "= Đi đâu thế? mô = đâu, rứa = thế / vậy." },
+      { "who": "You", "vi": "Anh đi chợ Hàn.", "en": "To Hàn market." },
+      { "who": "Tuấn", "vi": "Đi chợ mua chi?", "en": "What are you buying?", "note": "chi = gì." },
+      { "who": "You", "vi": "Mua ít trái cây.", "en": "Some fruit.", "note": "trái cây: Centre/South. North: hoa quả." },
+      { "who": "Tuấn", "vi": "Răng không đi chợ Cồn? Rẻ hơn mà.", "en": "Why not go to Cồn market? It's cheaper.", "note": "răng = sao (why, how)." }
+    ]
+  },
+  "phrases": [
+    { "vi": "mô", "standard": "đâu", "en": "where", "register": "casual", "region": "central" },
+    { "vi": "răng", "standard": "sao", "en": "why / how", "register": "casual", "region": "central" },
+    { "vi": "chi", "standard": "gì", "en": "what", "register": "casual", "region": "central" },
+    { "vi": "rứa", "standard": "vậy / thế", "en": "so, like that (softener)", "register": "casual", "region": "central" },
+    { "vi": "Đi mô rứa?", "standard": "Đi đâu thế?", "en": "Where are you off to?", "register": "casual", "region": "central" },
+    { "vi": "Răng rứa?", "standard": "Sao thế?", "en": "What's wrong? / Why's that?", "register": "casual", "region": "central" },
+    { "vi": "Mô có!", "standard": "Đâu có!", "en": "Not at all! / No way!", "register": "casual", "region": "central" }
+  ],
+  "grammar": {
+    "title": "Same grammar, different words",
+    "explain": "Central speech keeps standard grammar and swaps some words: mô = đâu, răng = sao, chi = gì, rứa = vậy/thế. So Đi đâu thế? becomes Đi mô rứa?, and Làm gì vậy? becomes Làm chi rứa? You don't need to speak like this, just recognise it. The tones sound different here too: hỏi and ngã are usually merged.",
+    "examples": [
+      { "vi": "Làm chi rứa?", "en": "What are you doing? (= Làm gì vậy?)" },
+      { "vi": "Ở mô?", "en": "Where? (= Ở đâu?)" },
+      { "vi": "Răng không nói?", "en": "Why didn't you say? (= Sao không nói?)" }
+    ]
+  },
+  "exercises": [
+    { "type": "match", "rightLang": "vi", "pairs": [["mô", "đâu"], ["răng", "sao"], ["chi", "gì"], ["rứa", "vậy"]] },
+    { "type": "choose", "prompt": "A Da Nang friend asks “Đi mô rứa?”. They mean:", "optionsLang": "en", "options": ["Where are you off to?", "Why are you going?", "What are you doing?"], "answer": 0 },
+    { "type": "choose", "prompt": "“Mua chi?” in standard Vietnamese is:", "options": ["Mua gì?", "Mua đâu?", "Mua sao?"], "answer": 0 },
+    { "type": "gap", "text": "Làm ___ rứa?", "en": "What are you doing? (Central)", "answers": ["chi"] },
+    { "type": "translate", "direction": "vi-en", "prompt": "Răng rứa?", "answers": ["What's wrong?", "Why?", "Why's that?", "What's up?"] },
+    { "type": "translate", "direction": "en-vi", "prompt": "Where are you off to? (standard)", "answers": ["Đi đâu thế", "Đi đâu đấy", "Đi đâu vậy"] }
+  ],
+  "writing": {
+    "prompt": "Rewrite in standard Vietnamese: “Đi mô rứa? Mua chi?”",
+    "model": "Đi đâu thế? Mua gì?"
+  }
+}

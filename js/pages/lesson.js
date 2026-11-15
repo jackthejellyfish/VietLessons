@@ -1,40 +1,12 @@
 // One lesson as a stepped flow: Dialogue → Key phrases → Grammar → Exercises → Writing → Summary.
 import { el, renderVi, toast, applySettings, REGION_LABELS } from '../ui.js';
 import { loadLesson, lessonOrder, knownForms } from '../content.js';
-import { getSettings, setSettings, getBank, addEntry, recordLesson, setDaily, getProgress } from '../store.js';
+import { getSettings, setSettings, getBank, addEntry, recordLesson, setDaily, splitNote } from '../store.js';
 import { norm } from '../vi.js';
 import { runSet, scoreText } from '../exercises/index.js';
 import * as writingEx from '../exercises/writing.js';
-import { entryForm } from './bank.js';
 
-const STEPS = [
-  ['dialogue', 'Dialogue'],
-  ['phrases', 'Key phrases'],
-  ['grammar', 'Grammar'],
-  ['exercises', 'Exercises'],
-  ['writing', 'Writing'],
-  ['summary', 'Summary'],
-];
-
-// Modal form to save an item to the bank, prefilled. Nothing is saved unless I press Save.
-function openSaveDialog(data, onSaved) {
-  const dlg = el('dialog', { class: 'dialog', 'aria-labelledby': 'save-h' });
-  const form = entryForm(data, {
-    submitLabel: 'Save to bank',
-    onSubmit: (d, { dup }) => {
-      const entry = addEntry(d);
-      if (!entry) return toast("Couldn't save. Check Vietnamese and English are filled in.", 'error');
-      toast(dup ? `Saved (you already had "${dup.vi}").` : `Saved "${entry.vi}" to your bank.`, dup ? 'warn' : 'ok');
-      dlg.close();
-      onSaved?.();
-    },
-    onCancel: () => dlg.close(),
-  });
-  dlg.append(el('h2', { id: 'save-h' }, 'Save to your bank'), form);
-  dlg.addEventListener('close', () => dlg.remove());
-  document.body.append(dlg);
-  dlg.showModal();
-}
+const STEPS = ['dialogue', 'phrases', 'grammar', 'exercises', 'writing', 'summary'];
 
 export async function render(container, id) {
   let lesson;
@@ -43,7 +15,6 @@ export async function render(container, id) {
   } catch {
     container.append(el('section', { class: 'wrap stack' },
       el('h1', {}, 'Lesson not found'),
-      el('p', { class: 'muted' }, `There's no lesson "${id}". If you just added it, check the file name in data/lessons/ and its entry in data/units.json.`),
       el('a', { class: 'btn', href: '#/lessons' }, 'All lessons')));
     return;
   }
@@ -55,23 +26,24 @@ export async function render(container, id) {
   let writingDone = false;
   let recorded = false;
 
-  // ---------- Save buttons ----------
+  // "+" saves straight to the bank as one note. Only on click, never automatically.
   function saveButton(item) {
-    const btn = el('button', { type: 'button', class: 'btn btn-small btn-secondary save-btn' });
-    const refresh = () => {
-      const has = getBank().some((e) => norm(e.vi) === norm(item.vi));
-      btn.textContent = has ? 'Saved ✓' : '+ Save';
-      btn.title = has ? 'Already in your bank. Click to save another copy.' : 'Save to my bank';
+    const text = `${item.vi} = ${item.en}`;
+    const inBank = () => getBank().some((e) => norm(splitNote(e.text).front) === norm(item.vi));
+    const btn = el('button', { type: 'button', class: 'icon-btn save-btn' });
+    const draw = () => {
+      const has = inBank();
+      btn.textContent = has ? '✓' : '+';
+      btn.disabled = has;
+      btn.title = has ? 'In your bank' : 'Save to bank';
+      btn.setAttribute('aria-label', btn.title);
     };
-    btn.addEventListener('click', () => openSaveDialog({
-      vi: item.vi,
-      en: item.en,
-      note: item.standard ? `Standard: ${item.standard}. ${item.note ?? ''}`.trim() : item.note ?? '',
-      region: item.region ?? 'all',
-      tags: lesson.tags ?? [],
-      source: `lesson ${id}`,
-    }, refresh));
-    refresh();
+    btn.addEventListener('click', () => {
+      if (!addEntry(text)) return toast("Couldn't save.", 'error');
+      toast('Saved to bank.', 'ok', 1800);
+      draw();
+    });
+    draw();
     return btn;
   }
 
@@ -79,16 +51,14 @@ export async function render(container, id) {
   const note = (text) => text && el('p', { class: 'note' }, text);
   const heading = (text) => el('h2', { tabindex: '-1', class: 'step-h' }, text);
 
-  // ---------- Steps ----------
   const steps = {
     dialogue(body) {
       body.append(
-        heading(`Dialogue: ${lesson.dialogue.title}`),
-        el('p', { class: 'muted small' }, 'Tap any Vietnamese word to see its tone.'),
+        heading(lesson.dialogue.title),
         el('ol', { class: 'dialogue' }, lesson.dialogue.lines.map((line) =>
           el('li', { class: 'line' },
             el('div', { class: 'line-head' }, el('span', { class: 'who' }, line.who), saveButton(line)),
-            renderVi(line.vi, 'p', 'line-vi'),
+            renderVi(line.vi, 'p', 'vi-main'),
             enOpt(line.en),
             note(line.note),
           ))),
@@ -99,14 +69,15 @@ export async function render(container, id) {
       body.append(
         heading('Key phrases'),
         el('ul', { class: 'phrases' }, lesson.phrases.map((p) =>
-          el('li', { class: 'card phrase' },
-            el('div', { class: 'line-head' }, renderVi(p.vi, 'p', 'vi-big'), saveButton(p)),
+          el('li', { class: 'line' },
+            el('div', { class: 'line-head' },
+              el('span', { class: 'meta' },
+                p.register !== 'neutral' && el('span', { class: 'badge' }, p.register),
+                p.region !== 'all' && el('span', { class: 'badge badge-region' }, REGION_LABELS[p.region])),
+              saveButton(p)),
+            renderVi(p.vi, 'p', 'vi-main'),
+            p.standard && el('p', { class: 'standard' }, '= ', renderVi(p.standard)),
             enOpt(p.en),
-            p.standard && el('p', { class: 'small' }, 'Standard: ', renderVi(p.standard)),
-            el('div', { class: 'meta' },
-              el('span', { class: 'badge' }, p.register),
-              p.region !== 'all' && el('span', { class: 'badge badge-region' }, REGION_LABELS[p.region]),
-            ),
             note(p.note),
           ))),
       );
@@ -118,7 +89,7 @@ export async function render(container, id) {
         heading(g.title),
         el('p', { class: 'explain' }, g.explain),
         el('ul', { class: 'examples' }, g.examples.map((ex) =>
-          el('li', {}, renderVi(ex.vi, 'p', 'line-vi'), enOpt(ex.en)))),
+          el('li', {}, renderVi(ex.vi, 'p', 'vi-main vi-example'), enOpt(ex.en)))),
       );
     },
 
@@ -127,9 +98,8 @@ export async function render(container, id) {
       const area = el('div', { class: 'card' });
       body.append(area);
       if (exResult) return showScore(area);
-      const ctx = { gradeMode: getSettings().gradeMode, lessonId: id };
-      runSet(area, lesson.exercises, ctx).then((r) => {
-        if (!area.isConnected) return; // I navigated away mid-way
+      runSet(area, lesson.exercises, { gradeMode: getSettings().gradeMode, lessonId: id }).then((r) => {
+        if (!area.isConnected) return; // navigated away mid-way
         exResult = r;
         showScore(area);
         updateNav();
@@ -140,19 +110,17 @@ export async function render(container, id) {
     async writing(body) {
       body.append(heading('Writing'));
       if (writingDone) {
-        body.append(el('p', { class: 'ok-text' }, '✓ Writing done.'),
-          el('button', { class: 'btn btn-secondary', type: 'button', onclick: () => { writingDone = false; draw(); } }, 'Write again'));
+        body.append(el('p', { class: 'ok-text' }, '✓ Done'),
+          el('button', { class: 'btn btn-secondary', type: 'button', onclick: () => { writingDone = false; draw(); } }, 'Again'));
         return;
       }
-      const area = el('div', { class: 'card' }, el('p', { class: 'muted' }, 'Loading…'));
+      const area = el('div', { class: 'card' });
       body.append(area);
       const forms = await knownForms();
       if (!area.isConnected) return;
-      area.replaceChildren();
       writingEx.render(area, lesson.writing, { forms }).then(() => {
         writingDone = true;
         setDaily('writing', true);
-        toast('Writing done.', 'ok');
         if (area.isConnected) go(step + 1);
       });
     },
@@ -162,19 +130,12 @@ export async function render(container, id) {
         recordLesson(id, exResult.score);
         recorded = true;
       }
-      const best = getProgress().lessons[id]?.bestScore;
       body.append(
-        heading('Lesson complete'),
-        el('p', { class: 'big-score' }, exResult ? scoreText(exResult) : '—'),
-        el('ul', { class: 'summary-list' },
-          el('li', {}, 'Exercises: ', exResult ? scoreText(exResult) : 'not done'),
-          el('li', {}, 'Writing: ', writingDone ? 'done' : 'skipped'),
-          best != null && el('li', {}, `Best score for this lesson: ${Math.round(best * 100)}%`),
-        ),
+        heading('Done'),
+        el('p', { class: 'big-score' }, exResult ? scoreText(exResult) : ''),
         el('div', { class: 'row' },
           nextId && el('a', { class: 'btn', href: `#/lesson/${nextId}` }, 'Next lesson'),
           el('a', { class: nextId ? 'btn btn-secondary' : 'btn', href: '#/lessons' }, 'All lessons'),
-          el('a', { class: 'btn btn-secondary', href: '#/practice' }, 'Practice'),
           el('button', { class: 'btn btn-secondary', type: 'button', onclick: () => { exResult = null; recorded = false; go(3); } }, 'Redo exercises'),
         ),
       );
@@ -184,19 +145,16 @@ export async function render(container, id) {
   function showScore(area) {
     area.replaceChildren(
       el('p', { class: 'big-score' }, scoreText(exResult)),
-      el('p', { class: 'muted' }, getSettings().gradeMode === 'strict' ? 'Strict mode: answers with tones off count as wrong.' : ''),
-      el('button', { class: 'btn btn-secondary', type: 'button', onclick: () => { exResult = null; draw(); } }, 'Redo exercises'),
+      el('button', { class: 'btn btn-secondary', type: 'button', onclick: () => { exResult = null; draw(); } }, 'Redo'),
     );
   }
 
   // ---------- Frame ----------
-  const stepper = el('ol', { class: 'stepper' });
   const bar = el('div', { class: 'bar', role: 'progressbar', 'aria-label': 'Lesson progress', 'aria-valuemin': '1', 'aria-valuemax': String(STEPS.length) }, el('span'));
   const body = el('div', { class: 'step-body stack' });
   const back = el('button', { class: 'btn btn-secondary', type: 'button', onclick: () => go(step - 1) }, 'Back');
   const next = el('button', { class: 'btn', type: 'button', onclick: () => go(step + 1) }, 'Next');
-  const navHint = el('span', { class: 'muted small' });
-  const nav = el('div', { class: 'row step-nav' }, back, next, navHint);
+  const nav = el('div', { class: 'row step-nav' }, back, next);
 
   const enBtn = el('button', { class: 'btn btn-small btn-secondary', type: 'button' });
   const drawEn = () => {
@@ -212,12 +170,11 @@ export async function render(container, id) {
   drawEn();
 
   function updateNav() {
-    const name = STEPS[step][0];
+    const name = STEPS[step];
     back.disabled = step === 0;
     nav.hidden = name === 'summary';
     next.disabled = name === 'exercises' && !exResult;
-    next.textContent = name === 'writing' && !writingDone ? 'Skip writing' : name === 'writing' ? 'Finish' : 'Next';
-    navHint.textContent = name === 'exercises' && !exResult ? 'Finish the exercises to continue.' : '';
+    next.textContent = name === 'writing' && !writingDone ? 'Skip' : 'Next';
   }
 
   function go(i) {
@@ -226,30 +183,23 @@ export async function render(container, id) {
   }
 
   function draw() {
-    stepper.replaceChildren(...STEPS.map(([, label], i) => el('li', {
-      class: i < step ? 'done' : i === step ? 'current' : '',
-      'aria-current': i === step ? 'step' : null,
-    }, label)));
     bar.setAttribute('aria-valuenow', String(step + 1));
     bar.firstChild.style.width = `${((step + 1) / STEPS.length) * 100}%`;
     body.replaceChildren();
-    steps[STEPS[step][0]](body);
+    steps[STEPS[step]](body);
     updateNav();
     body.querySelector('.step-h')?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }
 
   container.append(el('article', { class: 'wrap stack lesson' },
-    el('a', { href: '#/lessons', class: 'back-link' }, '← All lessons'),
-    el('header', { class: 'lesson-head' },
-      el('p', { class: 'muted small' }, `Unit ${lesson.unit}`),
+    el('div', { class: 'lesson-head' },
+      el('a', { href: '#/lessons', class: 'back-link', 'aria-label': 'All lessons' }, '←'),
       el('h1', {}, lesson.title),
-      el('div', { class: 'meta' },
-        !lesson.verified && el('span', { class: 'badge badge-unverified', title: 'Not yet checked with a native speaker' }, 'unverified'),
-        enBtn),
-      el('p', { class: 'goal' }, lesson.goal),
     ),
-    el('nav', { 'aria-label': 'Lesson steps' }, stepper),
+    el('div', { class: 'row lesson-tools' },
+      !lesson.verified && el('span', { class: 'badge badge-unverified', title: 'Not yet checked with a native speaker' }, 'unverified'),
+      enBtn),
     bar,
     body,
     nav,

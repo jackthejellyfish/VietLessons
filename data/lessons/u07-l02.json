@@ -1,0 +1,47 @@
+{
+  "id": "u07-l02",
+  "unit": 7,
+  "title": "What do you think?",
+  "goal": "Give and ask for opinions, and say 'up to you'.",
+  "verified": false,
+  "tags": ["opinions"],
+  "dialogue": {
+    "title": "After a film",
+    "lines": [
+      { "who": "Lan", "vi": "Anh thấy phim thế nào?", "en": "What did you think of the film?" },
+      { "who": "You", "vi": "Anh thấy cũng được. Hơi dài.", "en": "It was OK. A bit long.", "note": "Cũng được = it's alright: not great, not bad." },
+      { "who": "Lan", "vi": "Em thấy hay mà!", "en": "I thought it was good!", "note": "hay = good, interesting (films, books, songs). mà = 'though!'" },
+      { "who": "You", "vi": "Ừ, nhạc hay thật.", "en": "Yeah, the music was really good." },
+      { "who": "Lan", "vi": "Lần sau anh chọn phim nhé.", "en": "Next time you pick the film." },
+      { "who": "You", "vi": "Thôi, tùy em.", "en": "Nah, up to you." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Anh thấy thế nào?", "en": "What do you think? (to an older man)", "register": "neutral", "region": "all" },
+    { "vi": "Cũng được", "en": "It's OK / not bad", "register": "casual", "region": "all" },
+    { "vi": "Hay quá!", "en": "So good! (films, songs, stories)", "register": "casual", "region": "all" },
+    { "vi": "Em không thích lắm", "en": "I don't really like it", "register": "neutral", "region": "all", "note": "không … lắm = not very." },
+    { "vi": "Tùy anh", "en": "Up to you (to an older man)", "register": "casual", "region": "all" }
+  ],
+  "grammar": {
+    "title": "thấy: 'I find …'",
+    "explain": "For opinions, use thấy (see, feel): Em thấy hay = I think it's good. Ask with … thấy thế nào? Pick the right praise word: hay for films, books and music; ngon for food; đẹp for how things look.",
+    "examples": [
+      { "vi": "Em thấy món này ngon.", "en": "I think this dish is tasty." },
+      { "vi": "Anh thấy cái này đẹp không?", "en": "Do you think this one looks nice?" },
+      { "vi": "Em không thích lắm.", "en": "I don't really like it." }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "Which word praises a song?", "options": ["hay", "ngon", "đẹp"], "answer": 0 },
+    { "type": "choose", "prompt": "A younger friend asks you to pick the restaurant. You don't mind. You say:", "options": ["Tùy em.", "Cũng được.", "Không sao."], "answer": 0 },
+    { "type": "gap", "text": "Anh thấy phim thế ___?", "en": "What did you think of the film?", "answers": ["nào"] },
+    { "type": "translate", "direction": "en-vi", "prompt": "It's OK / not bad", "answers": ["Cũng được"] },
+    { "type": "reorder", "en": "I don't really like it.", "words": ["Em", "không", "thích", "lắm"] },
+    { "type": "tone", "ask": "pick-the-word", "tone": "ngã", "options": ["thấy", "đẹp", "nữa"] }
+  ],
+  "writing": {
+    "prompt": "Give your opinion of a film: it was OK and a bit long, but the music was good.",
+    "model": "Anh thấy cũng được. Hơi dài, nhưng nhạc hay."
+  }
+}

@@ -45,11 +45,11 @@ export function render(container, item) {
           b.classList.add('is-matched');
           b.prepend(el('span', { class: 'match-num' }, String(matched)));
         }
-        status.textContent = `Matched: ${pairs[left.i][0]} = ${pairs[right.i][1]}`;
+        status.textContent = '';
         if (matched === pairs.length) finish();
       } else {
         mistakes++;
-        status.textContent = `Not a pair. Mistakes: ${mistakes}`;
+        status.textContent = `✗ ${mistakes}`;
         for (const b of [left.btn, right.btn]) {
           b.classList.add('is-wrong');
           setTimeout(() => b.classList.remove('is-wrong'), 600);
@@ -59,13 +59,13 @@ export function render(container, item) {
 
     function finish() {
       const correct = mistakes === 0;
+      status.textContent = '';
       fb.replaceChildren(el('p', { class: correct ? 'ok-text' : 'warn-text' },
-        correct ? '✓ All matched, no mistakes.' : `All matched, with ${mistakes} ${mistakes === 1 ? 'mistake' : 'mistakes'}. Counts as wrong.`));
+        correct ? '✓' : `✗ ${mistakes} ${mistakes === 1 ? 'mistake' : 'mistakes'}`));
       resolve({ correct });
     }
 
     container.append(
-      el('p', { class: 'prompt' }, 'Match the pairs: tap one on each side.'),
       el('div', { class: 'match-grid' }, leftCol, rightCol),
       status,
       fb,

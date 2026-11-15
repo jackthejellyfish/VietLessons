@@ -1,0 +1,47 @@
+{
+  "id": "u07-l03",
+  "unit": 7,
+  "title": "Little words at the end",
+  "goal": "Hear and use nhỉ, à, hả, mà, thôi and đấy.",
+  "verified": false,
+  "tags": ["particles"],
+  "dialogue": {
+    "title": "A walk by the beach",
+    "lines": [
+      { "who": "Lan", "vi": "Hôm nay trời đẹp nhỉ?", "en": "Lovely day, isn't it?", "note": "nhỉ asks for agreement: 'isn't it?'" },
+      { "who": "You", "vi": "Ừ, đẹp thật. Em đi bộ ở đây hàng ngày à?", "en": "Yeah, really nice. Do you walk here every day?", "note": "à turns a statement into a checking question." },
+      { "who": "Lan", "vi": "Đâu có, thỉnh thoảng thôi.", "en": "No, just sometimes.", "note": "thôi = only, just." },
+      { "who": "You", "vi": "Thật hả? Anh tưởng em đi hàng ngày.", "en": "Really? I thought you came every day.", "note": "hả: casual 'really? huh?'. tưởng = thought (wrongly)." },
+      { "who": "Lan", "vi": "Em nói rồi mà!", "en": "I told you!", "note": "mà at the end: 'I told you / you know'." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Đẹp nhỉ?", "en": "Nice, isn't it?", "register": "casual", "region": "all" },
+    { "vi": "Anh về à?", "en": "You're going home?", "register": "casual", "region": "all" },
+    { "vi": "Thật hả?", "en": "Really?", "register": "casual", "region": "all", "note": "To older people: Thế ạ? / Vậy ạ?" },
+    { "vi": "Một chút thôi", "en": "Just a little", "register": "neutral", "region": "all" },
+    { "vi": "Em nói rồi mà", "en": "I told you", "register": "casual", "region": "all" },
+    { "vi": "Ngon đấy", "en": "That's good, you know", "register": "casual", "region": "all", "note": "South/Central: Ngon đó." }
+  ],
+  "grammar": {
+    "title": "Sentence-final particles",
+    "explain": "Particles at the end change the mood, not the meaning. nhỉ: 'isn't it?'. à: checking or surprised question. hả: casual 'huh? really?'. mà: 'though / I told you'. thôi: 'just', or 'let's (stop)'. đấy (South: đó): emphasis. With older people, finish with ạ instead.",
+    "examples": [
+      { "vi": "Nóng nhỉ?", "en": "Hot, isn't it?" },
+      { "vi": "Anh về à?", "en": "You're going home?" },
+      { "vi": "Thôi, đi về.", "en": "Right, let's go home." }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "Which particle invites agreement ('isn't it?')?", "options": ["nhỉ", "thôi", "hả"], "answer": 0 },
+    { "type": "choose", "prompt": "A friend says she's moving to Hà Nội. Surprised, you say:", "options": ["Thật hả?", "Đẹp nhỉ?", "Một chút thôi."], "answer": 0 },
+    { "type": "gap", "text": "Một chút ___.", "en": "Just a little.", "answers": ["thôi"] },
+    { "type": "translate", "direction": "en-vi", "prompt": "Hot, isn't it?", "answers": ["Nóng nhỉ", "Nóng quá nhỉ", "Trời nóng nhỉ"] },
+    { "type": "reorder", "en": "I told you!", "words": ["Em", "nói", "rồi", "mà"] },
+    { "type": "tone", "word": "hả", "ask": "name-the-tone" }
+  ],
+  "writing": {
+    "prompt": "Say it's a lovely day (inviting agreement), ask a friend if she walks here every day, and react with surprise.",
+    "model": "Hôm nay trời đẹp nhỉ? Em đi bộ ở đây hàng ngày à? Thật hả?"
+  }
+}

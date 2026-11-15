@@ -1,0 +1,46 @@
+{
+  "id": "u02-l01",
+  "unit": 2,
+  "title": "Hi without 'hello'",
+  "goal": "Greet people the everyday way: by asking what they're up to.",
+  "verified": false,
+  "tags": ["greetings"],
+  "dialogue": {
+    "title": "Bumping into a neighbour",
+    "lines": [
+      { "who": "Chị Hoa", "vi": "Ơ, Jack! Đi đâu đấy?", "en": "Oh, Jack! Where are you off to?", "note": "Not nosy, just 'hi'. A vague answer is fine. South/Central: Đi đâu đó?" },
+      { "who": "You", "vi": "Em đi chợ chị ạ. Chị ăn cơm chưa?", "en": "Just to the market. Have you eaten?", "note": "Answer briefly, then bounce a check-in back." },
+      { "who": "Chị Hoa", "vi": "Chị ăn rồi. Em đi chợ mua gì thế?", "en": "Yes. What are you buying?", "note": "thế at the end softens a question. South: vậy." },
+      { "who": "You", "vi": "Em mua ít rau thôi.", "en": "Just some vegetables.", "note": "ít … thôi = just a little." },
+      { "who": "Chị Hoa", "vi": "Ừ, em đi đi.", "en": "OK, off you go.", "note": "đi đi = 'go on'." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Đi đâu đấy?", "en": "Where are you off to? (greeting)", "register": "casual", "region": "all", "note": "South/Central: Đi đâu đó?" },
+    { "vi": "Ăn cơm chưa?", "en": "Have you eaten? (greeting)", "register": "casual", "region": "all" },
+    { "vi": "Đang làm gì đấy?", "en": "What are you up to?", "register": "casual", "region": "all" },
+    { "vi": "Đi chơi à?", "en": "Going out?", "register": "casual", "region": "all", "note": "à turns a guess into a question." },
+    { "vi": "Đi làm về à?", "en": "Just back from work?", "register": "casual", "region": "all" }
+  ],
+  "grammar": {
+    "title": "Question words stay where the answer goes",
+    "explain": "Vietnamese is subject–verb–object, and question words don't move to the front. Đi đâu? is literally 'go where?'. The answer simply replaces the question word: Đi đâu? → Đi chợ. Làm gì? → Làm việc.",
+    "examples": [
+      { "vi": "Em đi đâu?", "en": "Where are you going?" },
+      { "vi": "Em đi chợ.", "en": "I'm going to the market." },
+      { "vi": "Anh đang làm gì?", "en": "What are you doing?" }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "A neighbour says “Đi đâu đấy?” as you pass. A natural reply:", "options": ["Em đi chợ ạ.", "Tôi không biết.", "Không phải việc của chị."], "answer": 0, "why": "It's a greeting. A quick, vague answer is perfect." },
+    { "type": "gap", "text": "Chị ăn cơm ___?", "en": "Have you eaten? (to an older woman)", "answers": ["chưa"] },
+    { "type": "reorder", "en": "What are you up to?", "words": ["Đang", "làm", "gì", "đấy"] },
+    { "type": "translate", "direction": "en-vi", "prompt": "Where are you off to? (casual greeting)", "answers": ["Đi đâu đấy", "Đi đâu đó", "Đi đâu thế"] },
+    { "type": "translate", "direction": "vi-en", "prompt": "Đi chơi à?", "answers": ["Going out?", "Are you going out?", "Going out somewhere?"] },
+    { "type": "tone", "word": "chợ", "ask": "name-the-tone" }
+  ],
+  "writing": {
+    "prompt": "A neighbour (older woman) asks where you're going. Say the market, then ask if she's eaten.",
+    "model": "Em đi chợ chị ạ. Chị ăn cơm chưa?"
+  }
+}

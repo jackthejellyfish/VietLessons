@@ -1,0 +1,47 @@
+{
+  "id": "u02-l03",
+  "unit": 2,
+  "title": "Saying goodbye",
+  "goal": "Leave the way people actually do, without tạm biệt.",
+  "verified": false,
+  "tags": ["greetings"],
+  "dialogue": {
+    "title": "Leaving a café with friends",
+    "lines": [
+      { "who": "You", "vi": "Thôi, anh về trước nhé.", "en": "Right, I'll head off first.", "note": "Thôi at the start = 'well, right then'. về = go home." },
+      { "who": "Linh", "vi": "Sớm thế? Ở lại chơi tí nữa đi.", "en": "So early? Stay a bit longer.", "note": "tí = a little (casual, North). đi at the end urges: 'go on'." },
+      { "who": "You", "vi": "Mai anh dậy sớm. Mai gặp nhé.", "en": "I'm up early tomorrow. See you tomorrow." },
+      { "who": "Linh", "vi": "Ừ, anh về cẩn thận nhé.", "en": "OK, get home safe.", "note": "Said whenever someone leaves, especially at night or on a motorbike." },
+      { "who": "You", "vi": "Ừ, bye em.", "en": "Bye.", "note": "Many younger people just say bye." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Anh về trước nhé", "en": "I'll head off first (you call yourself anh)", "register": "neutral", "region": "all" },
+    { "vi": "Về cẩn thận nhé", "en": "Get home safe", "register": "neutral", "region": "all" },
+    { "vi": "Mai gặp nhé", "en": "See you tomorrow", "register": "casual", "region": "all" },
+    { "vi": "Ở lại chơi tí nữa đi", "en": "Stay a bit longer", "register": "casual", "region": "all", "note": "South: chút instead of tí." },
+    { "vi": "Ngủ ngon nhé", "en": "Good night / sleep well", "register": "casual", "region": "all" },
+    { "vi": "Tạm biệt", "en": "Goodbye (formal)", "register": "neutral", "region": "all", "note": "Correct but stiff in daily life." }
+  ],
+  "grammar": {
+    "title": "nhé: making it friendly",
+    "explain": "nhé at the end (South: nha) turns a statement into a soft proposal: 'OK?'. Anh về trước = I'm going home first. Anh về trước nhé = I'll head off, OK? Use it a lot with friends. With older people, end with ạ.",
+    "examples": [
+      { "vi": "Anh về trước nhé.", "en": "I'll head off first, OK?" },
+      { "vi": "Mai gặp nhé.", "en": "See you tomorrow." },
+      { "vi": "Cháu về ạ.", "en": "I'm off now (to an older person)." }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "You're leaving a friend's place at night. What do they say?", "options": ["Về cẩn thận nhé.", "Ăn cơm chưa?", "Chào anh ạ."], "answer": 0 },
+    { "type": "gap", "text": "Anh về ___ nhé.", "en": "I'll head off first.", "answers": ["trước"] },
+    { "type": "translate", "direction": "en-vi", "prompt": "See you tomorrow", "answers": ["Mai gặp nhé", "Mai gặp lại nhé", "Mai gặp"] },
+    { "type": "reorder", "en": "Stay a bit longer.", "words": ["Ở lại", "chơi", "tí", "nữa", "đi"] },
+    { "type": "choose", "prompt": "Which goodbye sounds stiff in everyday life?", "options": ["Tạm biệt", "Bye em", "Anh về nhé"], "answer": 0 },
+    { "type": "tone", "word": "ngủ", "ask": "name-the-tone" }
+  ],
+  "writing": {
+    "prompt": "You're leaving a party. Tell your younger friend you're heading off first, and say see you tomorrow.",
+    "model": "Thôi, anh về trước nhé. Mai gặp nhé."
+  }
+}

@@ -13,8 +13,7 @@ export function render(container, item, ctx) {
   const fb = el('div', { class: 'feedback', 'aria-live': 'polite' });
 
   const form = el('form', { class: 'stack-sm' },
-    el('p', { class: 'prompt' }, 'Fill the gap:'),
-    el('p', { class: 'gap-line vi-big', lang: 'vi' }, renderVi(before.trimEnd()), ' ', input, ' ', renderVi(after.trimStart())),
+    el('p', { class: 'gap-line', lang: 'vi' }, renderVi(before.trimEnd()), ' ', input, ' ', renderVi(after.trimStart())),
     item.en && el('p', { class: 'muted' }, item.en),
     hint,
     el('div', { class: 'row' },
@@ -31,10 +30,9 @@ export function render(container, item, ctx) {
   return gradeOnSubmit(form, input, fb, {
     accepted: item.answers,
     mode: ctx.gradeMode,
-    onGraded: () => {
-      // Show the whole sentence with the right word in place.
-      fb.append(el('p', { class: 'muted small' }, 'Full sentence: ',
-        renderVi(`${before}${item.answers[0]}${after}`.replace(/\s+/g, ' ').trim())));
+    onGraded: (res) => {
+      // When wrong, show the whole sentence with the right word in place.
+      if (!res.correct) fb.append(renderVi(`${before}${item.answers[0]}${after}`.replace(/\s+/g, ' ').trim(), 'p', 'answer-shown'));
     },
   });
 }

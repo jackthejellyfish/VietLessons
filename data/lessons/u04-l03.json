@@ -1,0 +1,46 @@
+{
+  "id": "u04-l03",
+  "unit": 4,
+  "title": "Grab and directions",
+  "goal": "Find your Grab driver and give simple directions.",
+  "verified": false,
+  "tags": ["grab", "directions"],
+  "dialogue": {
+    "title": "A Grab bike pickup",
+    "lines": [
+      { "who": "Driver", "vi": "Alo, anh đặt xe phải không ạ?", "en": "Hello, did you book a ride?", "note": "alo = hello on the phone. đặt xe = book a ride." },
+      { "who": "You", "vi": "Đúng rồi, anh đứng trước Circle K.", "en": "Yes, I'm standing in front of the Circle K." },
+      { "who": "Driver", "vi": "Dạ, em tới liền.", "en": "OK, coming right away.", "note": "liền = right away (Centre/South). North: ngay." },
+      { "who": "You", "vi": "Em đi thẳng, đến ngã tư rẽ phải nhé.", "en": "Go straight, then turn right at the crossroads.", "note": "South/Central often say quẹo instead of rẽ." },
+      { "who": "You", "vi": "Cho anh xuống đây.", "en": "Let me off here." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Đi thẳng", "en": "Go straight", "register": "neutral", "region": "all" },
+    { "vi": "Rẽ trái", "en": "Turn left", "register": "neutral", "region": "all", "note": "South/Central: quẹo trái." },
+    { "vi": "Rẽ phải", "en": "Turn right", "register": "neutral", "region": "all" },
+    { "vi": "Cho anh xuống đây", "en": "Let me off here", "register": "neutral", "region": "all" },
+    { "vi": "Chậm thôi em", "en": "Slow down a bit (to a younger driver)", "register": "casual", "region": "all" }
+  ],
+  "grammar": {
+    "title": "Directions: just the verb",
+    "explain": "Directions are plain verbs, no 'please' needed: đi thẳng (go straight), rẽ trái (turn left), dừng lại (stop). Add nhé to sound friendly. Put the place first if you like: đến ngã tư rẽ phải = at the crossroads, turn right.",
+    "examples": [
+      { "vi": "Đi thẳng nhé.", "en": "Go straight." },
+      { "vi": "Đến đèn đỏ rẽ trái.", "en": "Turn left at the traffic light." },
+      { "vi": "Dừng ở đây.", "en": "Stop here." }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "“Rẽ phải” means…", "optionsLang": "en", "options": ["turn left", "turn right", "go straight"], "answer": 1 },
+    { "type": "match", "pairs": [["đi thẳng", "go straight"], ["rẽ trái", "turn left"], ["rẽ phải", "turn right"], ["dừng lại", "stop"]] },
+    { "type": "gap", "text": "Cho anh ___ đây.", "en": "Let me off here.", "answers": ["xuống"] },
+    { "type": "reorder", "en": "Turn left at the traffic light.", "words": ["Đến", "đèn đỏ", "rẽ", "trái"] },
+    { "type": "translate", "direction": "en-vi", "prompt": "Go straight", "answers": ["Đi thẳng", "Đi thẳng nhé"] },
+    { "type": "tone", "word": "thẳng", "ask": "name-the-tone" }
+  ],
+  "writing": {
+    "prompt": "Tell your (younger) Grab driver to go straight, turn left at the crossroads, and let you off there.",
+    "model": "Em đi thẳng, đến ngã tư rẽ trái, cho anh xuống đó nhé."
+  }
+}

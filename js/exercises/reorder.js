@@ -30,7 +30,7 @@ export function render(container, item) {
             'aria-label': `${words[wi]}, remove`,
             onclick: () => { placed.splice(pos, 1); draw(); },
           }, words[wi]))
-        : [el('span', { class: 'muted small' }, 'Tap the words below in order.')]));
+        : [el('span', { class: 'muted small' }, '…')]));
       pool.replaceChildren(...order.filter((wi) => !placed.includes(wi)).map((wi) =>
         el('button', {
           type: 'button', class: 'chip-word', lang: 'vi', disabled: locked,
@@ -45,13 +45,11 @@ export function render(container, item) {
       const correct = norm(mine) === norm(words.join(' '));
       draw();
       reset.disabled = true;
-      fb.replaceChildren(...verdict(correct,
-        !correct && el('p', {}, 'Correct order: ', renderVi(words.join(' ')))));
+      fb.replaceChildren(...verdict(correct, !correct && renderVi(words.join(' '), 'p', 'answer-shown')));
       resolve({ correct });
     }
 
     container.append(
-      el('p', { class: 'prompt' }, 'Put the words in order:'),
       el('p', { class: 'translate-src' }, item.en),
       answerBox,
       pool,

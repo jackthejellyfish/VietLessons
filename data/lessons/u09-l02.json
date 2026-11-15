@@ -1,0 +1,44 @@
+{
+  "id": "u09-l02",
+  "unit": 9,
+  "title": "Texts without marks, and Telex",
+  "goal": "Read messages typed without marks, and type marks yourself with Telex.",
+  "verified": false,
+  "tags": ["texting"],
+  "dialogue": {
+    "title": "A message with no marks",
+    "lines": [
+      { "who": "Nam", "vi": "anh oi, mai di da bong khong?", "en": "Hey, football tomorrow?", "note": "Typed without marks. Full: anh ơi, mai đi đá bóng không?" },
+      { "who": "You", "vi": "Mấy giờ?", "en": "What time?" },
+      { "who": "Nam", "vi": "5h chieu, san gan nha em", "en": "5 p.m., the pitch near my place", "note": "Full: 5h chiều, sân gần nhà em." },
+      { "who": "You", "vi": "Ok, hẹn gặp ở đó.", "en": "OK, see you there." }
+    ]
+  },
+  "phrases": [
+    { "vi": "di dau day", "en": "đi đâu đấy (where are you going?), typed without marks", "register": "text", "region": "all" },
+    { "vi": "an com chua", "en": "ăn cơm chưa (have you eaten?), without marks", "register": "text", "region": "all" },
+    { "vi": "khong sao", "en": "không sao (no worries), without marks", "register": "text", "region": "all" },
+    { "vi": "cam on", "en": "cảm ơn (thanks), without marks", "register": "text", "region": "all" }
+  ],
+  "grammar": {
+    "title": "Typing with Telex",
+    "explain": "Most people type with Telex. Letters: aa → â, aw → ă, ee → ê, oo → ô, ow → ơ, uw → ư, dd → đ. Tones (type them at the end of the word): s = sắc, f = huyền, r = hỏi, x = ngã, j = nặng. Example: Vieetj → Việt, tieengs → tiếng. In quick texts many people skip marks completely, so read from context.",
+    "examples": [
+      { "vi": "tiếng Việt", "en": "typed: tieengs Vieetj" },
+      { "vi": "đi đâu", "en": "typed: ddi ddaau" },
+      { "vi": "được", "en": "typed: dduwowcj" }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "What is “khong sao” with marks?", "options": ["không sao", "khóng sao", "không sáo"], "answer": 0 },
+    { "type": "choose", "prompt": "In Telex, which keys make đ?", "optionsLang": "en", "options": ["dd", "dz", "d-"], "answer": 0 },
+    { "type": "match", "leftLang": "en", "rightLang": "vi", "pairs": [["aa", "â"], ["ow", "ơ"], ["uw", "ư"], ["dd", "đ"]] },
+    { "type": "choose", "prompt": "Which Telex key adds sắc (rising)?", "optionsLang": "en", "options": ["s", "f", "j"], "answer": 0 },
+    { "type": "gap", "text": "mai đi đá bóng ___?", "en": "Football tomorrow?", "answers": ["không"] },
+    { "type": "translate", "direction": "vi-en", "prompt": "anh oi, mai di da bong khong?", "answers": ["Hey, football tomorrow?", "Football tomorrow?", "Do you want to play football tomorrow?"] }
+  ],
+  "writing": {
+    "prompt": "Rewrite with full marks: “anh oi, mai di da bong khong?”",
+    "model": "Anh ơi, mai đi đá bóng không?"
+  }
+}

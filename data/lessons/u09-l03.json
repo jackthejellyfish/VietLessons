@@ -1,0 +1,45 @@
+{
+  "id": "u09-l03",
+  "unit": 9,
+  "title": "Calls and messages",
+  "goal": "Say you're late, ask for a location, and promise to call back.",
+  "verified": false,
+  "tags": ["texting"],
+  "dialogue": {
+    "title": "Running late",
+    "lines": [
+      { "who": "You", "vi": "Em ơi, anh đến muộn mười phút nhé.", "en": "I'll be ten minutes late." },
+      { "who": "Linh", "vi": "Không sao anh. Em gửi định vị cho anh nhé.", "en": "No problem. I'll send you the location.", "note": "định vị = location (pin)." },
+      { "who": "You", "vi": "Ừ. Lát anh gọi lại nhé, giờ anh đang đi xe.", "en": "OK. I'll call you back in a bit, I'm riding now.", "note": "lát = in a bit. đi xe = riding (a motorbike)." },
+      { "who": "Linh", "vi": "Dạ, đi cẩn thận nha.", "en": "OK, ride safe.", "note": "nha: Southern-flavoured nhé, common in texts everywhere." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Anh đến muộn mười phút", "en": "I'll be ten minutes late", "register": "neutral", "region": "all", "note": "South: trễ instead of muộn." },
+    { "vi": "Gửi định vị cho anh nhé", "en": "Send me the location", "register": "neutral", "region": "all" },
+    { "vi": "Lát anh gọi lại nhé", "en": "I'll call you back in a bit", "register": "casual", "region": "all" },
+    { "vi": "Đang bận, lát nói nhé", "en": "Busy now, talk later", "register": "casual", "region": "all" },
+    { "vi": "Nhắn tin cho em nhé", "en": "Text me", "register": "casual", "region": "all" }
+  ],
+  "grammar": {
+    "title": "nhé, nha, nghe",
+    "explain": "All three soften a request or proposal. nhé is standard and Northern. nha is Southern and very common in texts everywhere. nghe is heard in the Centre and South. They're all friendly; with people much older, use ạ.",
+    "examples": [
+      { "vi": "Lát gọi nhé.", "en": "Call you later." },
+      { "vi": "Đợi em chút nha.", "en": "Wait for me a sec." },
+      { "vi": "Nhớ ăn cơm nha.", "en": "Don't forget to eat." }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "“Lát anh gọi lại nhé” means:", "optionsLang": "en", "options": ["I'll call you back in a bit", "Call me later", "I called you earlier"], "answer": 0 },
+    { "type": "gap", "text": "Em gửi ___ cho anh nhé.", "en": "I'll send you the location.", "answers": ["định vị"] },
+    { "type": "translate", "direction": "en-vi", "prompt": "Text me (you call yourself anh)", "answers": ["Nhắn tin cho anh nhé", "Nhắn cho anh nhé", "Nhắn tin cho anh nha"] },
+    { "type": "reorder", "en": "I'll be ten minutes late.", "words": ["Anh", "đến", "muộn", "mười", "phút"] },
+    { "type": "choose", "prompt": "Which sounds most Southern?", "options": ["Đợi em chút nha.", "Đợi em chút nhé.", "Đợi em một chút."], "answer": 0 },
+    { "type": "tone", "ask": "pick-the-word", "tone": "nặng", "options": ["muộn", "phút", "nhắn"] }
+  ],
+  "writing": {
+    "prompt": "Text a friend that you'll be fifteen minutes late, and ask her to send the location.",
+    "model": "Anh đến muộn mười lăm phút nhé. Em gửi định vị cho anh nha."
+  }
+}

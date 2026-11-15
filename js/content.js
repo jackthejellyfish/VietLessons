@@ -1,6 +1,6 @@
 // Loads units and lesson files (fetch + cache) and builds the known-word map for writing checks.
 import { nfc, buildForms } from './vi.js';
-import { getBank } from './store.js';
+import { getBank, splitNote } from './store.js';
 
 const lessonCache = new Map();
 let unitsPromise = null;
@@ -61,6 +61,9 @@ export async function loadAllLessons() {
 
 // Vietnamese strings in a lesson (for the "did you mean" word map and practice).
 export function lessonTexts(lesson) {
+  // Texting lessons are full of unmarked words (di dau day) and abbreviations:
+  // counting those as "known" would hide missing marks in my writing.
+  if (lesson.tags?.includes('texting')) return [];
   const out = [];
   for (const l of lesson.dialogue?.lines ?? []) out.push(l.vi);
   for (const p of lesson.phrases ?? []) {
@@ -76,6 +79,7 @@ export function lessonTexts(lesson) {
 export async function knownForms() {
   const lessons = await loadAllLessons();
   const texts = lessons.flatMap(lessonTexts);
-  for (const e of getBank()) texts.push(e.vi);
+  // Only the Vietnamese side of my notes: English words like "an" would mask ăn.
+  for (const e of getBank()) texts.push(splitNote(e.text).front);
   return buildForms(texts);
 }

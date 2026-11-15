@@ -29,3 +29,60 @@ Format: **lesson id**: phrase. What I'm unsure about.
 - [ ] **u01-l03**: `Chú cho cháu xuống đây ạ.` Natural for getting off a Grab bike or xe ôm?
 - [ ] **u01-l03**: `ký` vs `cân` in Da Nang.
 - [ ] **u01-l03**: the "calling an older seller chị is a compliment" note. True in Da Nang?
+
+## Unit 2: Everyday check-ins
+
+- [ ] **u02-l01**: `Ừ, em đi đi.` Natural way for a neighbour to end the chat?
+- [ ] **u02-l02**: `Dạo này sao rồi?` as the Southern version. Right?
+- [ ] **u02-l03**: `Ở lại chơi tí nữa đi.` Natural? Is `tí` fine in Da Nang, or `chút`?
+- [ ] **u02-l03**: do young people really say `bye em` / `bye anh`?
+
+## Unit 3: Food, drinks, ordering
+
+- [ ] **u03-l01**: `Anh chị dùng gì ạ?` Do staff in Da Nang say `dùng`, or more often `ăn gì` / `uống gì`?
+- [ ] **u03-l02**: `bạc xỉu` marked South. Is it common in Da Nang too?
+- [ ] **u03-l03**: `Em ơi, tính tiền` vs `thanh toán`. Which is more natural in Da Nang?
+- [ ] **u03-l03**: `Lần sau anh lại ghé nhé` from staff. Natural?
+
+## Unit 4: Money, numbers, shopping, Grab
+
+- [ ] **u04-l01**: `ba lăm` as a spoken shortening of `ba mươi lăm`. Common?
+- [ ] **u04-l01**: `tiền thừa` (North) vs `tiền thối` (South/Central). Right for Da Nang?
+- [ ] **u04-l02**: `Hai trăm rưỡi` / `hai trăm hai` for 250k / 220k. Is that how sellers say it?
+- [ ] **u04-l02**: `Mắc quá` in Da Nang, or `đắt quá`?
+- [ ] **u04-l03**: `em tới liền` and `quẹo` vs `rẽ` in Da Nang.
+
+## Unit 5: Time and plans
+
+- [ ] **u05-l01**: `Quán cũ nhé` for "the usual place". Natural?
+- [ ] **u05-l02**: `Anh đã đi Hội An tháng trước rồi.` Is `đã … rồi` too heavy here?
+
+## Unit 6: Talking about myself
+
+- [ ] **u06-l01**: the dialogue says `người Anh`. Swap in the right nationality if needed.
+- [ ] **u06-l03**: `giọng miền Trung` for "Central accent". Natural phrasing?
+
+## Unit 7: Opinions, feelings, particles
+
+- [ ] **u07-l01**: `bị dính mưa`. Natural for "got caught in the rain"?
+- [ ] **u07-l03**: Central/Southern versions of `nhỉ` (`hỉ`, `hen`?). I left them out until checked.
+- [ ] **u07-l03**: `Anh tưởng em đi hàng ngày.` Natural?
+
+## Unit 8: Family meals and visits
+
+- [ ] **u08-l02**: `Cháu mời hai bác ăn cơm ạ.` Right custom and wording for a guest?
+- [ ] **u08-l03**: `Cháu có chút quà biếu bác.` Natural when arriving with a gift?
+
+## Unit 9: Texting
+
+- [ ] **u09-l01**: abbreviations k / ko / kh, đc, j, vs, mn, r, h. All still common? Anything missing that you see a lot?
+- [ ] **u09-l03**: `nghe` as a Central/Southern softener. Right?
+
+## Unit 10: Da Nang decoder
+
+- [ ] **u10-l01**: `Mô có!` = `Đâu có!` Is it used like this in Da Nang?
+- [ ] **u10-l02**: `nớ` = `đó`, `tê` = `kia`, `ri` = `thế này`. Check each, especially in Da Nang (vs Huế).
+- [ ] **u10-l02**: `Làm ri nè` and `ngồi bàn ni nghe`. Natural?
+- [ ] **u10-l03**: `mạ` for mum. Used in Da Nang, or mainly Huế? (Da Nang may prefer `má`.)
+- [ ] **u10-l03**: `Mần răng đăng ký?` Natural, or would people say something else?
+- [ ] **u10**: anything common in Da Nang I've missed (e.g. `hỉ`, `hè`, `dzậy`, `ngó`)? Add them as real examples.

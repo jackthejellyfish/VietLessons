@@ -1,0 +1,48 @@
+{
+  "id": "u03-l02",
+  "unit": 3,
+  "title": "Just how you like it",
+  "goal": "Ask for less sugar or no ice, order to take away, and read dish names.",
+  "verified": false,
+  "tags": ["food", "cafe"],
+  "dialogue": {
+    "title": "Ordering coffee",
+    "lines": [
+      { "who": "You", "vi": "Em ơi, cho anh một ly cà phê sữa đá, ít đường nhé.", "en": "One iced milk coffee, less sugar please.", "note": "ít đường = less sugar." },
+      { "who": "Staff", "vi": "Dạ. Anh lấy thêm gì không ạ?", "en": "Anything else?" },
+      { "who": "You", "vi": "Cho anh một ly nước cam, không đá nhé.", "en": "And an orange juice, no ice.", "note": "nước cam is literally 'orange water'." },
+      { "who": "Staff", "vi": "Anh uống ở đây hay mang về ạ?", "en": "For here or to take away?" },
+      { "who": "You", "vi": "Mang về nhé.", "en": "To take away." }
+    ]
+  },
+  "phrases": [
+    { "vi": "ít đường", "en": "less sugar", "register": "neutral", "region": "all" },
+    { "vi": "không đá", "en": "no ice", "register": "neutral", "region": "all" },
+    { "vi": "không cay", "en": "not spicy", "register": "neutral", "region": "all" },
+    { "vi": "mang về", "en": "to take away", "register": "neutral", "region": "all" },
+    { "vi": "cà phê sữa đá", "en": "iced coffee with condensed milk", "register": "neutral", "region": "all", "note": "Coffee + milk + ice: describing words come after." },
+    { "vi": "nâu đá", "en": "iced milk coffee (Hanoi name)", "register": "neutral", "region": "north" },
+    { "vi": "bạc xỉu", "en": "very milky iced coffee", "register": "neutral", "region": "south" }
+  ],
+  "grammar": {
+    "title": "Describing words come after",
+    "explain": "The main word comes first, then whatever describes it: cà phê sữa đá = coffee, milk, ice. Phở bò = beef phở. Nhà to = a big house. Read dish names left to right as 'X with Y'.",
+    "examples": [
+      { "vi": "Cà phê sữa đá.", "en": "Iced milk coffee." },
+      { "vi": "Nước cam không đá.", "en": "Orange juice, no ice." },
+      { "vi": "Phở gà.", "en": "Chicken phở." }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "What is “trà chanh”? (chanh = lime)", "optionsLang": "en", "options": ["lime tea", "a lime with tea on the side", "a tea plantation"], "answer": 0 },
+    { "type": "gap", "text": "Cho anh một ly cà phê, ít ___ nhé.", "en": "A coffee, less sugar please.", "answers": ["đường"] },
+    { "type": "translate", "direction": "en-vi", "prompt": "no ice", "answers": ["không đá"] },
+    { "type": "reorder", "en": "One iced milk coffee, to take away.", "words": ["Một", "ly", "cà phê sữa đá", "mang về"] },
+    { "type": "choose", "prompt": "Staff ask: “Ở đây hay mang về ạ?” You want it to go. You say:", "options": ["Mang về.", "Ở đây.", "Không đá."], "answer": 0 },
+    { "type": "tone", "ask": "pick-the-word", "tone": "huyền", "options": ["đường", "đá", "sữa"] }
+  ],
+  "writing": {
+    "prompt": "Order an iced milk coffee with less sugar and an orange juice with no ice, to take away.",
+    "model": "Cho anh một ly cà phê sữa đá ít đường với một ly nước cam không đá, mang về nhé."
+  }
+}

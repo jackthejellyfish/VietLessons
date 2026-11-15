@@ -1,0 +1,48 @@
+{
+  "id": "u10-l02",
+  "unit": 10,
+  "title": "ni, nớ, tê, ri",
+  "goal": "Understand Central words for this, that, over there and like this.",
+  "verified": false,
+  "tags": ["da nang"],
+  "dialogue": {
+    "title": "At a seafood restaurant",
+    "lines": [
+      { "who": "Staff", "vi": "Anh lấy con ni hay con nớ?", "en": "Do you want this one or that one?", "note": "ni = này (this), nớ = đó (that)." },
+      { "who": "You", "vi": "Con ni bao nhiêu?", "en": "How much is this one?" },
+      { "who": "Staff", "vi": "Con ni ba trăm. Bên tê có con nhỏ hơn.", "en": "This one's three hundred. There are smaller ones over there.", "note": "tê = kia (over there)." },
+      { "who": "You", "vi": "Ừ, lấy con nhỏ.", "en": "OK, I'll take a small one." },
+      { "who": "Staff", "vi": "Rứa anh ngồi bàn ni nghe.", "en": "Then sit at this table, OK?", "note": "nghe = nhé." }
+    ]
+  },
+  "phrases": [
+    { "vi": "ni", "standard": "này", "en": "this", "register": "casual", "region": "central" },
+    { "vi": "nớ", "standard": "đó / đấy", "en": "that", "register": "casual", "region": "central" },
+    { "vi": "tê", "standard": "kia", "en": "that (over there)", "register": "casual", "region": "central" },
+    { "vi": "ri", "standard": "thế này", "en": "like this", "register": "casual", "region": "central" },
+    { "vi": "nghe", "standard": "nhé", "en": "OK? (softener at the end)", "register": "casual", "region": "central" },
+    { "vi": "Bên tê", "standard": "Bên kia", "en": "Over there", "register": "casual", "region": "central" },
+    { "vi": "Làm ri nè", "standard": "Làm thế này này", "en": "Do it like this", "register": "casual", "region": "central" }
+  ],
+  "grammar": {
+    "title": "Pointing words",
+    "explain": "Standard has này (this), đó or đấy (that), kia (that over there). Central: ni, nớ, tê. ri means 'like this' (standard: thế này). They sit in the same place: cái ni = cái này, bên tê = bên kia.",
+    "examples": [
+      { "vi": "Cái ni bao nhiêu?", "en": "How much is this? (= Cái này bao nhiêu?)" },
+      { "vi": "Ở bên tê.", "en": "Over there. (= Ở bên kia.)" },
+      { "vi": "Làm ri nè.", "en": "Do it like this. (= Làm thế này này.)" }
+    ]
+  },
+  "exercises": [
+    { "type": "match", "rightLang": "vi", "pairs": [["ni", "này"], ["nớ", "đó"], ["tê", "kia"], ["ri", "thế này"]] },
+    { "type": "choose", "prompt": "“Cái ni” means:", "options": ["cái này", "cái kia", "cái gì"], "answer": 0 },
+    { "type": "choose", "prompt": "“Bên tê” means:", "optionsLang": "en", "options": ["over there", "right here", "behind"], "answer": 0 },
+    { "type": "gap", "text": "Cái ___ bao nhiêu?", "en": "How much is this? (Central)", "answers": ["ni"] },
+    { "type": "translate", "direction": "vi-en", "prompt": "Làm ri nè.", "answers": ["Do it like this", "Like this", "Do it like this."] },
+    { "type": "choose", "prompt": "Which ending is a Central way of saying nhé?", "options": ["nghe", "nhỉ", "thôi"], "answer": 0 }
+  ],
+  "writing": {
+    "prompt": "Rewrite in standard Vietnamese: “Cái ni bao nhiêu? Bên tê có cái nhỏ hơn.”",
+    "model": "Cái này bao nhiêu? Bên kia có cái nhỏ hơn."
+  }
+}

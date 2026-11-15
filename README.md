@@ -21,9 +21,9 @@ Then open:
 |---|---|
 | **Today** | Next lesson, 5 quick questions from finished lessons, the daily checklist (Lesson / Practice / Writing) and your streak. The checklist ticks itself, and you can tick it by hand for practice done elsewhere. It resets each day. |
 | **Lessons** | Units in order. ✓ means done. *unverified* means not yet checked with a native speaker. |
-| **Lesson** | Dialogue → Key phrases → Grammar → Exercises → Writing → Summary. **+ Save** opens a prefilled form. Nothing goes into your bank until you press Save. |
-| **Practice** | Quiz, tone ID, fill the gap, translate or writing, from finished lessons or from your bank. **Review bank** gives flip cards with *Got it* / *Still shaky*. |
-| **Bank** | Your own words and phrases. Search works without typing tones (`di dau` finds `Đi đâu đấy?`). |
+| **Lesson** | Dialogue → Key phrases → Grammar → Exercises → Writing → Summary. **+** saves that line to your bank. Nothing goes in unless you tap it. |
+| **Practice** | Quiz, tones, gaps, translate or writing, from finished lessons or from your bank. **Review bank** gives flip cards with *Got it* / *Still shaky*. |
+| **Bank** | One free-text note per entry. Write `Vietnamese = meaning` (or put the meaning on the next line) and practice uses the part before `=` as the front of the card. Search works without tones (`di dau` finds `Đi đâu đấy?`). Ctrl+Enter adds. |
 | **Progress** | Lessons done, scores, streaks, last 30 days. |
 | **Settings** | Grading mode, show English, tone colours, export/import, reset progress. |
 
@@ -33,11 +33,10 @@ Tap any Vietnamese word to see its tone and how to say it.
 
 ## Backing up your data
 
-Everything lives in this browser's `localStorage` under three keys: `vd.bank.v1`, `vd.progress.v1` and `vd.settings.v1`. Clearing site data, or using another browser or device, means starting empty.
+Everything lives in this browser's `localStorage` under three keys: `vd.bank.v2`, `vd.progress.v1` and `vd.settings.v1`. (An old `vd.bank.v1` from the first version is converted automatically and left in place as a backup.) Clearing site data, or using another browser or device, means starting empty.
 
 - **Settings → Export all data** downloads one JSON file with your bank, progress and settings. Do this regularly.
 - **Settings → Import…** merges the bank by entry id (entries you already have are skipped). If the file also has progress and settings, it asks whether to replace yours.
-- **Bank → Export bank / Import bank…** does the same for the bank only.
 
 Data is per site address: `localhost:8000`, `localhost:8765` and your deployed URL each have their own separate storage. Export from one and import into the other to move data.
 
@@ -51,7 +50,7 @@ Data is per site address: `localhost:8000`, `localhost:8765` and your deployed U
 
 Optional fields beyond the plan:
 
-- `tags` on a lesson prefills tags when saving to the bank.
+- `tags` on a lesson (lessons tagged `texting` are left out of the writing check's word list, because their words are deliberately unmarked).
 - `optionsLang: "en"` on a `choose` exercise whose options are English.
 - `vi` on a `choose` exercise shows a Vietnamese line above the options.
 - `leftLang` and `rightLang` on `match` (defaults `vi` and `en`).

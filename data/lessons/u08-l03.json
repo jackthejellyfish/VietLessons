@@ -1,0 +1,46 @@
+{
+  "id": "u08-l03",
+  "unit": 8,
+  "title": "Visiting someone's home",
+  "goal": "Arrive with a gift and leave politely.",
+  "verified": false,
+  "tags": ["family", "visits"],
+  "dialogue": {
+    "title": "Arriving and leaving",
+    "lines": [
+      { "who": "You", "vi": "Cháu chào bác ạ. Cháu có chút quà biếu bác.", "en": "Hello. I've brought a little gift for you.", "note": "biếu = give (to an older person), more respectful than tặng." },
+      { "who": "Bác", "vi": "Ôi, cháu khách sáo quá! Vào nhà đi.", "en": "Oh, you shouldn't have! Come in.", "note": "khách sáo = too formal. Said when you bring a gift." },
+      { "who": "You", "vi": "Muộn rồi, cháu xin phép về ạ.", "en": "It's late, I'd better head home.", "note": "xin phép = ask permission. It's polite to 'ask' before leaving. South: trễ rồi." },
+      { "who": "Bác", "vi": "Ừ, cháu về cẩn thận. Hôm nào lại chơi nhé.", "en": "OK, get home safe. Come again sometime.", "note": "lại chơi = come and visit." },
+      { "who": "You", "vi": "Dạ, cháu chào bác ạ.", "en": "Goodbye.", "note": "chào works for leaving too." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Cháu có chút quà biếu bác", "en": "I've brought a small gift for you", "register": "polite", "region": "all" },
+    { "vi": "Khách sáo quá!", "en": "You shouldn't have!", "register": "casual", "region": "all" },
+    { "vi": "Cháu xin phép về ạ", "en": "I'd better head home (asking permission)", "register": "polite", "region": "all" },
+    { "vi": "Hôm nào lại chơi nhé", "en": "Come over again sometime", "register": "casual", "region": "all" },
+    { "vi": "Muộn rồi", "en": "It's late", "register": "neutral", "region": "all", "note": "South: Trễ rồi." }
+  ],
+  "grammar": {
+    "title": "xin phép: asking permission",
+    "explain": "xin phép + verb politely asks to do something: Cháu xin phép về = May I go home? It's used for leaving, interrupting, or doing something in someone's home. The older person usually just says Ừ.",
+    "examples": [
+      { "vi": "Em xin phép đi trước ạ.", "en": "Excuse me, I'll leave first." },
+      { "vi": "Cháu xin phép vào ạ.", "en": "May I come in?" },
+      { "vi": "Anh xin phép nghe điện thoại.", "en": "Excuse me, I need to take this call." }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "You're leaving an older person's home. You say:", "options": ["Cháu xin phép về ạ.", "Tôi đi đây.", "Bye bác."], "answer": 0 },
+    { "type": "gap", "text": "Cháu có chút quà ___ bác.", "en": "I've brought a small gift for you.", "answers": ["biếu"] },
+    { "type": "translate", "direction": "en-vi", "prompt": "It's late", "answers": ["Muộn rồi", "Trễ rồi"] },
+    { "type": "reorder", "en": "Come over again sometime.", "words": ["Hôm nào", "lại", "chơi", "nhé"] },
+    { "type": "choose", "prompt": "An older host says “Khách sáo quá!” when you give a gift. It means:", "optionsLang": "en", "options": ["You shouldn't have!", "That's too expensive", "Who is this from?"], "answer": 0 },
+    { "type": "tone", "word": "phép", "ask": "name-the-tone" }
+  ],
+  "writing": {
+    "prompt": "Arrive at an older woman's home with a gift, then later ask permission to leave.",
+    "model": "Cháu chào bác ạ. Cháu có chút quà biếu bác. Muộn rồi, cháu xin phép về ạ."
+  }
+}

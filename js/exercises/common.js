@@ -31,23 +31,8 @@ export function renderDiff(answer, expected, lang = 'vi') {
     else if (s.status === 'missing') line.append(el('ins', { class: 'd-missing', title: 'Missing' }, show(s.text)));
     else line.append(el('mark', { class: `d-${s.status}`, title: `You typed "${s.typed}"` }, s.text));
   }
-  return el('div', { class: 'diff-box' },
-    el('p', { class: 'small muted' }, 'Your answer, corrected:'),
-    line,
-    el('p', { class: 'diff-legend small muted' },
-      el('mark', { class: 'd-tone' }, 'à'), ' tone mark · ',
-      el('mark', { class: 'd-wrong' }, 'ê'), ' wrong letter · ',
-      el('ins', { class: 'd-missing' }, 'x'), ' missing · ',
-      el('del', { class: 'd-extra' }, 'x'), ' extra',
-    ),
-  );
+  return el('div', { class: 'diff-box' }, line);
 }
-
-const MODE_NOTE = {
-  strict: 'Tones and marks count in strict mode.',
-  'tone-lenient': '',
-  'ignore-marks': '',
-};
 
 // Wait for the form to be submitted (Enter or button), grade it, show feedback.
 // Grading only on submit matters: Telex/VNI build letters over several keystrokes.
@@ -71,22 +56,19 @@ export function gradeOnSubmit(form, input, fb, { accepted, mode, lang = 'vi', on
       const g = grade(answer, accepted, mode);
       const res = { correct: g.pass, tonesOff: g.result === 'tones-off', answer };
       const best = g.matched ?? closest(answer, accepted);
-      const yours = el('p', { class: 'small' }, 'You wrote: ', lang === 'vi' ? renderVi(answer) : answer);
+      const show = (t) => (lang === 'vi' ? renderVi(t, 'p', 'answer-shown') : el('p', { class: 'answer-shown' }, t));
       const parts = [];
 
       if (g.result === 'correct') {
-        parts.push(el('p', { class: 'ok-text' }, '✓ Correct.'));
+        parts.push(el('p', { class: 'ok-text' }, '✓'));
         // In ignore-marks mode a "correct" answer may still lack marks: show the real spelling.
-        if (norm(answer) !== norm(best)) parts.push(el('p', {}, 'Full spelling: ', lang === 'vi' ? renderVi(best) : best));
+        if (norm(answer) !== norm(best)) parts.push(show(best));
       } else if (g.result === 'tones-off') {
-        parts.push(g.pass
-          ? el('p', { class: 'warn-text' }, '✓ Accepted, but the tones or marks are off.')
-          : el('p', { class: 'error-text' }, `✗ Tones or marks are off. ${MODE_NOTE[mode] || ''}`));
-        parts.push(yours, renderDiff(answer, best, lang));
+        parts.push(el('p', { class: g.pass ? 'warn-text' : 'error-text' }, g.pass ? '✓ Check the tones' : '✗ Tones'));
+        parts.push(renderDiff(answer, best, lang));
       } else {
-        parts.push(el('p', { class: 'error-text' }, '✗ Not quite.'), yours, renderDiff(answer, best, lang));
-        parts.push(el('p', {}, accepted.length > 1 ? 'Accepted answers: ' : 'Answer: ',
-          ...accepted.flatMap((a, i) => [i ? ' / ' : '', lang === 'vi' ? renderVi(a) : a])));
+        // The marked-up diff, then the clean answer.
+        parts.push(el('p', { class: 'error-text' }, '✗'), renderDiff(answer, best, lang), show(best));
       }
       fb.replaceChildren(...parts);
       onGraded?.(res, g);
@@ -98,7 +80,7 @@ export function gradeOnSubmit(form, input, fb, { accepted, mode, lang = 'vi', on
 // Standard ✓/✗ line for click-to-answer exercises.
 export function verdict(correct, extra) {
   return [
-    el('p', { class: correct ? 'ok-text' : 'error-text' }, correct ? '✓ Correct.' : '✗ Not quite.'),
+    el('p', { class: correct ? 'ok-text' : 'error-text' }, correct ? '✓' : '✗'),
     extra,
   ].filter(Boolean); // native append() would print "undefined"
 }

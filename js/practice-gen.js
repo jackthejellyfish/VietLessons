@@ -3,6 +3,7 @@
 import { shuffle } from './ui.js';
 import { syllables, wordKey, toneOf, norm } from './vi.js';
 import { lessonTexts } from './content.js';
+import { splitNote } from './store.js';
 
 const pickN = (arr, n) => shuffle(arr).slice(0, n);
 
@@ -100,7 +101,18 @@ function bankChoose(entry, bank) {
     : { type: 'choose', prompt: `Which one means “${entry.en}”?`, options: options.map((e) => e.vi), answer: options.indexOf(entry), why: entry.note || undefined };
 }
 
-export function fromBank(bank, type, n = 5) {
+// Bank notes become { vi, en } pairs; only notes with a meaning part can be quizzed.
+function bankPairs(bank) {
+  return bank.map((e) => {
+    const { front, back } = splitNote(e.text);
+    return { id: e.id, vi: front, en: back, shaky: e.shaky };
+  });
+}
+
+export function fromBank(rawBank, type, n = 5) {
+  const all = bankPairs(rawBank);
+  if (type === 'tone') return toneItems(all.map((e) => e.vi), n);
+  const bank = all.filter((e) => e.en);
   if (!bank.length) return [];
   // Shaky entries come up first.
   const ordered = [...shuffle(bank.filter((e) => e.shaky)), ...shuffle(bank.filter((e) => !e.shaky))];
@@ -112,14 +124,12 @@ export function fromBank(bank, type, n = 5) {
       }
       return items.slice(0, n);
     }
-    case 'tone':
-      return toneItems(bank.map((e) => e.vi), n);
     case 'gap':
       return ordered.map((e) => gapFrom(e.vi, e.en)).filter(Boolean).slice(0, n);
     case 'translate':
       return ordered.slice(0, n).map((e) => ({ type: 'translate', direction: 'en-vi', prompt: e.en, answers: [e.vi] }));
     default:
-      return pickN([...fromBank(bank, 'quiz', n), ...fromBank(bank, 'gap', 2), ...fromBank(bank, 'translate', 2)], n);
+      return pickN([...fromBank(rawBank, 'quiz', n), ...fromBank(rawBank, 'gap', 2), ...fromBank(rawBank, 'translate', 2)], n);
   }
 }
 
@@ -129,12 +139,12 @@ export function writingFromLessons(lessons) {
   return withWriting.length ? withWriting[Math.floor(Math.random() * withWriting.length)].writing : null;
 }
 
-export function writingFromBank(bank) {
+export function writingFromBank(rawBank) {
+  const bank = bankPairs(rawBank);
   if (!bank.length) return null;
   const picks = [...shuffle(bank.filter((e) => e.shaky)), ...shuffle(bank.filter((e) => !e.shaky))].slice(0, 3);
   return {
-    prompt: `Write 2–3 sentences that use: ${picks.map((e) => `“${e.vi}” (${e.en})`).join(', ')}.`,
+    prompt: `Write 2–3 sentences using: ${picks.map((e) => e.vi).join(' · ')}`,
     model: picks.map((e) => e.vi).join(' / '),
-    hint: 'There’s no single right answer. The “model” just shows the entries, so you can compare spelling and marks.',
   };
 }

@@ -1,0 +1,47 @@
+{
+  "id": "u04-l01",
+  "unit": 4,
+  "title": "Numbers and prices",
+  "goal": "Count, and understand prices in thousands.",
+  "verified": false,
+  "tags": ["numbers", "money"],
+  "dialogue": {
+    "title": "At a juice stall",
+    "lines": [
+      { "who": "You", "vi": "Chị ơi, sinh tố bơ bao nhiêu tiền?", "en": "How much is the avocado smoothie?" },
+      { "who": "Seller", "vi": "Ba mươi lăm nghìn em.", "en": "Thirty-five thousand.", "note": "After mươi, năm (5) becomes lăm." },
+      { "who": "You", "vi": "Còn nước mía?", "en": "And sugarcane juice?" },
+      { "who": "Seller", "vi": "Mười lăm nghìn.", "en": "Fifteen thousand." },
+      { "who": "You", "vi": "Cho em một ly nước mía. Em gửi chị hai mươi nghìn.", "en": "One sugarcane juice. Here's twenty thousand." },
+      { "who": "Seller", "vi": "Chị trả lại em năm nghìn nhé.", "en": "Here's five thousand change.", "note": "South/Central often: thối lại." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Bao nhiêu tiền?", "en": "How much?", "register": "neutral", "region": "all" },
+    { "vi": "ba mươi lăm nghìn", "en": "35,000 (written 35k)", "register": "neutral", "region": "all", "note": "Often shortened in speech to ba lăm." },
+    { "vi": "hai mươi mốt", "en": "21", "register": "neutral", "region": "all", "note": "một becomes mốt after mươi: 21, 31…" },
+    { "vi": "một trăm nghìn", "en": "100,000", "register": "neutral", "region": "all", "note": "South: một trăm ngàn." },
+    { "vi": "tiền thừa", "en": "change (money back)", "register": "neutral", "region": "north", "note": "South/Central: tiền thối." }
+  ],
+  "grammar": {
+    "title": "Numbers: mười, mươi, lăm, mốt",
+    "explain": "1–10: một, hai, ba, bốn, năm, sáu, bảy, tám, chín, mười. Tens use mươi: hai mươi (20), ba mươi (30). After mươi, năm becomes lăm and một becomes mốt: hai mươi lăm (25), hai mươi mốt (21). 15 is mười lăm. Prices are in thousands: 50k = năm mươi nghìn.",
+    "examples": [
+      { "vi": "Mười lăm nghìn.", "en": "15,000" },
+      { "vi": "Hai mươi mốt.", "en": "21" },
+      { "vi": "Năm mươi nghìn.", "en": "50,000" }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "How do you say 25?", "options": ["hai mươi năm", "hai mươi lăm", "hai lăm mươi"], "answer": 1 },
+    { "type": "choose", "prompt": "A sign says 40k. The price is…", "options": ["bốn nghìn", "bốn mươi nghìn", "bốn trăm nghìn"], "answer": 1 },
+    { "type": "gap", "text": "Sinh tố bơ bao nhiêu ___?", "en": "How much is the avocado smoothie?", "answers": ["tiền"] },
+    { "type": "match", "pairs": [["mười lăm", "15"], ["hai mươi mốt", "21"], ["ba mươi", "30"], ["một trăm", "100"]] },
+    { "type": "translate", "direction": "en-vi", "prompt": "How much?", "answers": ["Bao nhiêu tiền", "Bao nhiêu"] },
+    { "type": "tone", "word": "bảy", "ask": "name-the-tone" }
+  ],
+  "writing": {
+    "prompt": "Ask an older woman how much an avocado smoothie is, order one, and hand over 50,000.",
+    "model": "Chị ơi, sinh tố bơ bao nhiêu tiền? Cho em một ly. Em gửi chị năm mươi nghìn."
+  }
+}
