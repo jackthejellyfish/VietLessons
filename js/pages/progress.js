@@ -26,6 +26,7 @@ export async function render(container) {
       stat(String(streak(p.days)), 'current streak'),
       stat(String(longestStreak(p.days)), 'longest streak'),
     ),
+    el('div', { class: 'progress-grid' },
     el('section', { class: 'card stack-sm', 'aria-labelledby': 'days-h' },
       el('h2', { id: 'days-h' }, 'Last 30 days'),
       el('p', { class: 'muted small' }, `Active on ${active} of the last 30 days.`),
@@ -49,6 +50,6 @@ export async function render(container) {
                 el('td', {}, r?.lastDone ? fmt(r.lastDone) : '—'));
             }))))
         : el('p', { class: 'muted' }, 'No lessons found.'),
-    ),
+    )),
   ));
 }

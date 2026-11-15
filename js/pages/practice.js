@@ -17,7 +17,7 @@ export async function render(container) {
   const bank = getBank();
   if (choice.source === 'lessons' && !lessons.length && bank.length) choice.source = 'bank';
 
-  const session = el('div', { class: 'card', hidden: true });
+  const session = el('div', { class: 'card session', hidden: true });
   const msg = el('p', { class: 'warn-text', 'aria-live': 'polite' });
 
   const radio = (name, value, label, checked, onchange) => el('label', { class: 'pill' },
@@ -51,7 +51,7 @@ export async function render(container) {
     reviewMsg,
   );
 
-  const menu = el('div', { class: 'stack' }, chooser, review);
+  const menu = el('div', { class: 'practice-menu' }, chooser, review);
   container.append(el('section', { class: 'wrap stack' }, el('h1', {}, 'Practice'), menu, session));
 
   function openSession() {

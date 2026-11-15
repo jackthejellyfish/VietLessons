@@ -48,7 +48,9 @@ export function render(container) {
     ),
   );
 
-  container.append(el('section', { class: 'wrap stack' }, el('h1', {}, 'Settings'), modeGroup, displayCard, dataCard));
+  container.append(el('section', { class: 'wrap stack' },
+    el('h1', {}, 'Settings'),
+    el('div', { class: 'settings-grid' }, modeGroup, displayCard, dataCard)));
 }
 
 async function onImport() {

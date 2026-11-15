@@ -111,6 +111,10 @@ export function render(container) {
     }
   });
 
-  container.append(el('section', { class: 'wrap stack' }, title, addForm, search, list));
+  container.append(el('section', { class: 'wrap stack' },
+    title,
+    el('div', { class: 'bank-layout' },
+      el('div', { class: 'bank-side' }, addForm),
+      el('div', { class: 'stack-sm' }, search, list))));
   renderList();
 }

@@ -6,12 +6,13 @@ import { getProgress } from '../store.js';
 export async function render(container) {
   const { units } = await loadUnits();
   const progress = getProgress();
-  const wrap = el('section', { class: 'wrap stack' }, el('h1', {}, 'Lessons'));
-  container.append(wrap);
+  const grid = el('div', { class: 'units' });
+  container.append(el('section', { class: 'wrap stack' }, el('h1', {}, 'Lessons'), grid));
+  const wrap = grid; // units are columns in this grid
 
   for (const unit of units) {
     const section = el('section', { class: 'unit', 'aria-labelledby': `unit-${unit.n}` },
-      el('h2', { id: `unit-${unit.n}` }, el('span', { class: 'unit-n' }, `Unit ${unit.n}`), ' ', unit.title));
+      el('h2', { id: `unit-${unit.n}`, title: `Unit ${unit.n}: ${unit.title}` }, el('span', { class: 'unit-n' }, `Unit ${unit.n}`), ' ', unit.title));
     wrap.append(section);
 
     if (!unit.lessons.length) continue;

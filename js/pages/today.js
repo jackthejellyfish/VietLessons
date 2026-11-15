@@ -76,11 +76,13 @@ export async function render(container) {
 
   container.append(el('section', { class: 'wrap stack' },
     el('h1', {}, 'Today'),
-    stats,
-    lessonCard,
-    quick,
-    el('section', { class: 'card stack-sm', 'aria-labelledby': 'cl-h' },
-      el('h2', { id: 'cl-h' }, 'Checklist'),
-      checklist),
+    el('div', { class: 'today-grid' },
+      lessonCard,
+      el('div', { class: 'today-side' },
+        stats,
+        el('section', { class: 'card stack-sm', 'aria-labelledby': 'cl-h' },
+          el('h2', { id: 'cl-h' }, 'Checklist'),
+          checklist)),
+      quick),
   ));
 }
