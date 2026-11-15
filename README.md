@@ -1,5 +1,7 @@
 # Tiếng Việt Daily
 
+Coming back to this? Start with [PROJECT-STATE.md](PROJECT-STATE.md).
+
 A personal, daily-use Vietnamese study site. Plain HTML, CSS and JavaScript (ES modules). No build step, no dependencies, no backend. Everything you do is saved in your browser. See [PLAN.md](PLAN.md) for the full plan.
 
 ## Run locally
