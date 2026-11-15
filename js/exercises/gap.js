@@ -30,6 +30,7 @@ export function render(container, item, ctx) {
   return gradeOnSubmit(form, input, fb, {
     accepted: item.answers,
     mode: ctx.gradeMode,
+    showAnswer: false, // the full sentence below already shows it
     onGraded: (res) => {
       // When wrong, show the whole sentence with the right word in place.
       if (!res.correct) fb.append(renderVi(`${before}${item.answers[0]}${after}`.replace(/\s+/g, ' ').trim(), 'p', 'answer-shown'));

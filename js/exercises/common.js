@@ -37,7 +37,7 @@ export function renderDiff(answer, expected, lang = 'vi') {
 // Wait for the form to be submitted (Enter or button), grade it, show feedback.
 // Grading only on submit matters: Telex/VNI build letters over several keystrokes.
 // Resolves with a result object { correct, tonesOff, answer }.
-export function gradeOnSubmit(form, input, fb, { accepted, mode, lang = 'vi', onGraded }) {
+export function gradeOnSubmit(form, input, fb, { accepted, mode, lang = 'vi', onGraded, showAnswer = true }) {
   return new Promise((resolve) => {
     let done = false;
     form.addEventListener('submit', (e) => {
@@ -68,7 +68,8 @@ export function gradeOnSubmit(form, input, fb, { accepted, mode, lang = 'vi', on
         parts.push(renderDiff(answer, best, lang));
       } else {
         // The marked-up diff, then the clean answer.
-        parts.push(el('p', { class: 'error-text' }, '✗'), renderDiff(answer, best, lang), show(best));
+        parts.push(el('p', { class: 'error-text' }, '✗'), renderDiff(answer, best, lang));
+        if (showAnswer) parts.push(show(best));
       }
       fb.replaceChildren(...parts);
       onGraded?.(res, g);

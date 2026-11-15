@@ -660,8 +660,8 @@ a.continue-card:hover { border-color: var(--accent); }
 .practice-menu { display: grid; gap: 1rem; align-items: start; }
 @media (min-width: 900px) { .practice-menu { grid-template-columns: 3fr 2fr; } }
 .session { padding: clamp(1.25rem, 3vw, 2.5rem); }
-.exercise { width: 100%; max-width: 860px; margin-inline: auto; }
-.session > div > .ex-count, .session > div > .bar { max-width: 860px; margin-inline: auto; }
+.exercise { width: 100%; max-width: 1180px; margin-inline: auto; }
+.session > div > .ex-count, .session > div > .bar { max-width: 1180px; margin-inline: auto; }
 .flip-card { min-height: 280px; }
 
 /* Progress and settings */
@@ -711,7 +711,7 @@ a.continue-card:hover { border-color: var(--accent); }
 .slide-grammar .examples li { border-left: 3px solid var(--accent); padding-left: 1rem; }
 .example-vi { font-size: clamp(1.5rem, 3.6vw, 2.5rem); line-height: 1.4; margin: 0; }
 
-.slide-ex { flex: 1; width: 100%; max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; }
+.slide-ex { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; }
 .done-mark { font-size: 4rem; line-height: 1; color: var(--ok); margin: 0; }
 .row.center { justify-content: center; }
 
@@ -762,3 +762,60 @@ a.continue-card:hover { border-color: var(--accent); }
 @keyframes slide-in-right { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: none; } }
 @keyframes slide-in-left { from { opacity: 0; transform: translateX(-48px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .in-right, .in-left { animation: none; } }
+
+/* ======================================================================
+   Exercises fill the big card (lesson slides and practice sessions)
+   ====================================================================== */
+:is(.slide-ex, .session) .exercise { gap: clamp(0.9rem, 2.2vh, 1.6rem); text-align: center; }
+:is(.slide-ex, .session) .exercise .row,
+:is(.slide-ex, .session) .exercise .answer-row { justify-content: center; }
+:is(.slide-ex, .session) .answer-row { max-width: 760px; width: 100%; margin-inline: auto; }
+:is(.slide-ex, .session) .answer-input { text-align: left; }
+:is(.slide-ex, .session) .diff-box { display: inline-block; align-self: center; padding: 0.4rem 1.2rem; }
+:is(.slide-ex, .session) .prompt { font-size: clamp(1.15rem, 2vw, 1.6rem); }
+:is(.slide-ex, .session) .ex-vi { font-size: clamp(2rem, 5vw, 4rem); text-align: center; }
+:is(.slide-ex, .session) .translate-src { font-size: clamp(1.3rem, 3vw, 2.3rem); }
+:is(.slide-ex, .session) .tone-word { font-size: clamp(4.5rem, 12vw, 9rem); line-height: 1.25; }
+
+/* Answer tiles */
+:is(.slide-ex, .session) .options { gap: clamp(0.6rem, 1.5vw, 1rem); }
+:is(.slide-ex, .session) .option {
+  font-size: clamp(1.3rem, 2.6vw, 2.1rem); text-align: center;
+  min-height: clamp(64px, 11vh, 110px); padding: 0.8rem 1.2rem; border-radius: 16px;
+}
+:is(.slide-ex, .session) .option[lang="en"] { font-size: clamp(1.1rem, 1.9vw, 1.5rem); }
+@media (min-width: 700px) {
+  /* Choose: options side by side when there's room */
+  :is(.slide-ex, .session) .options:not(.options-grid) { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+}
+
+/* Typed answers */
+:is(.slide-ex, .session) .answer-input { font-size: clamp(22px, 3vw, 34px) !important; min-height: 68px; padding: 0.6rem 1rem; border-radius: 14px; }
+:is(.slide-ex, .session) .gap-line { font-size: clamp(1.9rem, 5vw, 3.8rem); text-align: center; }
+/* The gap is a blank line to write on, not a box */
+:is(.slide-ex, .session) input.gap-input {
+  font-size: inherit !important; line-height: 1.2; min-height: 0 !important; height: auto;
+  padding: 0 0.2rem !important; vertical-align: baseline; text-align: center !important;
+  background: transparent; border: 0; border-bottom: 3px solid var(--accent); border-radius: 0;
+}
+:is(.slide-ex, .session) input.gap-input:focus-visible { outline: none; border-bottom-color: var(--focus); background: var(--accent-soft); }
+:is(.slide-ex, .session) .writing-input { font-size: clamp(20px, 2.4vw, 28px) !important; min-height: 9rem; }
+:is(.slide-ex, .session) .btn { font-size: 1.1rem; min-height: 56px; padding: 0.75rem 1.8rem; border-radius: 12px; }
+:is(.slide-ex, .session) .answer-row .btn { min-height: 68px; }
+
+/* Reorder chips and match tiles */
+:is(.slide-ex, .session) .chip-word { font-size: clamp(1.4rem, 3vw, 2.3rem); padding: 0.45rem 1.1rem; border-radius: 12px; }
+:is(.slide-ex, .session) .chips { gap: 0.7rem; justify-content: center; }
+:is(.slide-ex, .session) .answer-chips { min-height: clamp(80px, 12vh, 120px); }
+:is(.slide-ex, .session) .match-grid { gap: clamp(0.6rem, 1.5vw, 1.2rem); }
+:is(.slide-ex, .session) .match-col { gap: clamp(0.6rem, 1.5vw, 1rem); }
+:is(.slide-ex, .session) .match-item { font-size: clamp(1.05rem, 2vw, 1.5rem); min-height: clamp(48px, 7vh, 76px); padding: 0.4rem 1rem; border-radius: 14px; text-align: center; }
+:is(.slide-ex, .session) .match-item[lang="vi"] { font-size: clamp(1.3rem, 2.6vw, 2rem); }
+
+/* Feedback */
+:is(.slide-ex, .session) .ok-text, :is(.slide-ex, .session) .error-text, :is(.slide-ex, .session) .warn-text { font-size: clamp(1.4rem, 2.6vw, 2rem); }
+:is(.slide-ex, .session) .answer-shown { font-size: clamp(1.5rem, 3.2vw, 2.4rem); }
+:is(.slide-ex, .session) .diff { font-size: clamp(1.6rem, 3.4vw, 2.6rem); }
+:is(.slide-ex, .session) .feedback p:not([class]) { font-size: 1.15rem; }
+:is(.slide-ex, .session) .ex-next { justify-content: center; }
+:is(.slide-ex, .session) .ex-next .btn { min-width: 200px; scroll-margin-bottom: 120px; }
