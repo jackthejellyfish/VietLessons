@@ -1,0 +1,52 @@
+{
+  "id": "u00-l01",
+  "unit": 0,
+  "title": "The six tones",
+  "goal": "Recognise the six tone marks and treat them as part of the word, not decoration.",
+  "verified": false,
+  "tags": ["tones"],
+  "dialogue": {
+    "title": "Calling the server",
+    "lines": [
+      { "who": "You", "vi": "Em ơi!", "en": "Excuse me! (to a younger server)", "note": "Both syllables are level (ngang): no mark, flat pitch. ơi sounds roughly like 'uh-ee' run together." },
+      { "who": "Staff", "vi": "Dạ, anh cần gì ạ?", "en": "Yes, what do you need?", "note": "Dạ and ạ have the dot below (nặng): low, short and cut off. cần and gì have the grave mark (huyền): low and gently falling." },
+      { "who": "You", "vi": "Cho anh thêm một ly trà đá nữa nhé.", "en": "One more iced tea, please.", "note": "đá and nhé rise (sắc). nữa has the tilde (ngã): it rises with a break in the middle. thêm … nữa means 'more'." },
+      { "who": "Staff", "vi": "Dạ, anh chờ một chút ạ.", "en": "Sure, just a moment.", "note": "chút ends in a t you don't release: stop the sound without a puff of air." },
+      { "who": "You", "vi": "Cảm ơn em.", "en": "Thank you.", "note": "Cảm has the hook (hỏi): the pitch dips and comes back up a little." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Em ơi!", "en": "Excuse me! (calling a younger person, e.g. staff)", "register": "neutral", "region": "all", "note": "The normal way to call staff in a café or restaurant. Use anh ơi or chị ơi if they're older than you." },
+    { "vi": "Dạ", "en": "Yes / I'm listening (polite)", "register": "polite", "region": "all", "note": "Low, short and cut off (nặng). Say it when someone calls you or talks to you, especially someone older." },
+    { "vi": "Cảm ơn em", "en": "Thank you (to someone younger)", "register": "neutral", "region": "all", "note": "Swap em for anh, chị, cô, chú and so on to match the person. Cảm dips (hỏi)." },
+    { "vi": "Cho anh thêm đá nhé", "en": "A bit more ice, please (you call yourself anh)", "register": "neutral", "region": "all", "note": "thêm = add / more. đá rises (sắc)." },
+    { "vi": "quét mã QR", "en": "scan the QR code", "register": "neutral", "region": "all", "note": "mã (ngã) means code. You'll hear this when paying almost anywhere." }
+  ],
+  "grammar": {
+    "title": "A tone is part of the word",
+    "explain": "Every syllable has exactly one of six tones, shown by a mark on its main vowel (no mark means the level tone). Change the tone and you have a different word. The marks: none = ngang (level), à = huyền (low falling), á = sắc (rising), ả = hỏi (dipping), ã = ngã (broken rising), ạ = nặng (low, cut off). In Da Nang and the South, hỏi and ngã usually sound the same, but they are still spelled differently.",
+    "examples": [
+      { "vi": "ma", "en": "ghost (level: ngang)" },
+      { "vi": "mà", "en": "but (low falling: huyền)" },
+      { "vi": "má", "en": "cheek; also 'mum' in the South (rising: sắc)" },
+      { "vi": "mả", "en": "grave, tomb (dipping: hỏi)" },
+      { "vi": "mã", "en": "code, as in mã QR (broken rising: ngã)" },
+      { "vi": "mạ", "en": "rice seedlings (low, cut off: nặng)" }
+    ]
+  },
+  "exercises": [
+    { "type": "tone", "word": "má", "ask": "name-the-tone" },
+    { "type": "tone", "word": "mả", "ask": "name-the-tone" },
+    { "type": "tone", "word": "nữa", "ask": "name-the-tone" },
+    { "type": "tone", "ask": "pick-the-word", "tone": "nặng", "options": ["ma", "mạ", "mà"] },
+    { "type": "match", "rightLang": "en", "pairs": [["ngang", "no mark: level"], ["huyền", "à: low falling"], ["sắc", "á: rising"], ["hỏi", "ả: dipping"], ["ngã", "ã: broken rising"], ["nặng", "ạ: low, cut off"]] },
+    { "type": "choose", "prompt": "Which of these means 'but'?", "options": ["ma", "mà", "mả"], "answer": 1, "why": "mà (huyền, low falling) means 'but'. ma is 'ghost' and mả is 'grave'." },
+    { "type": "translate", "direction": "en-vi", "prompt": "Excuse me! (calling a younger server)", "answers": ["Em ơi", "Em ơi!"] },
+    { "type": "gap", "text": "Cho anh thêm một ly trà đá ___ nhé.", "en": "One more iced tea, please.", "answers": ["nữa"], "hint": "'more', with the tilde (ngã)" }
+  ],
+  "writing": {
+    "prompt": "Write the six ma words in this order: ngang, huyền, sắc, hỏi, ngã, nặng. Then call a younger server and ask for one more iced tea.",
+    "model": "ma, mà, má, mả, mã, mạ. Em ơi! Cho anh thêm một ly trà đá nữa nhé.",
+    "hint": "à falls, á rises, ả has the hook, ã has the tilde, ạ has the dot below."
+  }
+}

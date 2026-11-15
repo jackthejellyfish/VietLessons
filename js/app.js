@@ -1,6 +1,7 @@
 // Hash router: #/bank → pages/bank.js, #/lesson/u01-l01 → pages/lesson.js with "u01-l01".
 // Each page module exports render(container, ...params) and may return a cleanup function.
 import { storageWorks } from './store.js';
+import { applySettings, initTonePopover } from './ui.js';
 
 const PAGES = {
   today: { title: 'Today', load: () => import('./pages/today.js') },
@@ -59,5 +60,7 @@ async function route() {
 }
 
 if (!storageWorks()) document.getElementById('storage-warning').hidden = false;
+applySettings();
+initTonePopover();
 window.addEventListener('hashchange', route);
 route();

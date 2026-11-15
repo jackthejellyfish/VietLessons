@@ -1,0 +1,49 @@
+{
+  "id": "u01-l03",
+  "unit": 1,
+  "title": "Older people: cô, chú, bác, ông, bà",
+  "goal": "Address people of your parents' or grandparents' generation, and call yourself cháu.",
+  "verified": false,
+  "tags": ["pronouns", "market"],
+  "dialogue": {
+    "title": "Buying mangoes at the market",
+    "lines": [
+      { "who": "You", "vi": "Cô ơi, xoài bao nhiêu một cân ạ?", "en": "Excuse me, how much is a kilo of mangoes?", "note": "The seller is about your mum's age, so she's cô. In Da Nang and the South you'll often hear ký instead of cân for a kilo." },
+      { "who": "Seller", "vi": "Bốn mươi nghìn một cân cháu ạ.", "en": "Forty thousand a kilo.", "note": "She calls you cháu (niece/nephew): you're the younger generation." },
+      { "who": "You", "vi": "Dạ, cô lấy cho cháu hai cân nhé.", "en": "OK, can I have two kilos, please?", "note": "lấy cho cháu = get (it) for me. You call yourself cháu to match." },
+      { "who": "Seller", "vi": "Ừ, của cháu hết tám mươi nghìn.", "en": "OK, that's eighty thousand for you.", "note": "của cháu = yours. hết + amount = 'comes to'." },
+      { "who": "You", "vi": "Cháu gửi cô ạ. Cháu cảm ơn cô.", "en": "Here you are. Thank you.", "note": "gửi = hand over / send. Saying cháu … cô in one sentence sounds warm and polite." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Cô ơi", "en": "Excuse me (to a woman around your parents' age)", "register": "polite", "region": "all" },
+    { "vi": "Chú ơi", "en": "Excuse me (to a man around your parents' age, younger than your dad)", "register": "polite", "region": "all", "note": "chú has a rising tone (sắc)." },
+    { "vi": "Bác ơi", "en": "Excuse me (to someone older than your parents)", "register": "polite", "region": "all", "note": "bác ends in a stopped c: no puff of air." },
+    { "vi": "Cháu chào bà ạ", "en": "Hello (to an elderly woman)", "register": "polite", "region": "all", "note": "For your grandparents' generation: ông (man), bà (woman). You are cháu." },
+    { "vi": "Cháu cảm ơn cô ạ", "en": "Thank you (to an older woman, polite)", "register": "polite", "region": "all" },
+    { "vi": "Bao nhiêu một cân?", "en": "How much for a kilo?", "register": "neutral", "region": "north", "note": "In Da Nang and the South: bao nhiêu một ký?" }
+  ],
+  "grammar": {
+    "title": "Generation words: cô, chú, bác, ông, bà ↔ cháu",
+    "explain": "For people of your parents' generation, use cô (woman), chú (a man younger than your father) or bác (someone older than your parents, man or woman). For your grandparents' generation, use ông (man) or bà (woman). With all of these you call yourself cháu. You don't need their exact age: go by how old they look. Calling a stall owner chị when she's clearly older can come across as a friendly compliment, but cô is the safe choice.",
+    "examples": [
+      { "vi": "Cô ơi, cái này bao nhiêu tiền ạ?", "en": "Excuse me, how much is this?" },
+      { "vi": "Chú cho cháu xuống đây ạ.", "en": "Please let me off here (to an older driver)." },
+      { "vi": "Cháu chào ông ạ.", "en": "Hello (to an elderly man)." }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "The woman selling fruit looks about your mum's age. How do you call her?", "options": ["Chị ơi", "Cô ơi", "Bà ơi"], "answer": 1, "why": "Your parents' generation: cô. bà is for your grandparents' generation, chị for someone only a bit older." },
+    { "type": "choose", "prompt": "When you talk to cô, chú, bác, ông or bà, what do you call yourself?", "options": ["em", "cháu", "tôi"], "answer": 1, "why": "You're the younger generation: cháu." },
+    { "type": "gap", "text": "Cháu cảm ơn ___ ạ.", "en": "Thank you (to an elderly man).", "answers": ["ông"], "hint": "grandfather's generation" },
+    { "type": "match", "pairs": [["cô", "woman, your parents' age"], ["chú", "man, younger than your dad"], ["bác", "older than your parents"], ["ông", "elderly man"], ["bà", "elderly woman"]] },
+    { "type": "reorder", "en": "Can I have two kilos, please? (to cô)", "words": ["Cô", "lấy", "cho", "cháu", "hai", "cân", "nhé"] },
+    { "type": "translate", "direction": "en-vi", "prompt": "Hello (to an elderly woman, polite)", "answers": ["Cháu chào bà ạ"] },
+    { "type": "tone", "ask": "pick-the-word", "tone": "sắc", "options": ["chú", "bà", "cô"] }
+  ],
+  "writing": {
+    "prompt": "At the market, call an older woman selling fruit, ask how much a kilo of mangoes is, ask for one kilo, and thank her.",
+    "model": "Cô ơi, xoài bao nhiêu một cân ạ? Cô lấy cho cháu một cân nhé. Cháu cảm ơn cô ạ.",
+    "hint": "You're cháu, she's cô. End with ạ to be polite."
+  }
+}

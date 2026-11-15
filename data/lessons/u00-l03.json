@@ -1,0 +1,49 @@
+{
+  "id": "u00-l03",
+  "unit": 0,
+  "title": "Word endings",
+  "goal": "Say endings the Vietnamese way: stopped -c, -t, -p with no puff of air, and the nasal -ng and -nh.",
+  "verified": false,
+  "tags": ["endings", "food"],
+  "dialogue": {
+    "title": "At a phở stall",
+    "lines": [
+      { "who": "Staff", "vi": "Anh ăn gì ạ?", "en": "What would you like to eat?", "note": "ăn ends in a plain n. gì is low falling (huyền)." },
+      { "who": "You", "vi": "Cho anh một bát phở bò.", "en": "A bowl of beef phở, please.", "note": "một and bát end in t: move your tongue into place to stop the sound, but don't release a puff of air. In Da Nang a bowl is usually tô rather than bát." },
+      { "who": "Staff", "vi": "Anh có ăn hành không ạ?", "en": "Do you want spring onions?", "note": "hành ends in nh. không ends in ng: after o and ô, close your lips at the very end, so it sounds a little like 'khom'." },
+      { "who": "You", "vi": "Có, cảm ơn em. Hết bao nhiêu tiền?", "en": "Yes, thanks. How much is it?", "note": "Hết ends in a stopped t. Hết bao nhiêu tiền? asks for the total." },
+      { "who": "Staff", "vi": "Dạ, năm mươi nghìn ạ.", "en": "Fifty thousand.", "note": "năm ends in m: close your lips. In the South you'll often hear ngàn instead of nghìn." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Hết bao nhiêu tiền?", "en": "How much is it altogether?", "register": "neutral", "region": "all", "note": "Hết: stopped t, no puff of air." },
+    { "vi": "Ngon quá!", "en": "So delicious!", "register": "casual", "region": "all", "note": "ng at the start is the ng in 'singer'. Practise by saying 'sing-on' and dropping the 'si'." },
+    { "vi": "Nóng quá!", "en": "It's so hot!", "register": "casual", "region": "all", "note": "-ong: close your lips at the very end." },
+    { "vi": "Hẹn gặp lại", "en": "See you again", "register": "neutral", "region": "all", "note": "gặp ends in a stopped p: close your lips and hold, with no release." },
+    { "vi": "Không cho ớt nhé", "en": "No chilli, please", "register": "neutral", "region": "all", "note": "ớt ends in a stopped t. Không: lips close at the end." }
+  ],
+  "grammar": {
+    "title": "Stopped endings and nasal endings",
+    "explain": "Final c, t and p are not released. Your mouth moves into position and the sound simply stops, with no puff of air. Don't drop them, though: mát (cool) and má (cheek) are different words. Final ng is the ng in 'sing'. Final nh is made a little further forward, and in Hanoi anh sounds a bit like 'ainh'. After o, ô and u, final ng and c end with the lips closed (không, học).",
+    "examples": [
+      { "vi": "Một bát phở bò.", "en": "A bowl of beef phở." },
+      { "vi": "Hết bao nhiêu tiền?", "en": "How much is it altogether?" },
+      { "vi": "Hẹn gặp lại.", "en": "See you again." },
+      { "vi": "Không, cảm ơn.", "en": "No, thank you." }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "How should the t at the end of một sound?", "optionsLang": "en", "options": ["With a puff of air, like English 'top'", "Stopped: tongue in place, no puff of air", "Silent: the word ends at ô"], "answer": 1, "why": "Final t, c and p are stopped, not released. Leaving them out completely changes the word." },
+    { "type": "gap", "text": "Hết bao nhiêu ___?", "en": "How much is it altogether?", "answers": ["tiền"], "hint": "money" },
+    { "type": "translate", "direction": "en-vi", "prompt": "So delicious!", "answers": ["Ngon quá", "Ngon quá!"] },
+    { "type": "reorder", "en": "A bowl of beef phở, please (you call yourself anh).", "words": ["Cho", "anh", "một", "bát", "phở bò"] },
+    { "type": "tone", "ask": "pick-the-word", "tone": "hỏi", "options": ["phở", "bò", "bát"] },
+    { "type": "match", "pairs": [["ngon", "delicious"], ["nóng", "hot"], ["hành", "spring onion"], ["ớt", "chilli"]] },
+    { "type": "translate", "direction": "vi-en", "prompt": "Hẹn gặp lại.", "answers": ["See you again", "See you later", "See you"] }
+  ],
+  "writing": {
+    "prompt": "You're at a phở stall. Order a bowl of beef phở with no chilli, say it's delicious, and ask how much it is.",
+    "model": "Cho anh một bát phở bò, không cho ớt nhé. Ngon quá! Hết bao nhiêu tiền?",
+    "hint": "Watch the stopped endings in một, bát, ớt and hết."
+  }
+}

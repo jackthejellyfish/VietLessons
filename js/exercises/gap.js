@@ -1,0 +1,40 @@
+// Fill the gap. { text: "Em chào ___ ạ.", en, answers, hint? }
+import { el, renderVi } from '../ui.js';
+import { answerInput, gradeOnSubmit } from './common.js';
+
+export function render(container, item, ctx) {
+  const [before, after = ''] = item.text.split('___');
+  const longest = Math.max(...item.answers.map((a) => [...a].length));
+  const input = answerInput({
+    lang: 'vi', 'aria-label': 'Missing word', class: 'answer-input gap-input',
+    style: `width: ${Math.max(5, longest + 3)}ch`,
+  });
+  const hint = item.hint && el('p', { class: 'muted small', hidden: true }, `Hint: ${item.hint}`);
+  const fb = el('div', { class: 'feedback', 'aria-live': 'polite' });
+
+  const form = el('form', { class: 'stack-sm' },
+    el('p', { class: 'prompt' }, 'Fill the gap:'),
+    el('p', { class: 'gap-line vi-big', lang: 'vi' }, renderVi(before.trimEnd()), ' ', input, ' ', renderVi(after.trimStart())),
+    item.en && el('p', { class: 'muted' }, item.en),
+    hint,
+    el('div', { class: 'row' },
+      el('button', { class: 'btn', type: 'submit' }, 'Check'),
+      hint && el('button', {
+        class: 'btn btn-secondary', type: 'button',
+        onclick: (e) => { hint.hidden = false; e.currentTarget.remove(); },
+      }, 'Hint'),
+    ),
+  );
+  container.append(form, fb);
+  requestAnimationFrame(() => input.focus());
+
+  return gradeOnSubmit(form, input, fb, {
+    accepted: item.answers,
+    mode: ctx.gradeMode,
+    onGraded: () => {
+      // Show the whole sentence with the right word in place.
+      fb.append(el('p', { class: 'muted small' }, 'Full sentence: ',
+        renderVi(`${before}${item.answers[0]}${after}`.replace(/\s+/g, ' ').trim())));
+    },
+  });
+}

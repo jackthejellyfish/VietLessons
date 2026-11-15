@@ -1,0 +1,50 @@
+{
+  "id": "u00-l02",
+  "unit": 0,
+  "title": "Letters that trick English speakers",
+  "goal": "Read d, gi, r and đ correctly, and tell apart the vowels ư, ơ, â and ă.",
+  "verified": false,
+  "tags": ["letters"],
+  "dialogue": {
+    "title": "Dropping by a friend's place",
+    "lines": [
+      { "who": "Chị Mai", "vi": "Em ăn cơm chưa?", "en": "Have you eaten yet?", "note": "A friendly check-in more than a real question about food. ă in ăn is a short, clipped a. ơ in cơm is like 'uh'." },
+      { "who": "You", "vi": "Dạ, em ăn rồi ạ.", "en": "Yes, I've eaten already.", "note": "In Hanoi, d in Dạ sounds like z. In Da Nang and the South it sounds like y. r in rồi is z-like in Hanoi and closer to an English r in the Centre and South." },
+      { "who": "Chị Mai", "vi": "Em uống gì không? Có nước dừa đấy.", "en": "Do you want something to drink? There's coconut water.", "note": "gi in gì follows the same rule as d: z in Hanoi, y in Da Nang. ư in dừa: say 'oo' with your lips spread, as if smiling." },
+      { "who": "You", "vi": "Dạ, cho em xin một ly nước dừa ạ.", "en": "Yes, could I have a glass of coconut water, please?", "note": "xin makes a request humbler: 'may I have'. x sounds like s." },
+      { "who": "Chị Mai", "vi": "Được, em đợi chị một chút nhé.", "en": "Sure, wait a moment.", "note": "đ (with the bar) in được and đợi is close to an English d, said firmly. ươ in được slides from ư to ơ." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Em ăn cơm chưa?", "en": "Have you eaten yet? (friendly check-in to someone younger)", "register": "casual", "region": "all", "note": "Answer with rồi (yes, already) or chưa (not yet). ă is a short a; ơ is 'uh'; ư is 'oo' with spread lips." },
+    { "vi": "Dạ, em ăn rồi ạ.", "en": "Yes, I've eaten (polite, to someone older)", "register": "polite", "region": "all", "note": "d: z in Hanoi, y in Da Nang. r: z in Hanoi, nearer English r in the Centre and South." },
+    { "vi": "Cho em xin một ly nước", "en": "Could I have a glass of water? (you call yourself em)", "register": "polite", "region": "all", "note": "xin softens the request. nước: slide from ư to ơ, and stop the final c without a puff of air." },
+    { "vi": "Đợi chút nhé", "en": "Wait a moment", "register": "casual", "region": "all", "note": "đ is the only letter that sounds like an English d. ợ is ơ with the dot below." },
+    { "vi": "Bây giờ", "en": "now", "register": "neutral", "region": "all", "note": "â in Bây is a very short ơ, close to the u in 'but'. giờ: gi follows the d rule." },
+    { "vi": "Cẩn thận!", "en": "Careful!", "register": "neutral", "region": "all", "note": "Both syllables use â: short and clipped. th is a t with a puff of air, never the th in 'thin'." }
+  ],
+  "grammar": {
+    "title": "d, gi and r: one sound in Hanoi, different in Da Nang",
+    "explain": "Spelling doesn't follow English. In Hanoi speech, d, gi and r all sound like the z in 'zoo'. In Da Nang and the South, d and gi sound like the y in 'yes', and r is closer to an English r. đ (with the bar) is the only letter that sounds like an English d. The vowels: ư is 'oo' with spread lips, ơ is like 'uh', â is a short ơ, and ă is a short a. The marks on ư, ơ, â, ă and ê are part of the letter, not tones, so a word can have both (ư + huyền = ừ).",
+    "examples": [
+      { "vi": "Có nước dừa đấy.", "en": "There's coconut water." },
+      { "vi": "Em uống gì?", "en": "What will you drink?" },
+      { "vi": "Em ăn rồi.", "en": "I've eaten already." },
+      { "vi": "Đợi chị một chút.", "en": "Wait for me a moment." }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "Which letter sounds like an English 'd'?", "options": ["d", "đ", "gi"], "answer": 1, "why": "đ is close to English d. Plain d sounds like z (Hanoi) or y (Da Nang)." },
+    { "type": "choose", "prompt": "In Da Nang, how does the d in dạ usually sound?", "optionsLang": "en", "options": ["Like the d in 'day'", "Like the y in 'yes'", "Like the z in 'zoo'"], "answer": 1, "why": "In the Centre and South, d and gi sound like y. In Hanoi they sound like z." },
+    { "type": "gap", "text": "Em ăn cơm ___?", "en": "Have you eaten yet?", "answers": ["chưa"], "hint": "'yet', with ư" },
+    { "type": "translate", "direction": "en-vi", "prompt": "Yes, I've eaten already (polite, to someone older)", "answers": ["Dạ, em ăn rồi ạ", "Em ăn rồi ạ"] },
+    { "type": "match", "pairs": [["ư", "'oo' with spread lips"], ["ơ", "'uh'"], ["ă", "short a"], ["â", "short ơ"]] },
+    { "type": "reorder", "en": "Could I have a glass of coconut water?", "words": ["Cho", "em", "xin", "một", "ly", "nước dừa"] },
+    { "type": "tone", "word": "được", "ask": "name-the-tone" }
+  ],
+  "writing": {
+    "prompt": "Someone older asks if you've eaten. Answer politely that you have, then ask for a glass of water.",
+    "model": "Dạ, em ăn rồi ạ. Cho em xin một ly nước ạ.",
+    "hint": "Use em for yourself, start with dạ and finish with ạ."
+  }
+}

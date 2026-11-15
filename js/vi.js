@@ -16,12 +16,12 @@ export const TONES = ['ngang', 'huyền', 'sắc', 'hỏi', 'ngã', 'nặng'];
 // Short descriptions for the tone popover (used from Phase 2).
 // `mark` shows the mark on the letter a, which is clearer than a bare accent.
 export const TONE_INFO = {
-  ngang: { mark: 'a', desc: 'level, no mark' },
-  huyền: { mark: 'à', desc: 'low falling' },
-  sắc:   { mark: 'á', desc: 'rising' },
-  hỏi:   { mark: 'ả', desc: 'dipping' },
-  ngã:   { mark: 'ã', desc: 'broken rising' },
-  nặng:  { mark: 'ạ', desc: 'low, cut off' },
+  ngang: { mark: 'a', desc: 'level, no mark', how: 'Flat, mid pitch. Just hold it steady.' },
+  huyền: { mark: 'à', desc: 'low falling', how: 'Start lowish and fall gently. Relaxed, a bit breathy.' },
+  sắc:   { mark: 'á', desc: 'rising', how: 'Start mid and rise sharply, like a surprised "huh?".' },
+  hỏi:   { mark: 'ả', desc: 'dipping', how: 'Dip low, then come back up a little. In Da Nang and the South it sounds like ngã.' },
+  ngã:   { mark: 'ã', desc: 'broken rising', how: 'Rise with a catch or break in the middle (North). Many speakers merge it with hỏi.' },
+  nặng:  { mark: 'ạ', desc: 'low, cut off', how: 'Low and short, stopped abruptly with a tight throat.' },
 };
 
 export function nfc(s) {

@@ -1,4 +1,5 @@
-import { el, toast, downloadJSON, pickJSONFile, today } from '../ui.js';
+import { el, toast, downloadJSON, pickJSONFile, today, applySettings } from '../ui.js';
+import { TONES, TONE_INFO } from '../vi.js';
 import { getSettings, setSettings, exportAll, importAll, hasExtras, resetProgress } from '../store.js';
 
 const MODES = [
@@ -25,6 +26,26 @@ export function render(container) {
         el('span', {}, el('strong', {}, label), el('br'), el('span', { class: 'muted small' }, help)),
       ),
     ),
+  );
+
+  const toggle = (key, label, help) => el('label', { class: 'check' },
+    el('input', {
+      type: 'checkbox', checked: !!settings[key],
+      onchange: (e) => {
+        if (!setSettings({ [key]: e.target.checked })) return toast("Couldn't save the setting.", 'error');
+        applySettings();
+      },
+    }),
+    el('span', {}, el('strong', {}, label), el('br'), el('span', { class: 'muted small' }, help)),
+  );
+
+  const displayCard = el('fieldset', { class: 'card' },
+    el('legend', {}, 'Display'),
+    toggle('showEnglish', 'Show English', 'English under dialogue lines, phrases and examples. You can also toggle it inside a lesson.'),
+    toggle('toneColours', 'Tone colours', 'Colour each syllable by its tone. The mark is still shown, so colour is never the only cue.'),
+    el('p', { class: 'tone-legend', 'aria-label': 'Tone colour key' },
+      TONES.map((t) => el('span', { class: 'syl legend-syl', 'data-tone': t, lang: 'vi' }, `${TONE_INFO[t].mark} ${t}`))),
+    el('p', { class: 'muted small' }, 'Tap any Vietnamese word in the app to see its tone and how to say it.'),
   );
 
   const dataCard = el('section', { class: 'card' },
@@ -55,6 +76,7 @@ export function render(container) {
     el('section', { class: 'wrap stack' },
       el('h1', {}, 'Settings'),
       modeGroup,
+      displayCard,
       dataCard,
       dangerCard,
     ),
@@ -76,7 +98,10 @@ async function onImport() {
     if (replaceOthers) msg += '. Progress and settings replaced';
     toast(msg + '.', 'ok', 6000);
     // Re-run the router so this page redraws with the imported settings.
-    if (replaceOthers) window.dispatchEvent(new HashChangeEvent('hashchange'));
+    if (replaceOthers) {
+      applySettings();
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    }
   } catch (err) {
     toast(err.message, 'error', 6000);
   }

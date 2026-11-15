@@ -1,0 +1,15 @@
+{
+  "units": [
+    { "n": 0, "title": "Sound check", "lessons": ["u00-l01", "u00-l02", "u00-l03"] },
+    { "n": 1, "title": "Addressing people and asking age", "lessons": ["u01-l01", "u01-l02", "u01-l03"] },
+    { "n": 2, "title": "Everyday check-ins", "lessons": [] },
+    { "n": 3, "title": "Food, drinks, ordering", "lessons": [] },
+    { "n": 4, "title": "Money, numbers, shopping, Grab", "lessons": [] },
+    { "n": 5, "title": "Time and plans", "lessons": [] },
+    { "n": 6, "title": "Talking about myself", "lessons": [] },
+    { "n": 7, "title": "Opinions, feelings, particles", "lessons": [] },
+    { "n": 8, "title": "Family meals and visits", "lessons": [] },
+    { "n": 9, "title": "Texting, Zalo and abbreviations", "lessons": [] },
+    { "n": 10, "title": "Da Nang decoder", "lessons": [] }
+  ]
+}

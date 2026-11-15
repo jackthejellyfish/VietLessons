@@ -66,6 +66,76 @@ export function resetProgress() {
   return write(KEYS.progress, emptyProgress());
 }
 
+// Local-time date as YYYY-MM-DD (toISOString would give UTC, which is wrong at night in Da Nang).
+export function today(d = new Date()) {
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+export function addDays(dateStr, n) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  return today(new Date(y, m - 1, d + n));
+}
+
+const freshDaily = (date) => ({ date, lesson: false, practice: false, writing: false });
+
+// Today's checklist. If the stored one is from another day, it starts fresh.
+export function getDaily() {
+  const p = getProgress();
+  const t = today();
+  if (p.daily?.date !== t) {
+    p.daily = freshDaily(t);
+    saveProgress(p);
+  }
+  return p.daily;
+}
+
+// Tick (or untick) lesson / practice / writing for today. Ticking also marks today active.
+export function setDaily(kind, value = true) {
+  const p = getProgress();
+  const t = today();
+  if (p.daily?.date !== t) p.daily = freshDaily(t);
+  p.daily[kind] = !!value;
+  const days = new Set(p.days);
+  if (value) days.add(t);
+  else if (!p.daily.lesson && !p.daily.practice && !p.daily.writing) days.delete(t);
+  p.days = [...days].sort();
+  return saveProgress(p);
+}
+
+export function recordLesson(id, score) {
+  const p = getProgress();
+  const prev = p.lessons[id];
+  p.lessons[id] = {
+    done: true,
+    bestScore: Math.max(prev?.bestScore ?? 0, score),
+    lastDone: today(),
+  };
+  saveProgress(p);
+  return setDaily('lesson', true);
+}
+
+// Consecutive active days ending today (or yesterday, so the streak isn't
+// "broken" in the morning before you've done anything).
+export function streak(days, t = today()) {
+  const set = new Set(days);
+  let d = set.has(t) ? t : addDays(t, -1);
+  let n = 0;
+  while (set.has(d)) { n++; d = addDays(d, -1); }
+  return n;
+}
+
+export function longestStreak(days) {
+  const sorted = [...new Set(days)].sort();
+  let best = 0, run = 0, prev = null;
+  for (const d of sorted) {
+    run = prev && addDays(prev, 1) === d ? run + 1 : 1;
+    best = Math.max(best, run);
+    prev = d;
+  }
+  return best;
+}
+
 // ---------- Bank ----------
 
 export function getBank() {

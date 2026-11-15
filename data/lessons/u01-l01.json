@@ -1,0 +1,43 @@
+{
+  "id": "u01-l01",
+  "unit": 1,
+  "title": "Calling people anh, chị, em",
+  "goal": "Greet and address someone politely without using 'bạn', and order a coffee.",
+  "verified": false,
+  "tags": ["pronouns", "cafe"],
+  "dialogue": {
+    "title": "At the café",
+    "lines": [
+      { "who": "Staff", "vi": "Chào anh ạ. Anh uống gì ạ?", "en": "Hello. What would you like to drink?", "note": "The staff member is younger, so she calls the customer anh. ạ keeps it polite." },
+      { "who": "You", "vi": "Cho anh một ly cà phê sữa đá nhé.", "en": "One iced milk coffee, please.", "note": "You call yourself anh too, to match how she addresses you. nhé softens the request." },
+      { "who": "Staff", "vi": "Dạ, anh đợi chút ạ.", "en": "Sure, wait a moment please.", "note": "Dạ is a polite 'yes / I hear you'." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Chào anh ạ", "en": "Hello (to an older man, polite)", "register": "polite", "region": "all", "note": "Pattern: Chào + who you're talking to + ạ." },
+    { "vi": "Chào em", "en": "Hello (to someone younger)", "register": "neutral", "region": "all" },
+    { "vi": "Cho anh một ly cà phê", "en": "Can I have a coffee (you call yourself anh)", "register": "neutral", "region": "all", "note": "Cho + yourself + thing: 'give me'." },
+    { "vi": "Chị sinh năm bao nhiêu ạ?", "en": "What year were you born? (polite way to ask age)", "register": "polite", "region": "all", "note": "Asking age is normal here; it tells you which pronoun to use." }
+  ],
+  "grammar": {
+    "title": "Pronoun pairs: how you call yourself matches how you call them",
+    "explain": "Vietnamese uses family words instead of I/you. Choose the pair by relative age and gender. Older man to younger person: anh ↔ em. Younger person to older woman: em ↔ chị. Bạn is mainly for people your own age, so don't use it as a default 'you'.",
+    "examples": [
+      { "vi": "Em chào chị ạ.", "en": "Hello (younger speaker to an older woman)." },
+      { "vi": "Anh chào em.", "en": "Hello (older man to a younger person)." },
+      { "vi": "Chị sinh năm bao nhiêu ạ?", "en": "What year were you born? (to an older woman)." }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "You are talking to a woman clearly older than you. Which greeting fits?", "options": ["Chào bạn", "Chào chị ạ", "Chào em"], "answer": 1, "why": "Older woman: chị. ạ adds politeness." },
+    { "type": "gap", "text": "Cho ___ một ly cà phê nhé.", "en": "Can I have a coffee? (you are an older man)", "answers": ["anh"], "hint": "how an older man calls himself" },
+    { "type": "translate", "direction": "en-vi", "prompt": "Hello (to an older man, polite)", "answers": ["Chào anh ạ", "Chào anh ạ."] },
+    { "type": "tone", "word": "ạ", "ask": "name-the-tone" },
+    { "type": "reorder", "en": "Can I have a coffee?", "words": ["Cho", "anh", "một", "ly", "cà phê", "nhé"] }
+  ],
+  "writing": {
+    "prompt": "Write 3 short lines: greet a younger person, say you'd like a drink, and ask how old / what year they were born, using the right pronouns.",
+    "model": "Chào em. Cho anh một ly cà phê nhé. Em sinh năm bao nhiêu?",
+    "hint": "You are the older man, so anh for yourself and em for them."
+  }
+}

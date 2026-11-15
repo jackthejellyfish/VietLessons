@@ -1,0 +1,49 @@
+{
+  "id": "u01-l02",
+  "unit": 1,
+  "title": "Asking age and picking the pair",
+  "goal": "Find out who is older, then choose anh, chị or em, or bạn if you're the same age.",
+  "verified": false,
+  "tags": ["pronouns", "age"],
+  "dialogue": {
+    "title": "Meeting a friend of a friend",
+    "lines": [
+      { "who": "Lan", "vi": "Anh tên gì ạ?", "en": "What's your name?", "note": "Lan guesses you're older, so she calls you anh and adds ạ." },
+      { "who": "You", "vi": "Anh tên Jack. Còn em?", "en": "I'm Jack. And you?", "note": "Còn em? means 'and you?'. Use it to bounce a question back." },
+      { "who": "Lan", "vi": "Em tên Lan. Anh sinh năm bao nhiêu ạ?", "en": "I'm Lan. What year were you born?", "note": "Asking the birth year is the polite way to work out who is older." },
+      { "who": "You", "vi": "Anh sinh năm chín hai.", "en": "I was born in '92.", "note": "People usually give just the last two digits: chín hai = 92." },
+      { "who": "Lan", "vi": "Dạ, em sinh năm chín tám. Vậy anh hơn em sáu tuổi.", "en": "I was born in '98. So you're six years older than me.", "note": "hơn … tuổi = … years older. vậy = so, then." },
+      { "who": "You", "vi": "Ừ. Rất vui được gặp em.", "en": "Yeah. Nice to meet you.", "note": "Ừ is a casual 'yes', fine to someone younger. To someone older, say dạ instead." }
+    ]
+  },
+  "phrases": [
+    { "vi": "Anh tên gì?", "en": "What's your name? (to a man older than you)", "register": "neutral", "region": "all", "note": "Swap anh for chị, em and so on. Anh tên là gì? is also fine." },
+    { "vi": "Còn em?", "en": "And you? (to someone younger)", "register": "neutral", "region": "all" },
+    { "vi": "Em sinh năm bao nhiêu?", "en": "What year were you born? (to someone younger)", "register": "neutral", "region": "all", "note": "Add ạ and use anh or chị when asking someone who might be older." },
+    { "vi": "Chị hơn em hai tuổi.", "en": "You're two years older than me (to a woman)", "register": "neutral", "region": "all", "note": "From her side, the same sentence means 'I'm two years older than you'." },
+    { "vi": "Ừ", "en": "Yeah (casual yes, to someone younger or the same age)", "register": "casual", "region": "all", "note": "Low falling tone. Not to someone older: use dạ." }
+  ],
+  "grammar": {
+    "title": "Asking age: sinh năm bao nhiêu? and bao nhiêu tuổi?",
+    "explain": "To find the right pronoun pair, people ask your birth year: … sinh năm bao nhiêu? This is softer than … bao nhiêu tuổi? (how old are you?), which is fine for children or people clearly younger. Then compare: hơn … tuổi means '… years older'. If you're the same age (bằng tuổi), bạn is natural for 'you'. Notice that pronouns don't change with who is speaking: anh always means the older man in the conversation, whether he's 'I' or 'you'.",
+    "examples": [
+      { "vi": "Chị sinh năm bao nhiêu ạ?", "en": "What year were you born? (to an older woman)" },
+      { "vi": "Năm nay cháu bao nhiêu tuổi?", "en": "How old are you this year? (to a child)" },
+      { "vi": "Anh hơn em sáu tuổi.", "en": "You're six years older than me (Lan speaking), or I'm six years older than you (you speaking)." }
+    ]
+  },
+  "exercises": [
+    { "type": "choose", "prompt": "A woman tells you she was born in 1985. You were born in 1992. What do you call her?", "options": ["em", "bạn", "chị"], "answer": 2, "why": "She is older, so she is chị and you are em." },
+    { "type": "choose", "prompt": "You're talking to someone born the same year as you. Which word for 'you' fits?", "options": ["bạn", "anh", "em"], "answer": 0, "why": "Same age: bạn is natural. anh, chị and em are for age differences." },
+    { "type": "gap", "text": "Em sinh năm ___?", "en": "What year were you born? (to someone younger)", "answers": ["bao nhiêu"], "hint": "how many / what number" },
+    { "type": "translate", "direction": "en-vi", "prompt": "And you? (to someone younger)", "answers": ["Còn em", "Còn em?"] },
+    { "type": "reorder", "en": "What's your name? (to an older man, polite)", "words": ["Anh", "tên", "gì", "ạ"] },
+    { "type": "tone", "word": "Ừ", "ask": "name-the-tone" },
+    { "type": "choose", "prompt": "Lan (younger) says: “Anh hơn em sáu tuổi.” What does she mean?", "optionsLang": "en", "options": ["I'm six years older than you", "You're six years older than me", "We're both six"], "answer": 1, "why": "anh is always the older man, here 'you'. em is Lan." }
+  ],
+  "writing": {
+    "prompt": "You meet a woman at a friend's party. Ask her name, ask what year she was born, and then say she's two years older than you.",
+    "model": "Chị tên gì ạ? Chị sinh năm bao nhiêu ạ? Dạ, vậy chị hơn em hai tuổi.",
+    "hint": "If she might be older, start with chị and add ạ. Once you know, you're em."
+  }
+}

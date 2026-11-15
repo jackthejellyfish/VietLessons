@@ -16,13 +16,15 @@
 <body>
   <main class="wrap stack">
     <h1>Tests</h1>
-    <p class="muted">Checks for <code>js/vi.js</code>. Everything should be green. <a href="index.html">Back to the app</a></p>
+    <p class="muted">Checks for <code>js/vi.js</code>, streak dates, and every lesson file listed in <code>data/units.json</code> (required fields, NFC, exercise shapes). Everything should be green. <a href="index.html">Back to the app</a></p>
     <p id="summary" class="summary" aria-live="polite">Running…</p>
     <div id="results"></div>
   </main>
 
   <script type="module">
     import * as vi from './js/vi.js';
+    import * as store from './js/store.js';
+    import { validateLesson, exerciseErrors } from './js/validate.js';
 
     const results = [];
     const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -107,6 +109,45 @@
     eq('didYouMean unknown → []', vi.didYouMean('xyz', forms), []);
     eq('didYouMean NFD input', vi.didYouMean(D('tôi'), forms), []);
     eq('buildForms strips punctuation', [...forms.get('phe')], ['phê']);
+
+    // --- streak / dates (store.js, pure functions) ---
+    eq('addDays across month end', store.addDays('2026-01-31', 1), '2026-02-01');
+    eq('addDays backwards across year', store.addDays('2026-01-01', -1), '2025-12-31');
+    eq('streak counts back from today', store.streak(['2026-11-13', '2026-11-14', '2026-11-15'], '2026-11-15'), 3);
+    eq('streak still alive from yesterday', store.streak(['2026-11-13', '2026-11-14'], '2026-11-15'), 2);
+    eq('streak broken by a gap', store.streak(['2026-11-12', '2026-11-14'], '2026-11-16'), 0);
+    eq('longestStreak', store.longestStreak(['2026-11-01', '2026-11-02', '2026-11-03', '2026-11-10', '2026-11-11']), 3);
+
+    // --- validator catches bad exercises ---
+    eq('validator: good gap', exerciseErrors({ type: 'gap', text: 'Em ___ ạ', en: 'x', answers: ['chào'] }), []);
+    eq('validator: gap without ___', exerciseErrors({ type: 'gap', text: 'Em ạ', en: 'x', answers: ['a'] }).length, 1);
+    eq('validator: choose answer out of range', exerciseErrors({ type: 'choose', prompt: 'p', options: ['a', 'b'], answer: 2 }).length, 1);
+    eq('validator: tone word must be one syllable', exerciseErrors({ type: 'tone', ask: 'name-the-tone', word: 'cà phê' }).length, 1);
+    eq('validator: pick-the-word needs exactly one match', exerciseErrors({ type: 'tone', ask: 'pick-the-word', tone: 'sắc', options: ['má', 'cá'] }).length, 1);
+    eq('validator: unknown type', exerciseErrors({ type: 'nope' }).length, 1);
+
+    // --- lesson files (Phase 4 validator) ---
+    let unitIds = [];
+    try {
+      const raw = await (await fetch('data/units.json', { cache: 'no-cache' })).text();
+      const units = JSON.parse(raw).units;
+      eq('units.json is NFC', raw === raw.normalize('NFC'), true);
+      eq('units.json has units with lesson lists', Array.isArray(units) && units.every((u) => Number.isInteger(u.n) && typeof u.title === 'string' && Array.isArray(u.lessons)), true);
+      unitIds = units.flatMap((u) => u.lessons);
+      eq('lesson ids are unique', new Set(unitIds).size, unitIds.length);
+    } catch (err) {
+      eq('units.json loads', String(err), 'ok');
+    }
+    for (const id of unitIds) {
+      try {
+        const res = await fetch(`data/lessons/${id}.json`, { cache: 'no-cache' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const raw = await res.text();
+        eq(`lesson ${id} is valid`, validateLesson(JSON.parse(raw), raw, id), []);
+      } catch (err) {
+        eq(`lesson ${id} loads`, String(err), 'ok');
+      }
+    }
 
     // --- render ---
     const box = document.getElementById('results');
