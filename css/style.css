@@ -581,15 +581,62 @@ a.next-lesson:hover { border-color: var(--accent); }
 .topbar { padding: 0.6rem max(var(--gutter), calc((100% - 1680px) / 2 + var(--gutter))); justify-content: space-between; }
 h1 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
 
-/* Lessons: units as columns, as many as fit; lessons stacked inside each */
-.units { display: grid; gap: 1.75rem 1.25rem; grid-template-columns: 1fr; align-items: start; }
-@media (min-width: 700px) {
-  .units { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-  .unit h2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* keeps columns aligned */
+/* Lessons: a path. Continue card + collapsible units */
+.lessons-layout { display: grid; gap: 1.25rem; align-items: start; }
+@media (min-width: 900px) {
+  .lessons-layout { grid-template-columns: minmax(320px, 2fr) 3fr; }
+  .continue-card { position: sticky; top: 5rem; }
 }
-.unit h2 { margin: 0 0 0.6rem; font-size: 1.05rem; }
-.lesson-list { grid-template-columns: 1fr !important; gap: 0.5rem; }
-.lesson-card { padding: 0.9rem 1.1rem; gap: 0.4rem; }
+.continue-card {
+  display: flex; flex-direction: column; gap: 0.6rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem); min-height: 220px; justify-content: center;
+  color: var(--text); text-decoration: none; border-radius: 20px;
+}
+a.continue-card:hover { border-color: var(--accent); }
+.continue-kicker { color: var(--muted); font-size: 0.9rem; }
+.continue-title { font-size: clamp(1.6rem, 3.2vw, 2.4rem); font-weight: 700; line-height: 1.2; }
+.continue-foot { display: flex; align-items: center; gap: 1rem; margin-top: 0.5rem; }
+
+.unit-list { display: flex; flex-direction: column; gap: 0.5rem; }
+.unit-row { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.unit-row[open] { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.unit-row summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 0.9rem;
+  padding: 0.9rem 1.1rem; min-height: 56px; color: var(--text);
+}
+.unit-row summary::-webkit-details-marker { display: none; }
+.unit-row summary::after { content: "›"; color: var(--muted); font-size: 1.4rem; line-height: 1; transition: transform 0.2s; }
+.unit-row[open] summary::after { transform: rotate(90deg); }
+.unit-row summary:hover { background: var(--surface-2); }
+.unit-num {
+  flex: none; width: 2rem; height: 2rem; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700; font-size: 0.9rem;
+  background: var(--surface-2); color: var(--muted);
+}
+.unit-row.is-complete .unit-num { background: var(--ok); color: var(--surface); }
+.unit-name { flex: 1; font-weight: 600; min-width: 0; }
+.unit-dots { display: flex; gap: 5px; }
+.udot { width: 9px; height: 9px; border-radius: 50%; background: var(--border); }
+.udot.on { background: var(--ok); }
+.udot.next { background: var(--accent); }
+
+.unit-lessons { list-style: none; margin: 0; padding: 0 0.6rem 0.6rem; }
+.lesson-row {
+  display: flex; align-items: center; gap: 0.9rem;
+  padding: 0.7rem 0.6rem; border-radius: 10px;
+  color: var(--text); text-decoration: none;
+}
+.lesson-row:hover { background: var(--surface-2); }
+.lesson-row.is-next { background: var(--accent-soft); }
+.lesson-num {
+  flex: none; width: 1.7rem; height: 1.7rem; border-radius: 50%;
+  display: grid; place-items: center; font-size: 0.85rem; font-weight: 600;
+  border: 1px solid var(--border); color: var(--muted);
+}
+.lesson-name { flex: 1; min-width: 0; }
+.next-tag { font-size: 0.8rem; font-weight: 700; color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .unit-row summary::after { transition: none; } }
 
 /* Today: big next-lesson card beside stats + checklist, quick practice below */
 .today-grid { display: grid; gap: 1rem; }

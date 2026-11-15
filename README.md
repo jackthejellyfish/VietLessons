@@ -20,7 +20,7 @@ Then open:
 | Page | What it's for |
 |---|---|
 | **Today** | Next lesson, 5 quick questions from finished lessons, the daily checklist (Lesson / Practice / Writing) and your streak. The checklist ticks itself, and you can tick it by hand for practice done elsewhere. It resets each day. |
-| **Lessons** | Units in order. ✓ means done. *unverified* means not yet checked with a native speaker. |
+| **Lessons** | A path: the next lesson up top, units below. Tap a unit to open it. |
 | **Lesson** | Dialogue → Key phrases → Grammar → Exercises → Writing → Summary. **+** saves that line to your bank. Nothing goes in unless you tap it. |
 | **Practice** | Quiz, tones, gaps, translate or writing, from finished lessons or from your bank. **Review bank** gives flip cards with *Got it* / *Still shaky*. |
 | **Bank** | One free-text note per entry. Write `Vietnamese = meaning` (or put the meaning on the next line) and practice uses the part before `=` as the front of the card. Search works without tones (`di dau` finds `Đi đâu đấy?`). Ctrl+Enter adds. |
@@ -67,7 +67,7 @@ Exercise types:
 { "type": "tone",      "ask": "pick-the-word", "tone": "hỏi", "options": ["ma","mả","mã"] }
 ```
 
-**Verifying content.** Go through `content/TODO-check.md` with your partner, fix the lesson file, then change `"verified": false` to `true`. The *unverified* badge disappears.
+**Verifying content.** Go through `content/TODO-check.md` with your partner, fix the lesson file, then change `"verified": false` to `true` (the app doesn't show this; it's just for keeping track).
 
 ## Deploying
 

@@ -1,47 +1,65 @@
-// Units in order, each with its lesson cards.
+// Lessons as a path: a big "Continue" card, then the units as a collapsible list.
+// Only the unit you're working on is open; the rest show progress dots.
 import { el } from '../ui.js';
-import { loadUnits, loadLesson } from '../content.js';
+import { loadUnits, loadAllLessons } from '../content.js';
 import { getProgress } from '../store.js';
 
 export async function render(container) {
   const { units } = await loadUnits();
+  const byId = new Map((await loadAllLessons()).map((l) => [l.id, l]));
   const progress = getProgress();
-  const grid = el('div', { class: 'units' });
-  container.append(el('section', { class: 'wrap stack' }, el('h1', {}, 'Lessons'), grid));
-  const wrap = grid; // units are columns in this grid
+  const done = (id) => !!progress.lessons[id]?.done;
 
-  for (const unit of units) {
-    const section = el('section', { class: 'unit', 'aria-labelledby': `unit-${unit.n}` },
-      el('h2', { id: `unit-${unit.n}`, title: `Unit ${unit.n}: ${unit.title}` }, el('span', { class: 'unit-n' }, `Unit ${unit.n}`), ' ', unit.title));
-    wrap.append(section);
+  const order = units.flatMap((u) => u.lessons).filter((id) => byId.has(id));
+  const nextId = order.find((id) => !done(id));
+  const doneCount = order.filter(done).length;
+  const currentUnit = units.find((u) => u.lessons.includes(nextId));
 
-    if (!unit.lessons.length) continue;
-    const list = el('ul', { class: 'lesson-list' });
-    section.append(list);
-
-    // Load this unit's lessons in parallel; a broken file shows an error card.
-    const lessons = await Promise.allSettled(unit.lessons.map(loadLesson));
-    lessons.forEach((r, i) => {
-      const id = unit.lessons[i];
-      if (r.status === 'rejected') {
-        list.append(el('li', { class: 'card lesson-card' },
-          el('p', { class: 'error-text' }, `${id}: couldn't load (${r.reason.message})`)));
-        return;
-      }
-      const lesson = r.value;
-      const p = progress.lessons[id];
-      list.append(el('li', {},
-        el('a', { class: `card lesson-card ${p?.done ? 'is-done' : ''}`, href: `#/lesson/${id}` },
-          el('span', { class: 'lesson-top' },
-            el('span', { class: 'lesson-title' }, lesson.title),
-            p?.done && el('span', { class: 'done-tick', 'aria-label': 'Done' }, '✓'),
-          ),
-          el('span', { class: 'meta' },
-            p?.done && el('span', { class: 'badge' }, `${Math.round(p.bestScore * 100)}%`),
-            !lesson.verified && el('span', { class: 'badge badge-unverified', title: 'Not yet checked with a native speaker' }, 'unverified'),
-          ),
-        ),
-      ));
-    });
+  // ---------- Continue card ----------
+  let hero;
+  if (nextId) {
+    const lesson = byId.get(nextId);
+    const k = currentUnit.lessons.indexOf(nextId) + 1;
+    hero = el('a', { class: 'card continue-card', href: `#/lesson/${nextId}` },
+      el('span', { class: 'continue-kicker' }, `Unit ${currentUnit.n} · ${currentUnit.title}`),
+      el('span', { class: 'continue-title' }, lesson.title),
+      el('span', { class: 'continue-foot' },
+        el('span', { class: 'btn' }, doneCount ? 'Continue' : 'Start'),
+        el('span', { class: 'muted' }, `Lesson ${k} of ${currentUnit.lessons.length}`)));
+  } else {
+    hero = el('a', { class: 'card continue-card', href: '#/practice' },
+      el('span', { class: 'continue-title' }, 'All lessons done ✓'),
+      el('span', { class: 'continue-foot' }, el('span', { class: 'btn' }, 'Practice')));
   }
+
+  // ---------- Units ----------
+  const list = el('div', { class: 'unit-list' });
+  for (const unit of units) {
+    const ids = unit.lessons.filter((id) => byId.has(id));
+    if (!ids.length) continue;
+    const unitDone = ids.filter(done).length;
+
+    list.append(el('details', { class: `unit-row ${unitDone === ids.length ? 'is-complete' : ''}`, open: unit === currentUnit },
+      el('summary', {},
+        el('span', { class: 'unit-num' }, String(unit.n)),
+        el('span', { class: 'unit-name' }, unit.title),
+        el('span', { class: 'unit-dots', 'aria-label': `${unitDone} of ${ids.length} done` },
+          ids.map((id) => el('span', { class: `udot ${done(id) ? 'on' : ''} ${id === nextId ? 'next' : ''}` })))),
+      el('ol', { class: 'unit-lessons' }, ids.map((id, i) => {
+        const r = progress.lessons[id];
+        return el('li', {},
+          el('a', { class: `lesson-row ${id === nextId ? 'is-next' : ''}`, href: `#/lesson/${id}` },
+            el('span', { class: 'lesson-num' }, r?.done ? '✓' : String(i + 1)),
+            el('span', { class: 'lesson-name' }, byId.get(id).title),
+            r?.done
+              ? el('span', { class: 'muted small' }, `${Math.round(r.bestScore * 100)}%`)
+              : id === nextId && el('span', { class: 'next-tag' }, 'Next')));
+      }))));
+  }
+
+  container.append(el('section', { class: 'wrap stack' },
+    el('div', { class: 'page-head' },
+      el('h1', {}, 'Lessons'),
+      el('span', { class: 'muted' }, `${doneCount} / ${order.length}`)),
+    el('div', { class: 'lessons-layout' }, hero, list)));
 }
