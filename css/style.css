@@ -826,8 +826,20 @@ a.continue-card:hover { border-color: var(--accent); }
 .ex-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.35rem; }
 .ex-head .ex-count { margin: 0; }
 .slide-ex .ex-head { width: 100%; max-width: 1180px; margin-inline: auto; }
-.save-q { font-size: 1.3rem; }
-.save-q[aria-pressed="true"] { background: var(--warn-bg); }
+/* Prominent pill: outlined when off, filled gold when on */
+.save-q {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  font: inherit; font-weight: 700; font-size: 1rem; line-height: 1;
+  padding: 0.6rem 1.1rem; min-height: 44px; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--warn); border: 2px solid var(--warn);
+  transition: background 0.15s, transform 0.1s;
+}
+.save-q-star { font-size: 1.35rem; line-height: 1; }
+.save-q:hover { background: var(--warn-bg); }
+.save-q:active { transform: scale(0.96); }
+.save-q[aria-pressed="true"] { background: var(--warn); color: var(--surface); }
+.ex-head { margin-bottom: 0.75rem; }
+@media (prefers-reduced-motion: reduce) { .save-q { transition: none; } }
 
 .saved-details summary { cursor: pointer; color: var(--muted); }
 .saved-list { list-style: none; margin: 0.5rem 0 0; padding: 0; max-height: 50vh; overflow-y: auto; }

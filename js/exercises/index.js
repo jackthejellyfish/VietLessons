@@ -22,12 +22,13 @@ export function renderExercise(container, item, ctx) {
 
 // ☆ / ★ toggle: adds the question to (or removes it from) My test.
 export function saveToggle(item, from = '') {
-  const btn = el('button', { type: 'button', class: 'icon-btn save-q' });
+  const btn = el('button', { type: 'button', class: 'save-q' });
   const draw = (on) => {
-    btn.textContent = on ? '★' : '☆';
+    btn.replaceChildren(
+      el('span', { class: 'save-q-star', 'aria-hidden': 'true' }, on ? '★' : '☆'),
+      el('span', {}, on ? 'In My test' : 'Add to My test'));
     btn.setAttribute('aria-pressed', String(on));
-    btn.title = on ? 'In My test (tap to remove)' : 'Add to My test';
-    btn.setAttribute('aria-label', btn.title);
+    btn.title = on ? 'Tap to remove from My test' : 'Add this question to My test';
   };
   btn.addEventListener('click', () => {
     const now = toggleSaved(item, from);
