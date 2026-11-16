@@ -104,3 +104,4 @@ Data lives only in the browser: `vd.bank.v2`, `vd.saved.v1` (My test), `vd.progr
 | `adcf936` | Exercises fill the slide |
 | `6dee044` | PROJECT-STATE.md |
 | `d551b02` | My test: ☆ on questions, My test card in Practice |
+| `a35149c` | Prominent "Add to My test" pill on every question |
