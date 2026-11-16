@@ -1,14 +1,15 @@
 # Project state
 
-Snapshot so you (or Claude) can pick this up cold. **Last updated: 15 Nov 2026.**
+Snapshot so you (or Claude) can pick this up cold. **Last updated: 16 Nov 2026.**
 Update the "Where I left off" and "Next up" sections whenever you stop.
 
 ## Where I left off
 
 - All 5 phases from [PLAN.md](PLAN.md) are built, plus a round of redesign based on daily use (see "Changes from the plan").
 - **33 lessons**: Units 0–10, 3 lessons each. All written by Claude, **none checked by a native speaker yet**.
+- **My test** (16 Nov): ☆ on every question (lessons, practice, Today) saves it; the Practice page has a My test card to run them, list them and remove them.
 - `tests.html`: **120/120 passing** (text helpers, streaks, bank notes, validator on every lesson).
-- Last commit: `adcf936`. The working tree was clean.
+- See History below for the latest commit. The working tree was clean.
 
 ## Next up
 
@@ -53,6 +54,7 @@ python -m http.server 8000     # Windows: python, not python3
 
 Small extras not in the plan:
 
+- **My test**: starred questions, stored as the exact exercise item in `vd.saved.v1` (`{ key, item, from, added }`, de-duped by `JSON.stringify(item)`). The toggle lives in the runner (`saveToggle` in `js/exercises/index.js`), so any new place that uses `runSet` gets it for free. Included in Export/Import (merged).
 - vi→en translate questions have a "Mine is right too" button (English answers vary).
 - Optional lesson fields: `tags`; `optionsLang` and `vi` on `choose`; `leftLang` and `rightLang` on `match`.
 - Lessons tagged `texting` (Unit 9) are excluded from the writing check's word list, because their unmarked words would hide real mistakes.
@@ -79,7 +81,7 @@ data/lessons/uXX-lYY.json    lesson content (format: README "Adding a lesson")
 content/TODO-check.md        everything to verify with a native speaker
 ```
 
-Data lives only in the browser: `vd.bank.v2`, `vd.progress.v1`, `vd.settings.v1`. Back up with Settings → Export.
+Data lives only in the browser: `vd.bank.v2`, `vd.saved.v1` (My test), `vd.progress.v1`, `vd.settings.v1`. Back up with Settings → Export.
 
 ## Gotchas
 
@@ -100,3 +102,5 @@ Data lives only in the browser: `vd.bank.v2`, `vd.progress.v1`, `vd.settings.v1`
 | `0a61fda` | Lesson slideshow, full-width layout |
 | `4e0e191` | Lessons page as a path; unverified badges removed |
 | `adcf936` | Exercises fill the slide |
+| `6dee044` | PROJECT-STATE.md |
+| (next) | My test: ☆ on questions, My test card in Practice |

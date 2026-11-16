@@ -661,7 +661,7 @@ a.continue-card:hover { border-color: var(--accent); }
 @media (min-width: 900px) { .practice-menu { grid-template-columns: 3fr 2fr; } }
 .session { padding: clamp(1.25rem, 3vw, 2.5rem); }
 .exercise { width: 100%; max-width: 1180px; margin-inline: auto; }
-.session > div > .ex-count, .session > div > .bar { max-width: 1180px; margin-inline: auto; }
+.session > div > .ex-head, .session > div > .bar { max-width: 1180px; margin-inline: auto; }
 .flip-card { min-height: 280px; }
 
 /* Progress and settings */
@@ -819,3 +819,21 @@ a.continue-card:hover { border-color: var(--accent); }
 :is(.slide-ex, .session) .feedback p:not([class]) { font-size: 1.15rem; }
 :is(.slide-ex, .session) .ex-next { justify-content: center; }
 :is(.slide-ex, .session) .ex-next .btn { min-width: 200px; scroll-margin-bottom: 120px; }
+
+/* ======================================================================
+   My test: ☆ on each question, list on the Practice page
+   ====================================================================== */
+.ex-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.35rem; }
+.ex-head .ex-count { margin: 0; }
+.slide-ex .ex-head { width: 100%; max-width: 1180px; margin-inline: auto; }
+.save-q { font-size: 1.3rem; }
+.save-q[aria-pressed="true"] { background: var(--warn-bg); }
+
+.saved-details summary { cursor: pointer; color: var(--muted); }
+.saved-list { list-style: none; margin: 0.5rem 0 0; padding: 0; max-height: 50vh; overflow-y: auto; }
+.saved-list li {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.5rem 0; border-bottom: 1px solid var(--border);
+}
+.saved-text { flex: 1; min-width: 0; font-size: 1.05rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.saved-list .icon-btn { width: 2rem; height: 2rem; font-size: 1rem; }

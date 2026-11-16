@@ -47,7 +47,7 @@ export async function render(container) {
   async function runQuick() {
     const area = el('div');
     quick.replaceChildren(area);
-    const r = await runSet(area, fromLessons(done, 'mixed', 5), { gradeMode: getSettings().gradeMode });
+    const r = await runSet(area, fromLessons(done, 'mixed', 5), { gradeMode: getSettings().gradeMode, from: 'today' });
     if (!area.isConnected) return;
     setDaily('practice', true);
     drawChecklist();

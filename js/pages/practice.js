@@ -1,8 +1,8 @@
 // Practice: pick a source and type, run a session. Also "Review bank" flip cards.
 import { el, renderVi, toast, shuffle } from '../ui.js';
 import { loadAllLessons, knownForms } from '../content.js';
-import { getBank, getProgress, getSettings, updateEntry, setDaily, splitNote } from '../store.js';
-import { runSet, scoreText } from '../exercises/index.js';
+import { getBank, getProgress, getSettings, updateEntry, setDaily, splitNote, getSaved, removeSaved } from '../store.js';
+import { runSet, scoreText, summarize, TYPE_LABELS } from '../exercises/index.js';
 import * as writingEx from '../exercises/writing.js';
 import { fromLessons, fromBank, writingFromLessons, writingFromBank } from '../practice-gen.js';
 
@@ -51,7 +51,32 @@ export async function render(container) {
     reviewMsg,
   );
 
-  const menu = el('div', { class: 'practice-menu' }, chooser, review);
+  // ---------- My test: questions I've starred ----------
+  const saved = getSaved();
+  const testCount = el('span', { class: 'muted count' }, String(saved.length));
+  const testList = el('ul', { class: 'saved-list' }, saved.map((s) => el('li', {},
+    el('span', { class: 'badge' }, TYPE_LABELS[s.item.type] ?? s.item.type),
+    el('span', { class: 'saved-text', lang: 'vi' }, summarize(s.item)),
+    el('button', {
+      type: 'button', class: 'icon-btn icon-danger', title: 'Remove', 'aria-label': 'Remove',
+      onclick: (e) => {
+        removeSaved(s.key);
+        e.currentTarget.closest('li').remove();
+        testCount.textContent = String(getSaved().length);
+      },
+    }, '×'))));
+  const myTest = el('section', { class: 'card stack-sm' },
+    el('h2', {}, 'My test ', testCount),
+    saved.length
+      ? el('div', { class: 'row' },
+          el('select', { class: 'select-inline', 'aria-label': 'Number of questions', value: String(choice.testN ?? 10), onchange: (e) => { choice.testN = Number(e.target.value); } },
+            ['5', '10', '20'].map((n) => el('option', { value: n }, n)), el('option', { value: '0' }, 'All')),
+          el('button', { class: 'btn', type: 'button', onclick: startTest }, 'Start'))
+      : el('p', { class: 'muted' }, 'Tap ☆ on any question to add it.'),
+    saved.length > 0 && el('details', { class: 'saved-details' }, el('summary', {}, 'Questions'), testList),
+  );
+
+  const menu = el('div', { class: 'practice-menu' }, chooser, el('div', { class: 'stack' }, myTest, review));
   container.append(el('section', { class: 'wrap stack' }, el('h1', {}, 'Practice'), menu, session));
 
   function openSession() {
@@ -68,6 +93,21 @@ export async function render(container) {
     el('button', { class: 'btn', type: 'button', onclick: again }, 'Again'),
     el('button', { class: 'btn btn-secondary', type: 'button', onclick: closeSession }, 'Back'),
   );
+
+  async function startTest() {
+    const all = shuffle(getSaved().map((s) => s.item));
+    const n = choice.testN ?? 10;
+    const items = n ? all.slice(0, n) : all;
+    if (!items.length) return;
+    openSession();
+    const area = el('div');
+    session.append(el('button', { class: 'icon-btn stop-btn', type: 'button', 'aria-label': 'Stop', title: 'Stop', onclick: closeSession }, '×'), area);
+    const r = await runSet(area, items, { gradeMode: getSettings().gradeMode, from: 'my-test' });
+    if (!area.isConnected) return;
+    setDaily('practice', true);
+    session.replaceChildren(el('p', { class: 'big-score' }, scoreText(r)), endButtons(startTest));
+    session.querySelector('.btn').focus();
+  }
 
   async function start() {
     const fromL = choice.source === 'lessons';
@@ -93,7 +133,7 @@ export async function render(container) {
     openSession();
     const area = el('div');
     session.append(el('button', { class: 'icon-btn stop-btn', type: 'button', 'aria-label': 'Stop', title: 'Stop', onclick: closeSession }, '×'), area);
-    const r = await runSet(area, items, { gradeMode: getSettings().gradeMode });
+    const r = await runSet(area, items, { gradeMode: getSettings().gradeMode, from: 'practice' });
     if (!area.isConnected) return;
     setDaily('practice', true);
     session.replaceChildren(el('p', { class: 'big-score' }, scoreText(r)), endButtons(start));

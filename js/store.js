@@ -7,6 +7,7 @@ const KEYS = {
   bank: 'vd.bank.v2',
   progress: 'vd.progress.v1',
   settings: 'vd.settings.v1',
+  saved: 'vd.saved.v1',
 };
 
 export const REGIONS = ['all', 'north', 'central', 'south'];
@@ -246,24 +247,69 @@ export function importBank(entries) {
 
 // ---------- Export / import of everything ----------
 
+// ---------- My test: questions I've starred ----------
+// Each entry: { key, item, from, added }. `item` is the exercise exactly as it
+// was shown, so it can be run again later; `key` identifies it for de-duping.
+
+export const itemKey = (item) => JSON.stringify(item);
+
+export function getSaved() {
+  const s = read(KEYS.saved, []);
+  return Array.isArray(s) ? s.filter((e) => e && e.item && typeof e.key === 'string') : [];
+}
+
+export function isSaved(item) {
+  const k = itemKey(item);
+  return getSaved().some((e) => e.key === k);
+}
+
+// Add if missing, remove if present. Returns true if it's now saved (null if storage failed).
+export function toggleSaved(item, from = '') {
+  const k = itemKey(item);
+  const saved = getSaved();
+  const i = saved.findIndex((e) => e.key === k);
+  if (i >= 0) saved.splice(i, 1);
+  else saved.push({ key: k, item, from, added: new Date().toISOString() });
+  return write(KEYS.saved, saved) ? i < 0 : null;
+}
+
+export function removeSaved(key) {
+  return write(KEYS.saved, getSaved().filter((e) => e.key !== key));
+}
+
+function importSaved(entries) {
+  const saved = getSaved();
+  const keys = new Set(saved.map((e) => e.key));
+  for (const e of Array.isArray(entries) ? entries : []) {
+    if (!e?.item || typeof e.item.type !== 'string') continue;
+    const k = itemKey(e.item);
+    if (keys.has(k)) continue;
+    keys.add(k);
+    saved.push({ key: k, item: e.item, from: String(e.from ?? ''), added: typeof e.added === 'string' ? e.added : new Date().toISOString() });
+  }
+  return write(KEYS.saved, saved);
+}
+
 export function exportAll() {
   return {
     app: 'tieng-viet-daily',
     version: 1,
     exported: new Date().toISOString(),
     bank: getBank(),
+    saved: getSaved(),
     progress: getProgress(),
     settings: getSettings(),
   };
 }
 
 // Accepts a full export, { bank: [...] }, or a bare array of entries.
-// The bank is always merged; progress/settings are replaced only if asked.
+// The bank and My test are always merged; progress/settings are replaced only if asked.
 export function importAll(data, { replaceOthers = false } = {}) {
   const entries = Array.isArray(data) ? data : data?.bank;
   if (!Array.isArray(entries)) throw new Error('No bank entries found in this file.');
   const result = importBank(entries);
   if (!result) throw new Error('Could not save. Browser storage may be full or blocked.');
+  if (!Array.isArray(data) && Array.isArray(data.saved)) importSaved(data.saved);
   if (replaceOthers && !Array.isArray(data)) {
     if (data.progress && typeof data.progress === 'object') saveProgress({ ...emptyProgress(), ...data.progress });
     if (data.settings && typeof data.settings === 'object') setSettings(data.settings);

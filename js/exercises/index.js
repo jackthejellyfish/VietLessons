@@ -1,5 +1,6 @@
 // Exercise registry and a runner that steps through a list of exercises.
-import { el } from '../ui.js';
+import { el, toast } from '../ui.js';
+import { isSaved, toggleSaved } from '../store.js';
 import * as choose from './choose.js';
 import * as gap from './gap.js';
 import * as reorder from './reorder.js';
@@ -19,7 +20,27 @@ export function renderExercise(container, item, ctx) {
   return mod.render(container, item, ctx);
 }
 
+// ☆ / ★ toggle: adds the question to (or removes it from) My test.
+export function saveToggle(item, from = '') {
+  const btn = el('button', { type: 'button', class: 'icon-btn save-q' });
+  const draw = (on) => {
+    btn.textContent = on ? '★' : '☆';
+    btn.setAttribute('aria-pressed', String(on));
+    btn.title = on ? 'In My test (tap to remove)' : 'Add to My test';
+    btn.setAttribute('aria-label', btn.title);
+  };
+  btn.addEventListener('click', () => {
+    const now = toggleSaved(item, from);
+    if (now === null) return toast("Couldn't save.", 'error');
+    draw(now);
+    toast(now ? 'Added to My test.' : 'Removed from My test.', 'ok', 1500);
+  });
+  draw(isSaved(item));
+  return btn;
+}
+
 // Run exercises one at a time. Resolves with { correct, total, score, results }.
+// ctx.from labels where the questions came from (lesson id, "practice", …).
 export async function runSet(container, items, ctx) {
   const results = [];
   for (let i = 0; i < items.length; i++) {
@@ -27,7 +48,9 @@ export async function runSet(container, items, ctx) {
     const bar = el('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(items.length), 'aria-valuenow': String(i), 'aria-label': 'Exercises done' },
       el('span', { style: `width: ${(i / items.length) * 100}%` }));
     container.replaceChildren(
-      el('p', { class: 'muted small ex-count' }, `${i + 1} / ${items.length}`),
+      el('div', { class: 'ex-head' },
+        el('p', { class: 'muted small ex-count' }, `${i + 1} / ${items.length}`),
+        TYPES[items[i].type] && saveToggle(items[i], ctx.from ?? ctx.lessonId ?? '')),
       bar,
       area,
     );
@@ -44,6 +67,21 @@ export async function runSet(container, items, ctx) {
   const total = results.length;
   return { correct, total, score: total ? correct / total : 1, results };
 }
+
+// One-line description of a question, for the My test list.
+export function summarize(item) {
+  switch (item.type) {
+    case 'choose': return item.vi ? `${item.vi} · ${item.prompt}` : item.prompt;
+    case 'gap': return item.text;
+    case 'translate': return item.prompt;
+    case 'reorder': return `${item.words.join(' ')}`;
+    case 'match': return item.pairs.map((p) => p[0]).join(' · ');
+    case 'tone': return item.ask === 'pick-the-word' ? `${item.tone}: ${item.options.join(' / ')}` : item.word;
+    default: return item.type;
+  }
+}
+
+export const TYPE_LABELS = { choose: 'Quiz', gap: 'Gap', translate: 'Translate', reorder: 'Order', match: 'Match', tone: 'Tone' };
 
 // "4 of 5 (80%)"
 export function scoreText({ correct, total }) {

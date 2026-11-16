@@ -24,7 +24,7 @@ Then open:
 | **Today** | Next lesson, 5 quick questions from finished lessons, the daily checklist (Lesson / Practice / Writing) and your streak. The checklist ticks itself, and you can tick it by hand for practice done elsewhere. It resets each day. |
 | **Lessons** | A path: the next lesson up top, units below. Tap a unit to open it. |
 | **Lesson** | Dialogue → Key phrases → Grammar → Exercises → Writing → Summary. **+** saves that line to your bank. Nothing goes in unless you tap it. |
-| **Practice** | Quiz, tones, gaps, translate or writing, from finished lessons or from your bank. **Review bank** gives flip cards with *Got it* / *Still shaky*. |
+| **Practice** | Quiz, tones, gaps, translate or writing, from finished lessons or from your bank. **My test** runs the questions you've starred (tap ☆ on any question, anywhere). **Review bank** gives flip cards with *Got it* / *Still shaky*. |
 | **Bank** | One free-text note per entry. Write `Vietnamese = meaning` (or put the meaning on the next line) and practice uses the part before `=` as the front of the card. Search works without tones (`di dau` finds `Đi đâu đấy?`). Ctrl+Enter adds. |
 | **Progress** | Lessons done, scores, streaks, last 30 days. |
 | **Settings** | Grading mode, show English, tone colours, export/import, reset progress. |
@@ -35,7 +35,7 @@ Tap any Vietnamese word to see its tone and how to say it.
 
 ## Backing up your data
 
-Everything lives in this browser's `localStorage` under three keys: `vd.bank.v2`, `vd.progress.v1` and `vd.settings.v1`. (An old `vd.bank.v1` from the first version is converted automatically and left in place as a backup.) Clearing site data, or using another browser or device, means starting empty.
+Everything lives in this browser's `localStorage`: `vd.bank.v2`, `vd.saved.v1` (My test), `vd.progress.v1` and `vd.settings.v1`. (An old `vd.bank.v1` from the first version is converted automatically and left in place as a backup.) Clearing site data, or using another browser or device, means starting empty.
 
 - **Settings → Export all data** downloads one JSON file with your bank, progress and settings. Do this regularly.
 - **Settings → Import…** merges the bank by entry id (entries you already have are skipped). If the file also has progress and settings, it asks whether to replace yours.
