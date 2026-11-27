@@ -1,6 +1,6 @@
 // Loads units and lesson files (fetch + cache) and builds the known-word map for writing checks.
 import { nfc, buildForms } from './vi.js';
-import { getBank, splitNote } from './store.js';
+import { getBank, splitNote, TEST_PASS } from './store.js';
 
 const lessonCache = new Map();
 let unitsPromise = null;
@@ -40,6 +40,13 @@ export function loadLesson(id) {
     }));
   }
   return lessonCache.get(id);
+}
+
+// How far through a unit I am: lessons done, and the module test result.
+export function unitProgress(unit, progress) {
+  const done = unit.lessons.filter((id) => progress.lessons[id]?.done).length;
+  const test = progress.units?.[unit.n] ?? null;
+  return { done, total: unit.lessons.length, test, passed: !!test && test.bestScore >= TEST_PASS };
 }
 
 // All lesson ids, in course order.

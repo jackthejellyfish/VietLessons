@@ -16,6 +16,7 @@ export const GRADE_MODES = ['strict', 'tone-lenient', 'ignore-marks'];
 const DEFAULT_SETTINGS = { gradeMode: 'strict', showEnglish: true, toneColours: false };
 const emptyProgress = () => ({
   lessons: {},
+  units: {}, // module tests: { [unit n]: { bestScore, lastScore, lastDone } }
   days: [],
   daily: { date: '', lesson: false, practice: false, writing: false },
 });
@@ -115,6 +116,17 @@ export function recordLesson(id, score) {
   };
   saveProgress(p);
   return setDaily('lesson', true);
+}
+
+// A module test counts as passed at this score or better.
+export const TEST_PASS = 0.8;
+
+export function recordUnitTest(n, score) {
+  const p = getProgress();
+  const prev = p.units?.[n];
+  p.units = { ...p.units, [n]: { bestScore: Math.max(prev?.bestScore ?? 0, score), lastScore: score, lastDone: today() } };
+  saveProgress(p);
+  return setDaily('practice', true);
 }
 
 // Consecutive active days ending today (or yesterday, so the streak isn't

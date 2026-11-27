@@ -2,7 +2,7 @@
 import { el, renderVi, toast, shuffle } from '../ui.js';
 import { loadAllLessons, knownForms } from '../content.js';
 import { getBank, getProgress, getSettings, updateEntry, setDaily, splitNote, getSaved, removeSaved } from '../store.js';
-import { runSet, scoreText, summarize, TYPE_LABELS } from '../exercises/index.js';
+import { runSet, scoreText, summarize, saveToggle, TYPE_LABELS } from '../exercises/index.js';
 import * as writingEx from '../exercises/writing.js';
 import { fromLessons, fromBank, writingFromLessons, writingFromBank } from '../practice-gen.js';
 
@@ -119,7 +119,11 @@ export async function render(container) {
       if (!w) return (msg.textContent = 'Not enough material yet.');
       openSession();
       const forms = await knownForms();
+      session.append(el('div', { class: 'ex-head' },
+        el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Stop', title: 'Stop', onclick: closeSession }, '×'),
+        saveToggle(writingEx.toItem(w), fromL ? 'practice' : 'bank')));
       await writingEx.render(session, w, { forms });
+      if (!session.isConnected) return;
       setDaily('writing', true);
       session.replaceChildren(el('p', { class: 'ok-text' }, '✓ Done'), endButtons(start));
       return;

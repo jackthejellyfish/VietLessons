@@ -7,8 +7,9 @@ import * as reorder from './reorder.js';
 import * as match from './match.js';
 import * as translate from './translate.js';
 import * as tone from './tone.js';
+import * as writing from './writing.js';
 
-export const TYPES = { choose, gap, reorder, match, translate, tone };
+export const TYPES = { choose, gap, reorder, match, translate, tone, writing };
 
 // Each module's render() returns a Promise that resolves once I've answered.
 export function renderExercise(container, item, ctx) {
@@ -40,10 +41,12 @@ export function saveToggle(item, from = '') {
   return btn;
 }
 
-// Run exercises one at a time. Resolves with { correct, total, score, results }.
+// Run exercises one at a time. Resolves with { correct, total, score, results, written }.
 // ctx.from labels where the questions came from (lesson id, "practice", …).
+// Writing is self-checked, so it's counted in `written`, not in the score.
 export async function runSet(container, items, ctx) {
   const results = [];
+  let written = 0;
   for (let i = 0; i < items.length; i++) {
     const area = el('div', { class: 'exercise' });
     const bar = el('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(items.length), 'aria-valuenow': String(i), 'aria-label': 'Exercises done' },
@@ -56,6 +59,7 @@ export async function runSet(container, items, ctx) {
       area,
     );
     const res = await renderExercise(area, items[i], ctx);
+    if (res.ungraded) { written++; continue; } // its own Done button already moved on
 
     const next = el('button', { class: 'btn', type: 'button' }, i === items.length - 1 ? 'Finish' : 'Next');
     area.append(el('div', { class: 'row ex-next' }, next));
@@ -66,7 +70,7 @@ export async function runSet(container, items, ctx) {
   }
   const correct = results.filter((r) => r.correct).length;
   const total = results.length;
-  return { correct, total, score: total ? correct / total : 1, results };
+  return { correct, total, score: total ? correct / total : 1, results, written };
 }
 
 // One-line description of a question, for the My test list.
@@ -78,13 +82,16 @@ export function summarize(item) {
     case 'reorder': return `${item.words.join(' ')}`;
     case 'match': return item.pairs.map((p) => p[0]).join(' · ');
     case 'tone': return item.ask === 'pick-the-word' ? `${item.tone}: ${item.options.join(' / ')}` : item.word;
+    case 'writing': return item.prompt;
     default: return item.type;
   }
 }
 
-export const TYPE_LABELS = { choose: 'Quiz', gap: 'Gap', translate: 'Translate', reorder: 'Order', match: 'Match', tone: 'Tone' };
+export const TYPE_LABELS = { choose: 'Quiz', gap: 'Gap', translate: 'Translate', reorder: 'Order', match: 'Match', tone: 'Tone', writing: 'Writing' };
 
-// "4 of 5 (80%)"
-export function scoreText({ correct, total }) {
-  return `${correct} of ${total} (${total ? Math.round((correct / total) * 100) : 100}%)`;
+// "4 of 5 (80%)", plus "· 2 written" when there was writing in the set.
+export function scoreText({ correct, total, written = 0 }) {
+  const w = written ? `${written} written` : '';
+  if (!total) return w || '0 of 0';
+  return `${correct} of ${total} (${Math.round((correct / total) * 100)}%)${w ? ` · ${w}` : ''}`;
 }

@@ -7,6 +7,7 @@ const PAGES = {
   today: { title: 'Today', load: () => import('./pages/today.js') },
   lessons: { title: 'Lessons', load: () => import('./pages/lessons.js') },
   lesson: { title: 'Lesson', load: () => import('./pages/lesson.js'), nav: 'lessons' },
+  test: { title: 'Module test', load: () => import('./pages/test.js'), nav: 'lessons' },
   practice: { title: 'Practice', load: () => import('./pages/practice.js') },
   bank: { title: 'Bank', load: () => import('./pages/bank.js') },
   progress: { title: 'Progress', load: () => import('./pages/progress.js') },

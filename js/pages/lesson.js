@@ -2,10 +2,10 @@
 // Slides: each dialogue line → each key phrase → grammar → exercises → writing → done.
 // Move with the ← → buttons, the arrow keys, or a sideways swipe on touch screens.
 import { el, renderVi, toast, applySettings, REGION_LABELS } from '../ui.js';
-import { loadLesson, lessonOrder, knownForms } from '../content.js';
+import { loadLesson, loadUnits, lessonOrder, knownForms } from '../content.js';
 import { getSettings, setSettings, getBank, addEntry, recordLesson, setDaily, splitNote } from '../store.js';
 import { norm } from '../vi.js';
-import { runSet, scoreText } from '../exercises/index.js';
+import { runSet, scoreText, saveToggle } from '../exercises/index.js';
 import * as writingEx from '../exercises/writing.js';
 
 export async function render(container, id) {
@@ -20,6 +20,9 @@ export async function render(container, id) {
   }
   const order = await lessonOrder();
   const nextId = order[order.indexOf(id) + 1];
+  // Last lesson of a unit: the summary offers the module test.
+  const unit = (await loadUnits()).units.find((u) => u.lessons.includes(id));
+  const testUnit = unit && unit.lessons[unit.lessons.length - 1] === id ? unit : null;
 
   // ---------- The slide list ----------
   const lines = lesson.dialogue.lines;
@@ -121,6 +124,7 @@ export async function render(container, id) {
       }
       const forms = await knownForms();
       if (!area.isConnected) return;
+      area.append(el('div', { class: 'ex-head' }, el('span'), saveToggle(writingEx.toItem(lesson.writing), id)));
       writingEx.render(area, lesson.writing, { forms }).then(() => {
         writingDone = true;
         setDaily('writing', true);
@@ -137,8 +141,9 @@ export async function render(container, id) {
         el('p', { class: 'done-mark' }, '✓'),
         el('p', { class: 'big-score' }, exResult ? scoreText(exResult) : ''),
         el('div', { class: 'row center' },
-          nextId && el('a', { class: 'btn', href: `#/lesson/${nextId}` }, 'Next lesson'),
-          el('a', { class: nextId ? 'btn btn-secondary' : 'btn', href: '#/lessons' }, 'All lessons'),
+          testUnit && el('a', { class: 'btn', href: `#/test/${testUnit.n}` }, 'Module test'),
+          nextId && el('a', { class: testUnit ? 'btn btn-secondary' : 'btn', href: `#/lesson/${nextId}` }, 'Next lesson'),
+          el('a', { class: nextId || testUnit ? 'btn btn-secondary' : 'btn', href: '#/lessons' }, 'All lessons'),
           el('button', { class: 'btn btn-secondary', type: 'button', onclick: () => { exResult = null; recorded = false; show(slides.findIndex((s) => s.kind === 'exercises')); } }, 'Redo exercises'),
         )));
     },

@@ -1,12 +1,23 @@
 // Free writing with self-assessment. { prompt, model, hint? }
 // ctx.forms: Map from knownForms(), used to flag words that look like a known
-// word with marks missing or wrong. There's no automatic score.
+// word with marks missing or wrong (loaded here if not passed in).
+// There's no automatic score: the result is { ungraded: true, ... }.
 import { el, renderVi } from '../ui.js';
 import { nfc, didYouMean } from '../vi.js';
+import { knownForms } from '../content.js';
 
 const CHECKS = ['Pronouns', 'Particles', 'Tones'];
 
-export function render(container, writing, ctx) {
+// A lesson's writing block as a runnable exercise item (for My test).
+// Built field by field so the same prompt always gives the same saved key.
+export function toItem(w) {
+  const item = { type: 'writing', prompt: w.prompt, model: w.model };
+  if (w.hint) item.hint = w.hint;
+  return item;
+}
+
+export function render(container, writing, ctx = {}) {
+  const formsReady = ctx.forms ? Promise.resolve(ctx.forms) : knownForms().catch(() => new Map());
   return new Promise((resolve) => {
     const area = el('textarea', {
       id: 'writing-text', lang: 'vi', rows: 4, class: 'vi-input writing-input', 'aria-label': 'Your Vietnamese',
@@ -30,15 +41,15 @@ export function render(container, writing, ctx) {
       if (!text) { msg.textContent = 'Write something first.'; area.focus(); return; }
       msg.textContent = '';
       area.value = text;
-      showResult(text);
+      formsReady.then((forms) => showResult(text, forms));
     });
 
-    function showResult(text) {
+    function showResult(text, forms) {
       // Wrap each syllable, then flag the ones that look like a known word with wrong marks.
       const mine = renderVi(text, 'p', 'writing-out');
       const flags = [];
       for (const syl of mine.querySelectorAll('.syl')) {
-        const guesses = didYouMean(syl.textContent, ctx.forms);
+        const guesses = didYouMean(syl.textContent, forms);
         if (guesses.length) {
           syl.classList.add('flagged');
           syl.title = `Did you mean ${guesses.join(' or ')}?`;
@@ -65,7 +76,7 @@ export function render(container, writing, ctx) {
             class: 'btn', type: 'button',
             onclick: () => {
               result.querySelectorAll('button').forEach((b) => (b.disabled = true));
-              resolve({ done: true, text, checks: boxes.map((b) => b.querySelector('input').checked) });
+              resolve({ done: true, ungraded: true, text, checks: boxes.map((b) => b.querySelector('input').checked) });
             },
           }, 'Done'),
           el('button', {
