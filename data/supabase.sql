@@ -11,3 +11,5 @@ alter table kv enable row level security;
 drop policy if exists "signed-in only" on kv;
 drop policy if exists "open" on kv;
 create policy "open" on kv for all to anon using (true) with check (true);
+
+grant select, insert, update, delete on public.kv to anon;
