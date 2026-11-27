@@ -9,7 +9,7 @@ A personal, daily-use Vietnamese study site. Plain HTML, CSS and JavaScript (ES 
 ES modules and `fetch` need a web server. Opening `index.html` straight from disk won't work.
 
 ```sh
-python -m http.server 8000      # Windows; use python3 on macOS/Linux
+python server.py                  # serves the site + saves your data to data/progress.db
 ```
 
 Then open:
@@ -71,6 +71,17 @@ Exercise types:
 
 **Verifying content.** Go through `content/TODO-check.md` with your partner, fix the lesson file, then change `"verified": false` to `true` (the app doesn't show this; it's just for keeping track).
 
+## Sync across devices (Supabase)
+
+Free, about 5 minutes, and only needed once. Your progress is then stored in the cloud and follows you between phone and laptop with no login.
+
+1. Create a project at [supabase.com](https://supabase.com) (free tier).
+2. *SQL Editor → New query*: paste [data/supabase.sql](data/supabase.sql) and Run.
+3. *Project Settings → API Keys*: copy the Project URL and the `anon` / publishable key into [js/config.js](js/config.js).
+4. Deploy (see below). No sign-in is needed.
+
+There's no sign-in: anyone with the site's link and key could read or overwrite your progress, so don't share the link. Without these values the app falls back to `server.py` (local only).
+
 ## Deploying
 
 It's a static site: deploy the folder as it is. There's no build command and no output directory.
@@ -85,7 +96,7 @@ It's a static site: deploy the folder as it is. There's no build command and no 
 2. *Settings → Pages → Build and deployment*: Source **Deploy from a branch**, branch `main`, folder `/ (root)`.
 3. The site appears at `https://<user>.github.io/<repo>/`. All paths are relative, so the sub-path works. `.nojekyll` stops GitHub from processing the files.
 
-Your data doesn't travel with the deploy: export locally and import on the live site.
+Your data doesn't travel with the deploy unless sync is set up (above); otherwise export locally and import on the live site.
 
 ## Files
 

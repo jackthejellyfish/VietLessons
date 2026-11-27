@@ -23,6 +23,11 @@
         <a href="#/settings" data-nav="settings">Settings</a>
       </nav>
     </header>
+    <div id="sync-warning" class="banner banner-warn" hidden>
+      Can't reach the progress database, so changes are only saved in this
+      browser. Check your connection (or run <code>python server.py</code> if
+      you're using the local database) and reload.
+    </div>
     <div id="storage-warning" class="banner banner-warn" hidden>
       Browser storage is blocked, so nothing you do here will be saved. Try a
       normal (non-private) window.

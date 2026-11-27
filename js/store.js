@@ -1,6 +1,7 @@
 // localStorage wrapper. Every read/write is in try/catch: storage can be
 // blocked (private mode, full disk) and must never crash the app.
 import { nfc, norm } from './vi.js';
+import { changed } from './sync.js';
 
 const LEGACY_BANK = 'vd.bank.v1';
 const KEYS = {
@@ -35,6 +36,7 @@ function read(key, fallback) {
 function write(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
+    changed(key);
     return true;
   } catch {
     return false;

@@ -24,7 +24,7 @@ Update the "Where I left off" and "Next up" sections whenever you stop.
 ## How to run
 
 ```sh
-python -m http.server 8000     # Windows: python, not python3
+python server.py                # site + SQLite progress (data/progress.db, git-ignored); replaces http.server
 ```
 
 - App: http://localhost:8000

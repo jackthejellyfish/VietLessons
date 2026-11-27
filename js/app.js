@@ -1,6 +1,7 @@
 // Hash router: #/bank → pages/bank.js, #/lesson/u01-l01 → pages/lesson.js with "u01-l01".
 // Each page module exports render(container, ...params) and may return a cleanup function.
 import { storageWorks } from './store.js';
+import { initSync } from './sync.js';
 import { applySettings, initTonePopover } from './ui.js';
 
 const PAGES = {
@@ -66,6 +67,8 @@ async function route() {
   window.scrollTo(0, 0);
 }
 
+// Restore from the database (if server.py is running) before anything reads localStorage.
+if ((await initSync()) === 'down') document.getElementById('sync-warning').hidden = false;
 if (!storageWorks()) document.getElementById('storage-warning').hidden = false;
 applySettings();
 initTonePopover();
